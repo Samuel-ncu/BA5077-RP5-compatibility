@@ -1,143 +1,100 @@
 # 46｜在 Pi 上跑語言模型：安裝 Ollama
 
-## [原課號：補充 7｜🧠 Raspberry Pi 5 上安裝 Ollama 完整教學（支援 ARM64）](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/%E6%95%99%E6%9D%90/%E8%A3%9C%E5%85%85%207%EF%BD%9C%F0%9F%A7%A0%20Raspberry%20Pi%205%20%E4%B8%8A%E5%AE%89%E8%A3%9D%20Ollama%20%E5%AE%8C%E6%95%B4%E6%95%99%E5%AD%B8%EF%BC%88%E6%94%AF%E6%8F%B4%20ARM64%EF%BC%89.md)
+把問題留在教室的 Pi 上，它自己回答得出來嗎？先讓 Ollama 在背景等候，再下載一個小模型，用終端機問它溫度感測器的用途。
 
-digithouse.net 原文：[補充 7｜Raspberry Pi 5 上安裝 Ollama 完整教學（支援 ARM64）](https://digithouse.net/blog/supplement-07-raspberry-pi-ollama-arm64?locale=zh-TW)
+## 本課檔案與環境
 
-> **本篇狀態**：
-> - **目前 Trixie**（2026-11-11）：原本沒有 Ollama，用官方安裝腳本裝好 0.40.16，確認服務與 API，下載 SmolLM2 135M 並回答一題。這些指令是在終端機（經 SSH）執行的，不是 Thonny。
-> - **較早的系統**（Bookworm，Ollama 0.9.0）：用 Thonny 透過 Python 呼叫 Ollama API，下載模型並推論。
-> - **尚未實測**：在 0.40.16 上重跑 Thonny 的 API 範例、較大的模型、全新安裝的系統。
+第 46 章在終端機操作。選做的 Python 範例用系統 Python（`/usr/bin/python3`），可在 Thonny 右下角選它後按工具列的紅色停止鍵。
 
-前面的課程都在處理影像。這篇換個方向：讓 RP5 跑一個**語言模型**，也就是能讀懂文字、再寫出文字的 AI。Ollama 是一個幫你下載、管理、執行語言模型的程式，裝好之後它會在背景待命，你可以在終端機直接問它問題，也可以用 Python 程式向它提問。這篇只需要終端機和 Thonny，和前面的相機、視覺課程沒有關係。
+`/home/student/ba5077/chapters/ch46-ollama-local/ask_ollama.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch46-ollama-local/ask_ollama.py)）。
 
-## 這篇會學到什麼
+## 先看這台 Pi 有沒有 Ollama
 
-- 用官方腳本安裝 Ollama，並看懂安裝訊息。
-- 分清楚四件事：程式裝好了、服務在執行、模型下載了、模型能回答。
-- 在終端機下載小模型並提問。
-- 用 Python 透過本機 API 向 Ollama 提問。
-
-## 需要的東西
-
-- RP5 能上網，可用儲存空間至少 3 GB（本次安裝後 `/usr/local/lib/ollama` 約 2.2 GB，模型另計）。
-- 你的 RP5 帳號密碼：安裝腳本會用 `sudo`。**密碼只輸入在自己的終端機。**
-- 安裝會新增一個**開機自動啟動**的背景服務。如果是共用的 RP5，先和老師確認。
-- Thonny 的部分需要[模型下載程式](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/%E6%95%99%E6%9D%90/%E7%AF%84%E4%BE%8B%E7%A8%8B%E5%BC%8F/%E8%A3%9C%E5%85%857-Thonny%E4%B8%8B%E8%BC%89Ollama%E6%A8%A1%E5%9E%8B.py)和[推論程式](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/%E6%95%99%E6%9D%90/%E7%AF%84%E4%BE%8B%E7%A8%8B%E5%BC%8F/%E8%A3%9C%E5%85%857-Thonny%E6%96%B0%E6%A8%A1%E5%9E%8B%E6%8E%A8%E8%AB%96.py)，只用 Python 標準函式庫。
-
-## 先懂幾個名詞
-
-- **語言模型**：從大量文字學會「下一個字可能是什麼」的模型。它寫出的是**生成的文字**，不一定正確。
-- **服務**：在背景一直執行、等別人來要求的程式。Ollama 安裝後就是一個服務。
-- **API**：讓程式和程式溝通的介面。Ollama 在 `127.0.0.1:11434` 提供 API，只有 RP5 自己連得到。
-- **參數量與量化**：`135m` 表示約 1.35 億個參數；`q4_0` 是一種壓縮格式，讓模型變小、跑得動，代價是能力打折。
-
-## 一步一步操作
-
-### 步驟 1：確認還沒裝過
-
-**為什麼**：已經裝過就不用再裝。
-
-在 RP5 的終端機輸入：
+在 Pi 的終端機查程式位置。
 
 ```bash
 command -v ollama
 ```
 
-沒有任何輸出，就表示找不到 Ollama，需要安裝。本次的 RP5 就是這樣。如果印出 `/usr/local/bin/ollama`，直接跳到步驟 3。
+有顯示路徑（例如 `/usr/local/bin/ollama`）就跳到「確認服務正在等待」。沒有顯示路徑才做下一節。
 
-### 步驟 2：下載官方安裝腳本，看過再執行
+## 這台 Pi 還沒裝 Ollama 時
 
-**為什麼**：網路上的腳本要用管理員權限執行，先看過內容是好習慣。
-
-```bash
-curl -fsSL https://ollama.com/install.sh -o ollama-install.sh
-less ollama-install.sh      # 看一下內容，按 q 離開
-sh ollama-install.sh
-```
-
-出現 `[sudo] password for pi:` 時輸入密碼。腳本要下載數百 MB 的 ARM64 程式包，網路慢時可能要二、三十分鐘。本次的訊息：
-
-```text
->>> Installing ollama to /usr/local
->>> Downloading ollama-linux-arm64.tar.zst
-（這裡會有一條慢慢前進的 # 進度列）
->>> Creating ollama user...
->>> Adding ollama user to render group...
->>> Adding ollama user to video group...
->>> Adding current user to ollama group...
->>> Creating ollama systemd service...
->>> Enabling and starting ollama service...
-Created symlink '/etc/systemd/system/default.target.wants/ollama.service' → '/etc/systemd/system/ollama.service'.
->>> The Ollama API is now available at 127.0.0.1:11434.
->>> Install complete. Run "ollama" from the command line.
-WARNING: No NVIDIA/AMD GPU detected. Ollama will run in CPU-only mode.
-```
-
-腳本把程式放到 `/usr/local`、建立專門跑服務的 `ollama` 帳號、設成開機自動啟動，並在 `127.0.0.1:11434` 開放 API。最後的 `WARNING` 只是說 RP5 沒有 NVIDIA／AMD 顯示卡，所以用 CPU 計算，這在 RP5 是正常的。
-
-### 步驟 3：一項一項確認
-
-**為什麼**：「裝好了」其實是好幾件不同的事。
+前面成功即可跳過。先下載 [Ollama 官方 Linux 安裝腳本](https://docs.ollama.com/linux) 到自己的資料夾。下載需要連網，安裝需要這台 Pi 的管理權限。
 
 ```bash
-command -v ollama
-ollama --version
+curl -fL --remove-on-error -o "$HOME/ollama-install.sh" https://ollama.com/install.sh
+```
+
+下載完成時，帳號 student 的檔案在 `/home/student/ollama-install.sh`。看腳本內容。
+
+```bash
+less "$HOME/ollama-install.sh"
+```
+
+畫面有安裝腳本的文字後按 q 回終端機。若 `No such file or directory`，先重做下載。確認來源後執行。
+
+```bash
+sh "$HOME/ollama-install.sh"
+```
+
+完成後，重跑第一節的檢查應會顯示路徑。若出現 `Permission denied` 或要求管理員密碼，請由這台 Pi 的管理員執行安裝。
+
+## 確認服務正在等待
+
+```bash
 systemctl is-active ollama
-systemctl is-enabled ollama
-curl -s http://127.0.0.1:11434/api/version
-ollama list
 ```
 
-本次輸出（安裝完成後約一分鐘）：
+看到 `active`，表示管理服務的工具認為它正在運作。若看到 `inactive` 或 `failed`，只在下方排錯段執行啟動指令。
 
-```text
-/usr/local/bin/ollama
-ollama version is 0.40.16
-active
-enabled
-{"version":"0.40.16"}
-NAME    ID    SIZE    MODIFIED
+再確認 Pi 本機的 11434 通訊埠有回應。
+
+```bash
+curl -fsS http://127.0.0.1:11434/
 ```
 
-| 指令 | 回答的問題 | 本次結果 |
-| --- | --- | --- |
-| `command -v ollama` | 系統找得到程式嗎？ | `/usr/local/bin/ollama` |
-| `ollama --version` | 程式能執行嗎？哪一版？ | 0.40.16 |
-| `systemctl is-active`／`is-enabled` | 服務在跑嗎？開機會自動啟動嗎？ | `active`、`enabled` |
-| `curl .../api/version` | 其他程式連得到 API 嗎？ | 回傳版本的 JSON |
-| `ollama list` | 有哪些模型？ | 只有標題列：**還沒有模型** |
+看到 `Ollama is running` 就往下做。若有 `Failed to connect`，先按文末的服務排錯處理。
 
-如果在安裝剛結束的那一瞬間查版本，可能看到 `Warning: could not connect to a running Ollama instance`，那只是服務還在啟動，等幾秒再查就好。本次安裝腳本最後就出現過這行。
+## 下載模型，再問一句
 
-### 步驟 4：下載小模型並提問
-
-**為什麼**：服務在跑，但沒有模型就沒有東西能回答。
-
-下載很小的練習模型 SmolLM2 135M（約 91 MB），再問它一題：
+Pi 5 的記憶體有限，今天用 [SmolLM2 135M 的低記憶體版本](https://ollama.com/library/smollm2:135m-instruct-q4_0)。下載只把模型存到 Ollama，第一次提問還要載入模型。Pi 同時在做影像推論時，回答可能更慢。
 
 ```bash
 ollama pull smollm2:135m-instruct-q4_0
-ollama list
+```
+
+終端機看到 `success` 再提問。若下載因網路中斷而停止，恢復連線後重新執行下載指令。
+
+```bash
 ollama run smollm2:135m-instruct-q4_0 "In one sentence, what does a temperature sensor do?"
 ```
 
-本次輸出：
+終端機出現英文回答就成功。每次措辭可能不同，也可能答錯，先讀它有沒有提到測量溫度。若說找不到模型，先確認上一節下載完成、名稱完全相同。若記憶體不足，先關掉正在跑 YOLO 或其他模型的程式，再執行同一個小模型。
 
-```text
-success
-NAME                          ID              SIZE     MODIFIED
-smollm2:135m-instruct-q4_0    dbc9f6c89cb0    91 MB    Less than a second ago
-A temperature sensor measures temperature by converting heat from the environment into electrical signals that are then measured and interpreted by a computer.
+`127.0.0.1` 是 Pi 自己，`11434` 是服務等候的通訊埠。`pull` 準備模型，`run` 才把問題送去產生答案。本課在 Pi 本機操作。
+
+<!-- INSTRUCTOR_NOTE: 可補充學生第一次看見模型開始回答約等了多久 -->
+
+## 11434 連不上時
+
+前面成功即可跳過。若顯示 `inactive` 或 `failed`，在 Pi 的終端機啟動服務。
+
+```bash
+sudo systemctl start ollama
 ```
 
-下載約 4 分 28 秒（看網路），回答約 0.9 秒就出現。這段回答是模型**寫出來的文字**，不是讀到真的感測器數值；小模型也可能答錯，重要內容要查證。
+回到前面的狀態與通訊埠檢查，應看到 `active` 與 `Ollama is running`。若仍失敗，再看最近的服務訊息。
 
-### 步驟 5：用 Python 向 Ollama 提問
+```bash
+sudo journalctl -u ollama -n 15 --no-pager
+```
 
-**為什麼**：之後要把語言模型接進自己的程式，就是走這條路。
+若最後幾行出現 `address already in use`，請管理員確認是否已有手動啟動的 Ollama 或其他程式占用 11434。若顯示找不到服務，回到官方安裝步驟。
 
-這一步在**較早的系統**（Ollama 0.9.0）用 Thonny 實測；0.40.16 上還沒重跑。先用模型下載程式透過 `/api/pull` 下載同一個模型（已經有了會顯示 `already available`），再執行推論程式：
+## 讓自己的程式提問
+
+前面成功即可跳過。想從 Python 使用 Ollama 時，在 Thonny 開啟 `ask_ollama.py` 按 Run。程式只把問題送到 `http://127.0.0.1:11434/api/generate`，等回答傳回來。
 
 ```python
 import json
@@ -165,65 +122,12 @@ print('generated tokens:', result.get('eval_count'))
 print('total seconds:', round(result['total_duration'] / 1_000_000_000, 2))
 ```
 
-- 送一個 POST 請求到本機的 `/api/generate`，內容是 JSON。
-- `stream: False`：等整段回答好再一次回傳。
-- `keep_alive: 0`：回答完就把模型從記憶體卸載，釋放資源。
-- `temperature: 0`：讓回答盡量固定；`num_predict: 60`：最多生成 60 個 token（token 不等於一個字）。
+Shell 顯示 `response:` 後面的文字和 `done: True` 就成功。`total seconds:` 後是這次耗時。本例只顯示文字，沒有預覽視窗或輸出檔。若 Shell 出現 `Connection refused`，回到前面的服務與 11434 檢查。最後可改一句英文問題，再比較兩次耗時。
 
-Thonny 輸出：
+## 只有程式檔缺少時，才單檔下載
 
-```text
-asking model: smollm2:135m-instruct-q4_0
-model: smollm2:135m-instruct-q4_0
-response: A temperature sensor measures the temperature of a substance.
-done: True
-done reason: stop
-generated tokens: 11
-total seconds: 0.69
+前面成功即可跳過。已下載教材但缺少本課程式時，用以下指令單獨補檔。下載後到「檔案管理員」確認檔案出現。若顯示 `404`，核對網址的分支與檔名。
+
+```bash
+curl -fL --create-dirs --remove-on-error -o "$HOME/ba5077/chapters/ch46-ollama-local/ask_ollama.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch46-ollama-local/ask_ollama.py"
 ```
-
-`done: True` 只表示這次生成結束，不保證內容正確。用不同的問題多試幾次，再對照可信的資料。
-
-### 步驟 6：和原文比一比
-
-**為什麼**：原文的安裝方式能用，但有幾處可以更穩當。
-
-- 原文用 `curl -fsSL https://ollama.com/install.sh | sh`，下載後直接執行；本篇改成先存檔、看過再執行。
-- 原文裝好後再執行 `sudo systemctl enable`、`start`，又寫了 `ollama serve`。安裝腳本已經設好開機啟動並啟動服務；服務在跑時再執行 `ollama serve`，會因為埠號已被占用而失敗。
-- 原文以 TinyLlama 為例，說約 400 MB；repo 較早系統上的 `tinyllama:latest` 約 637 MB。本篇改用更小的 SmolLM2 135M。
-- 原文的 `ollama run tinyllama --chat` 本次沒有測試；`ollama run` 不帶問題時本身就會進入互動對話。
-
-原文的 TinyLlama 下載本次沒有重做。
-
-## 成果圖
-
-![Thonny 使用新下載模型進行推論的實際畫面](https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/%E6%95%99%E6%9D%90/%E5%9C%96%E6%AA%94/ollama-new-model-thonny.png)
-
-*操作截圖（較早的系統）：步驟 5 在 Thonny 透過 API 向 SmolLM2 提問。*
-
-![在 RP5 的 Thonny 下載模型並列出結果](https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/%E6%95%99%E6%9D%90/%E5%9C%96%E6%AA%94/ollama-download-thonny.png)
-
-*操作截圖（較早的系統）：用 Python 透過 `/api/pull` 下載模型。右側 `Redefining name 'response'` 是 Thonny 的命名提示，不影響執行。*
-
-## 常見問題
-
-| 你看到的情況 | 可能原因 | 先試試看 |
-| --- | --- | --- |
-| `curl: (6) Could not resolve host` | RP5 沒有網路 | 先確認能上網，再下載腳本。 |
-| 進度列很久才動 | 程式包很大、網路慢 | 耐心等；不要中途按 Ctrl+C。 |
-| `systemctl is-active ollama` 不是 `active` | 服務沒起來 | `sudo systemctl status ollama` 看訊息；`sudo systemctl restart ollama`。 |
-| `ollama run` 說找不到模型 | 名稱打錯或還沒 pull | 用 `ollama list` 確認名稱，再 `ollama pull`。 |
-| Python 連線被拒絕 | 服務沒有在跑 | 先確認服務 `active`，位址是 `127.0.0.1:11434`。 |
-| `No space left on device` | 儲存空間不足 | `df -h` 查空間；用 `ollama rm 模型名稱` 刪掉不用的模型。 |
-
-以上整理自 repo 的排錯說明，本次沒有逐一重現。不需要 Ollama 時，可以用 `sudo systemctl disable --now ollama` 停止並取消開機啟動。
-
-## 小結
-
-Ollama 讓 RP5 在本機跑語言模型。本次在目前 Trixie 上用官方腳本裝好 0.40.16，逐項確認程式、服務、API 和模型清單，再下載 91 MB 的 SmolLM2 回答一題。Python 可以透過 `127.0.0.1:11434` 的 API 提問。小模型寫出的是生成文字，不是感測器讀數，可能答錯，要查證。
-
-**練習**：把 `num_predict` 改成 `10`，先預測回答會變怎樣，再執行比較；再換一個你知道答案的問題，檢查模型答得對不對。這是延伸練習，本次尚未實測，請以你實際得到的輸出為準。
-
-## 下一篇預告
-
-語言模型處理文字，影像也有輕量的模型可以跑。下一篇[47｜輕量模型入門：TensorFlow Lite／LiteRT](./47-%E8%BC%95%E9%87%8F%E6%A8%A1%E5%9E%8B%E5%85%A5%E9%96%80%EF%BC%9ATensorFlow%20Lite%EF%BC%8FLiteRT.md)，我們認識適合小裝置的模型格式，在 RP5 上分類一張照片。
