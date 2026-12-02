@@ -1,5 +1,26 @@
 # 00～56 章遷移與驗收紀錄
 
+## 2026-12-02 正式定稿與上線
+
+**教材完成度 100%（57/57 章）。** Ch 00～56 的 115 學年繁中教材已在 GitHub main 定稿，DigitHouse 的 57 篇正式頁均確認回傳 HTTP 200。入口見 [115 學年 BA5077 Trixie 課程](https://digithouse.net/ba5077-aiot-product-development-115-trixie?locale=zh-TW)。
+
+| 課程分組 | 章節 | 已定稿上線 | AGENTS.md 零基礎五項審查 |
+|---|---|---:|---|
+| 導航與環境基礎 | Ch 00 | 1/1 | 通過 |
+| 系統與工具入門 | Ch 01～10 | 10/10 | 通過 |
+| aiot-cv 影像處理與特徵 | Ch 11～38 | 28/28 | 通過 |
+| aiot-yolo 物件偵測與 Flask | Ch 39～45 | 7/7 | 通過 |
+| 本地語言模型服務（Ollama） | Ch 46 | 1/1 | 通過 |
+| aiot-edge 輕量模型與 MediaPipe | Ch 47～53 | 7/7 | 通過 |
+| aiot-cv 綜合應用與 OCR 收尾 | Ch 54～56 | 3/3 | 通過 |
+| **全系列** | **Ch 00～56** | **57/57** | **57/57 通過** |
+
+審查依 [AGENTS.md 第 5.3 節](./AGENTS.md#53-零基礎學生閱讀與操作審查規則每章完稿必檢) 核對指令單一化、主線防呆、畫面用詞、具體範例、驗證與排錯。各章依教師確認的 Gemini 複查結果定稿。最後六篇的分頁標題與摘要符合核准稿，23 個程式碼區塊與 GitHub 逐字一致。最後一批原稿提交為 6b24da73e414a2839404c94b17e3b56c8b3612ba。
+
+本表記錄教材審查與公開上線。乾淨 Trixie 非 pi 帳號、實體相機、其他硬體與各章延伸情境的驗收範圍，依下方實測紀錄追蹤。第 00 章正式頁的環境對照依既有決定採清單呈現。
+
+## 改寫前基線
+
 基線：6f01f37。下表記錄改寫前學生頁與其連結的 repo 範例。行號為基線版本。舊課號欄含歷史對應標題，不一概判為程式錯誤。記錄中未寫明 Trixie 重跑的情境一律待核。所有章均未依新標準通過非 pi 帳號 Clean-Room。
 
 |章|環境路徑或名稱（含日期）|硬編碼行／舊課號行|Python 區塊／範例檔問題|Bookworm 或待重跑情境（原文摘記）|
@@ -660,3 +681,57 @@ done
 ## 本次可重現的檢查
 
 五支程式的語法、與正文的逐字同步、GitHub blob/raw 十個 HTTP 200 與 raw 內容比對均通過。五份 shell 腳本通過 bash -n。兩個歷史 RP5 位址的 SSH 連線均逾時，未取得新相機輸出。STYLE_GUIDE.md 正待教師提供範本。Phase 3 尚未開始。
+
+## 第一批 01～05 候審
+
+改寫前正文、Bookworm 備註、教師實測輸出與截圖引用可由提交 `cd213827611c850af2e4a083c8763d7bb430602e` 的五篇部落格稿取回。各章歷史證據另見上方基線索引。本批以 CMS 富文字候審資料核對標題、摘要及程式碼，第 04 章操作畫面依 Raspberry Pi 官方 Imager 文件核對。第 05 章本機 HTTP Python 範例另在開發機試跑。非 pi 帳號 Clean-Room、寫卡首次開機和跨設備連線待實機驗收。
+
+## 第二批 06～10 候審
+
+改寫前正文與歷史實測可由提交 `f3fc68544bf129ad7944b2694f7d137266640080` 及上方基線索引取回。06 的 WayVNC／Connect、07 的 MobaXterm X11 採官方文件核對介面，需課堂設備完成新版實機驗收。08～10 的新主線需要在 Raspberry Pi OS Trixie 非 pi 帳號驗收，舊實測不升級為 verified-trixie。
+
+## 第三批 11～15 候審
+
+依既有候驗稿拆分建置、匯入檢查、下載及運行步驟。五支 Python 檔沿用原候驗版。CMS 候審與原稿逐字比對指令。第 13～15 章新稿的相機結果與乾淨 Trixie 非 pi 帳號 Clean-Room 仍待驗收。
+
+## 第四批 16～20 候審
+
+改寫前各章與歷史證據可由提交 `4083021225f9ab5f74054809228a1d3f747e696c` 及基線索引查回。已整理六支範例，沿用既有錄影與繪製方法及 objects-board.png。第 16 章錄影選項參考 Raspberry Pi 官方 rpicam 文件。六支程式及文章／CMS 指令內容做靜態檢查。錄影、相機與顯示視窗待乾淨 Trixie 非 pi 帳號實機驗收。
+
+## 第五批 21～25 候審
+
+改寫前正文、截圖與原實機資料可從提交 `ff2f11c94a0c53663b0d72efef0e6556bb06f0bb` 或上方基線索引取回。新增九支整理後的範例，沿用 objects-board.png、shapes-board.png、concave-board.png。Windows Python 3.11 與臨時 OpenCV 4.12.0 無視窗版本執行八個非相機範例，確認 Shell 結果及九張 PNG 可解碼。第 21 章將顯示與等待函式替換成無動作只驗證存檔及輸出，未驗真實視窗。第 22 章即時 ROI 靜態核對 print，RP5 相機、正式視窗與乾淨 Trixie 非 pi 帳號尚待驗。
+
+## 第六批 26～30 候審
+
+改寫前教材及歷史輸出可從提交 `55320e217a82b9998c2ee81fa1af81baafeb9263` 和上方基線索引查回。本批六支範例沿用 shapes-board.png、lesson16-camera.avi 和相機測試頁。Windows Python 3.11、OpenCV 4.12.0 無視窗版本以既有素材跑五支非相機程式，Shell 文字及五張 PNG 通過。第 27 章即時追蹤只核對程式碼與輸出標籤，未重新拍攝。正式視窗、相機與乾淨 Trixie 非 pi 帳號待驗。
+
+## 第七批 31～35 候審
+
+改寫前教材、既有 RP5 證據與舊 SURF 建置可從提交 `a9aa1f68dcde5b83bb736f1cffd2e5318fa7e668` 及基線索引查回。沿用兩張校正圖、生成素材對準圖及 OpenCV 上游港口照片，未重新拍攝或生成。Windows Python 3.11、OpenCV contrib 4.12.0 無視窗環境，五支程式完成存圖與 Shell 輸出核對，六張結果圖可解碼。SURF 在該環境不可用。第 34 章另以練習副本啟用 CHECK_GAP，驗到相鄰三張狀態 0，重疊不足兩張狀態 1。第 35 章的顯示函式以無動作替代，只驗證 Shell 與檔案。RP5 真實視窗、Clean-Room 待驗。
+
+## 第八批 36～38 候審
+
+改寫前教材與既有 RP5 實測可從提交 `dec994696df8598e1436dae63dc180ac37c0cd27` 及本檔基線索引查回。沿用 facehand-board.png、objects-board.png 及原本模型來源。開發機重新取得的 5 個模型相關檔 SHA-256 全部符合原教材。Windows／Python 3.11／OpenCV contrib 4.12.0 無視窗環境檢查 3 個單張範例，Shell 文字和 3 個 PNG 均通過。第 36 章的視窗呼叫以無動作替代。第 38 章沿用原即時程式與前次相機證據，本輪未重新播放或取像。RP5 實際視窗與 Clean-Room 待驗。
+
+## 第 9 批 Ch39～45 候審（2026-12-02）
+
+改寫前七篇正文、Thonny 截圖、Bookworm 與既有 Trixie 的證據可由提交 b22e6f45d9ef4cf3e79aa2d9c138fe598cdc2a85 與本檔第 39～45 章索引取回。這批改用標準 aiot-yolo，共九支範例。第 44 章只整理前三種成果，第 45 章才啟動 Flask。沿用 objects-board.png、lesson42-input.avi 與既有結果圖片，沒有重拍或重做相機與模型測試。
+
+開發機核對候審 JSON 的標題、摘要、slug 與 27 個程式碼區塊，對九支 Python 程式做語法檢查，對 Shell 指令做 bash -n。第 40、41、45 章另用 Windows／OpenCV 4.12.0／Flask 3.1.3，替換 YOLO 推論為測試替身，確認輸出 PNG 可解碼、AVI 讀回 24 張、localhost 收到四段 JPEG 並正常關閉。測試替身未用來驗收模型辨識、訓練或相機。標準 aiot-yolo 的乾淨 Trixie 安裝、Thonny GUI 與區網仍待 RP5 實機驗收。
+
+## 第 10 批 Ch46～50 候審（2026-12-02）
+
+改寫前的課文、截圖與 Bookworm／Trixie 紀錄可由 2f49cfdea8379cc370beb1a4a2374acc6bb084a3 和本檔第 46～50 章基線取回。第 46 章維持 Ollama 的 Pi 本機服務；第 47～50 章共用 aiot-edge。第 49、50 章採用 MediaPipe Tasks，從手／臉靜態圖延伸到手部 VIDEO 模式。沿用原有教材圖和上游模型，未重拍或重跑 RP5 的既有課程。
+
+已核對五個上游下載網址、MobileNetV1 解壓後 SHA-256 與舊紀錄一致，以及 PyPI 的 LiteRT、MediaPipe aarch64 發行檔。Windows／Python 3.11.9／OpenCV 4.12.0／LiteRT 2.3.0／MediaPipe 1.2.2 實跑第 47、49 章靜態素材，第 47 章輸出前三項，第 49 章得到一手 21 點、一臉 478 點及可讀 PNG。第 48、50 章以既有影像代替相機並模擬 q，驗證實際模型可推論及程式停止路徑。第 46 章 Python 客戶端用模擬 API 回應核對請求與 Shell 輸出。乾淨 Trixie 的 aiot-edge 安裝、Thonny 操作、實體相機及新版 Ollama 操作待實機驗收。
+
+候審 JSON 的分頁標題與主標題一致，摘要與首句分開，31 個程式碼區塊與原稿逐字一致。五支 Python 程式通過語法檢查，Shell 指令通過 bash -n。本批保留於本機候審。
+
+## 最後一批 Ch51～56 編修與驗收（2026-12-02）
+
+改寫前課文、操作截圖與 Bookworm／Trixie 紀錄見提交 9a994f0082fdf2831fedcdc16c6f6f10b184bde9 及本檔第 51～56 章基線。第 51～53 章使用 aiot-edge，沿用第 49 章的模型和 facehand-board.png。第 54～56 章切回 aiot-cv，沿用原教材的 text-board.png、繁中練習圖及 EAST 解碼函式。EAST 下載成功，SHA-256 與原教材一致。第 56 章保留英文逐框 OCR 主線，以單張輸入、編號結果圖及 Shell 文字做期末展示。
+
+開發機以真實模型驗收 478 點臉部網格、雙手各 21 點與 228.0 像素、教材圖 paper 和一局勝負，以及 EAST 10 框。石頭、剪刀、未知手勢與勝負邏輯用測試座標核對。第 55、56 章即時路徑以現有文字板影像代替實體相機並模擬 q。第 56 章用 WSL Ubuntu 的 Tesseract 5.5.0 對裁切框執行真實英文 OCR，並讀出繁中教材圖的「樹莓派影像處理」。乾淨 RP5 Trixie 的 Thonny 操作、真實相機取景及新版即時流程保留實機驗收。
+
+五項寫作自檢、七支 Python 語法及 Bash 語法通過。六篇候審稿的標題與摘要已核對，23 個程式碼區塊與 Markdown 逐字一致。Gemini 複查通過後，原稿已推送至 GitHub main，DigitHouse 繁中正式頁已上線。候審 JSON 與複查包作為本機審查紀錄保留。
