@@ -66,6 +66,70 @@
 00、11～15 已改寫。11～15 使用 ~/venvs/aiot-cv。第 13 章補列舉與取得影格的完整程式。其餘章保留基線。舊版全文與實測出處可從上述提交取回。
 硬體驗證：本次 SSH 至上次登記設備逾時。14、15 的新程式尚待相機實機執行，三個環境及 Release wheel 包均待乾淨帳號驗收。
 
+## 階段 A 現稿對照（115 學年 zh-TW）
+
+依本機交接表對應 slug。程式欄是「與 repo 任一範例正文相符的 Python 區塊數／全章 Python 區塊數」，忽略檔案首尾空白。零段可屬操作課。未匹配的短片段也可能是互動練習。舊號欄是需人工判讀的行數。歷史 Bookworm 情境及來源見下方基線盤點，各章的新規格驗收均待實機。未連線 CMS。
+
+|章|slug|現稿環境|/home/pi/ 次數|日期環境|舊號行|程式吻合|不存在的 repo 程式連結|
+|---|---|---|---:|---|---:|---|---|
+| 00 | ba5077-raspberry-pi-os-bookworm-vs-trixie | $HOME/wheels-cv-trixie-arm64, ~/venvs/aiot-cv, ~/venvs/aiot-edge, ~/venvs/aiot-yolo | 0 | — | 0 | 0/0 | — |
+| 01 | ba5077-aiot-course-roadmap | — | 0 | — | 2 | 0/0 | — |
+| 02 | ba5077-raspberry-pi-5-hardware-check | — | 0 | — | 2 | 0/0 | — |
+| 03 | ba5077-raspberry-pi-network-linux-basics | — | 0 | — | 2 | 0/0 | — |
+| 04 | ba5077-install-raspberry-pi-os-imager | — | 0 | — | 2 | 0/0 | — |
+| 05 | ba5077-raspberry-pi-ssh-apache | opencv-course-env | 0 | — | 4 | 1/1 | — |
+| 06 | ba5077-raspberry-pi-wayvnc-remote-desktop | — | 0 | — | 2 | 0/0 | — |
+| 07 | ba5077-mobaxterm-x11-forwarding | — | 0 | — | 2 | 0/0 | — |
+| 08 | ba5077-linux-terminal-commands | — | 0 | — | 2 | 0/0 | — |
+| 09 | ba5077-nano-vi-text-editor | — | 0 | — | 2 | 0/0 | — |
+| 10 | ba5077-qiv-image-viewer-apt | — | 0 | — | 2 | 0/0 | — |
+| 11 | ba5077-thonny-opencv-virtual-environment | ch11-opencv-env, ~/venvs/aiot-cv | 0 | — | 0 | 1/1 | — |
+| 12 | ba5077-first-python-thonny-opencv | ~/venvs/aiot-cv | 0 | — | 0 | 1/1 | — |
+| 13 | ba5077-raspberry-pi-camera-rpicam-hello | ~/venvs/aiot-cv | 0 | — | 0 | 1/1 | — |
+| 14 | ba5077-picamera2-capture-photo | ~/venvs/aiot-cv | 0 | — | 0 | 1/1 | — |
+| 15 | ba5077-picamera2-opencv-frame | ~/venvs/aiot-cv | 0 | — | 0 | 1/1 | — |
+| 16 | ba5077-rpicam-vid-picamera2-capture | /home/pi/opencv-course-env, opencv-course-env | 1 | — | 6 | 1/2 | — |
+| 17 | ba5077-opencv-live-preview-recording | /home/pi/ba5077-camera-contrib-trixie-20261110 | 2 | ba5077-camera-contrib-trixie-20261110 | 4 | 0/1 | — |
+| 18 | ba5077-opencv-grayscale-image | opencv-course-env | 0 | — | 2 | 1/1 | — |
+| 19 | ba5077-opencv-draw-shapes | /home/pi/opencv-course-env | 1 | — | 2 | 1/1 | — |
+| 20 | ba5077-opencv-fonts-text | /home/pi/opencv-course-env | 1 | — | 2 | 1/1 | — |
+| 21 | ba5077-opencv-shapes-text-practice | /home/pi/opencv-course-env | 1 | — | 2 | 1/1 | — |
+| 22 | ba5077-opencv-roi | /home/pi/ba5077-picamera2-opencv-trixie-20261109, /home/pi/myenv | 3 | ba5077-picamera2-opencv-trixie-20261109 | 4 | 3/3 | — |
+| 23 | ba5077-opencv-contour-detection | /home/pi/ba5077-camera-contrib-trixie-20261110 | 1 | ba5077-camera-contrib-trixie-20261110 | 4 | 1/2 | — |
+| 24 | ba5077-opencv-polygon-approximation | — | 0 | — | 6 | 2/2 | — |
+| 25 | ba5077-opencv-convex-hull-defects | — | 0 | — | 4 | 1/2 | — |
+| 26 | ba5077-opencv-hough-circles | — | 0 | — | 6 | 1/1 | — |
+| 27 | ba5077-opencv-hsv-color-tracking | /home/pi/ba5077-camera-contrib-trixie-20261110 | 1 | ba5077-camera-contrib-trixie-20261110 | 3 | 0/1 | — |
+| 28 | ba5077-opencv-frame-difference-motion | — | 1 | — | 6 | 2/2 | — |
+| 29 | ba5077-opencv-mog-background-subtraction | — | 1 | — | 5 | 1/2 | — |
+| 30 | ba5077-opencv-csrt-object-tracking | /home/pi/ba5077-camera-contrib-trixie-20261110 | 1 | ba5077-camera-contrib-trixie-20261110 | 3 | 0/1 | — |
+| 31 | ba5077-sift-surf-orb-features | /home/pi/ba5077-camera-contrib-trixie-20261110 | 1 | ba5077-camera-contrib-trixie-20261110 | 4 | 1/1 | — |
+| 32 | ba5077-opencv-feature-matching | — | 0 | — | 4 | 0/1 | — |
+| 33 | ba5077-opencv-orb-matching | — | 0 | — | 4 | 0/1 | — |
+| 34 | ba5077-opencv-panorama-stitching | /home/pi/opencv-course-env | 3 | — | 4 | 0/1 | — |
+| 35 | ba5077-opencv-haar-face-detection | /home/pi/opencv-course-env | 1 | — | 2 | 1/1 | — |
+| 36 | ba5077-opencv-lbph-face-recognition | /home/pi/ba5077-contrib-trixie-20261109 | 1 | ba5077-contrib-trixie-20261109 | 2 | 1/1 | — |
+| 37 | ba5077-opencv-dnn-face-detection | opencv-course-env | 0 | — | 6 | 1/1 | — |
+| 38 | ba5077-yolov4-tiny-object-detection | /home/pi/ba5077-camera-contrib-trixie-20261110, opencv-course-env | 1 | ba5077-camera-contrib-trixie-20261110 | 3 | 1/1 | — |
+| 39 | ba5077-yolov8-coco-setup-training | /home/pi/ba5077-yolov8-cpu-trixie-20261110 | 1 | ba5077-yolov8-cpu-trixie-20261110 | 2 | 2/4 | — |
+| 40 | ba5077-yolov8-image-detection | /home/pi/ba5077-yolov8-cpu-trixie-20261110 | 1 | ba5077-yolov8-cpu-trixie-20261110 | 2 | 1/1 | — |
+| 41 | ba5077-yolov8-video-detection | — | 0 | — | 2 | 1/2 | — |
+| 42 | ba5077-yolov8-camera-realtime | /home/pi/ba5077-yolo-camera-trixie-20261112 | 1 | ba5077-yolo-camera-trixie-20261112 | 2 | 1/3 | — |
+| 43 | ba5077-picamera2-yolov8-realtime | — | 0 | — | 2 | 0/0 | — |
+| 44 | ba5077-yolov8-image-video-realtime-comparison | — | 0 | — | 2 | 0/0 | — |
+| 45 | ba5077-flask-yolo-web-stream | — | 0 | — | 1 | 1/2 | — |
+| 46 | ba5077-ollama-raspberry-pi | — | 0 | — | 1 | 1/1 | — |
+| 47 | ba5077-tflite-litert-image-classification | ba5077-litert-course-env | 0 | — | 1 | 1/2 | — |
+| 48 | ba5077-mobilenet-camera-classification | ba5077-litert-camera-course-env | 0 | — | 1 | 2/2 | — |
+| 49 | ba5077-mediapipe-setup | /home/pi/ba5077-mediapipe-trixie-20261112 | 1 | ba5077-mediapipe-trixie-20261112, supplement-cvzone-trixie-20261112 | 1 | 0/2 | — |
+| 50 | ba5077-mediapipe-hand-landmarks | — | 0 | supplement-cvzone-trixie-20261112 | 1 | 1/1 | — |
+| 51 | ba5077-mediapipe-face-mesh | — | 0 | supplement-cvzone-trixie-20261112 | 1 | 0/1 | — |
+| 52 | ba5077-cvzone-hand-distance | — | 0 | — | 1 | 1/1 | — |
+| 53 | ba5077-rock-paper-scissors-gesture | — | 0 | supplement-cvzone-trixie-20261112 | 1 | 0/1 | — |
+| 54 | ba5077-east-text-detection | opencv-course-env | 0 | — | 1 | 2/2 | — |
+| 55 | ba5077-east-camera-text-detection | — | 0 | — | 1 | 1/1 | — |
+| 56 | ba5077-east-tesseract-ocr | — | 0 | — | 1 | 1/1 | — |
+
 ## 基線補充索引
 
 章別環境包含文章中的相對名稱、教師路徑和日期名稱。舊標題與輸出可在基線提交查回。下表列出逐章比對筆記中關於移植與程式缺口的證據。
