@@ -69,9 +69,9 @@ digithouse.net 上部落格版文章的 SEO、分類（Categories）與標籤（
 | 48 | `ba5077-mobilenet-camera-classification` | Camera、Picamera2、OpenCV、Python、AI | 48｜相機即時影像分類：MobileNetV1 | DigitHouse | 把 MobileNetV1 的分類文字疊到即時相機畫面，並用影格摘要核對輸出。 | `supp8-trixie-litert-q-stop-20261110.png` |
 | 49 | `ba5077-mediapipe-setup` | Python、AI | 49｜MediaPipe 是什麼？建立環境與第一個範例 | DigitHouse | 在同一張教材圖標出手與臉的關鍵點，從 Shell 點數和輸出圖核對結果。 | `supp-mediapipe-version-thonny.png` |
 | 50 | `ba5077-mediapipe-hand-landmarks` | Camera、Picamera2、Python、AI | 50｜手勢偵測：手部 21 個特徵點 | DigitHouse | 辨認手腕與指尖的編號，用計數結果比較鏡頭前有手和無手的情境。 | `cvzone-camera-thonny.png` |
-| 51 | `ba5077-mediapipe-face-mesh` | Python、AI | MediaPipe 臉部網格教學：為什麼新版回傳 478 點 | DigitHouse | 說明 MediaPipe 臉部網格是什麼、和臉部辨識的差別，以及新版 Face Landmarker 回傳 478 點的原因：多出左右眼虹膜各 5 點，並提醒程式不要寫死點數、使用臉部資料前要取得同意。 | `supp-mediapipe-result.png` |
-| 52 | `ba5077-cvzone-hand-distance` | OpenCV、Python、AI | CVZone 雙手距離計算：用手部特徵點量像素距離 | DigitHouse | 用 CVZone 在 Raspberry Pi 同時找出兩隻手，取出食指指尖座標並以畢氏定理算出像素距離，用全白圖做負例，並說明像素距離為什麼會隨遠近與解析度改變、不能直接當成公分。 | `two-hands-mirror-result.png` |
-| 53 | `ba5077-rock-paper-scissors-gesture` | Python、AI | 剪刀石頭布手勢判斷：MediaPipe 手指狀態規則 | DigitHouse | 用 MediaPipe 手部特徵點判斷四根手指是否伸直，整理剪刀、石頭、布的規則與容易失效的情況，說明為什麼不用大拇指，以及完整遊戲還需要倒數、穩定判斷和勝負規則。 | `supp-mediapipe-result-thonny.png` |
-| 54 | `ba5077-east-text-detection` | OpenCV、Python、AI | EAST 文字偵測教學：OpenCV DNN 找出圖中的文字框 | DigitHouse | 在 Raspberry Pi 下載 EAST 模型並核對 SHA-256，看懂分數與幾何輸出如何換算成文字框、用非極大值抑制去掉重疊框，並用全黑全白圖做負例，分清文字偵測和文字辨識。 | `supplement9-camera-east.png` |
-| 55 | `ba5077-east-camera-text-detection` | Camera、Picamera2、OpenCV、Python、AI | Picamera2 加 EAST：Raspberry Pi 相機文字偵測 | DigitHouse | 用 Picamera2 拍一張影格直接交給 EAST 找文字框，說明相機影格和照片檔在程式裡是同一種陣列，以及把單張改成即時預覽時需要的迴圈、停止方式、計時與有字無字的對照。 | `text-board.png` |
-| 56 | `ba5077-east-tesseract-ocr` | Camera、Picamera2、OpenCV、Python、Linux、AI | EAST 加 Tesseract 文字辨識：整張、逐框與相機即時 OCR | DigitHouse | 在 Raspberry Pi 安裝 Tesseract，比較整張圖與 EAST 逐框兩種 OCR 做法，從 OPEN CV 被讀成 OPEN C 看框選的影響，再接上相機連續辨識並試讀繁體中文。 | `east-box-ocr-result.png` |
+| 51 | `ba5077-mediapipe-face-mesh` | Python、AI | 51｜臉部網格：新版回傳 478 點 | DigitHouse | 重用一張教材圖，畫出臉部三角網格與虹膜輪廓，再核對模型點數。 | `supp-mediapipe-result.png` |
+| 52 | `ba5077-cvzone-hand-distance` | OpenCV、Python、AI | 52｜兩隻手有多遠：CVZone 距離計算 | DigitHouse | 用鏡像手掌練習 CVZone 的兩點距離，從成品圖與 Shell 對照像素值。 | `two-hands-mirror-result.png` |
+| 53 | `ba5077-rock-paper-scissors-gesture` | Python、AI | 53｜剪刀石頭布：把手勢變成遊戲 | DigitHouse | 把單張手勢分成剪刀、石頭或布，再和電腦的隨機出拳比一回合。 | `supp-mediapipe-result-thonny.png` |
+| 54 | `ba5077-east-text-detection` | OpenCV、Python、AI | 54｜找出圖中的文字框：EAST | DigitHouse | 用 OpenCV DNN 在現有英文教材圖上繪製文字框，替下一章的相機取像做準備。 | `supplement9-camera-east.png` |
+| 55 | `ba5077-east-camera-text-detection` | Camera、Picamera2、OpenCV、Python、AI | 55｜相機即時文字偵測：EAST | DigitHouse | 把 EAST 接到 Pi 相機，觀察文字框隨取景改變並練習停止預覽。 | `text-board.png` |
+| 56 | `ba5077-east-tesseract-ocr` | Camera、Picamera2、OpenCV、Python、Linux、AI | 56｜看得到也讀得出：EAST 加 Tesseract | DigitHouse | 串起文字框、單行辨識與結果驗收，做一個可用圖檔展示的文字讀取器。 | `east-box-ocr-result.png` |
