@@ -1,76 +1,65 @@
 # 22｜只處理畫面的一塊：ROI
 
-## [原課號：第 24 課｜OpenCV 即時影像處理與特定區域（ROI）處理](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/%E6%95%99%E6%9D%90/%E7%AC%AC%2024%20%E8%AA%B2%EF%BD%9COpenCV%20%E5%8D%B3%E6%99%82%E5%BD%B1%E5%83%8F%E8%99%95%E7%90%86%E8%88%87%E7%89%B9%E5%AE%9A%E5%8D%80%E5%9F%9F%EF%BC%88ROI%EF%BC%89%E8%99%95%E7%90%86.md)
+今天只把畫布的一塊改成綠色。先用程式產生一張小圖，完成後再決定要不要用照片或相機。
 
-digithouse.net 原文：[第 24 課｜OpenCV 即時影像處理與特定區域（ROI）處理](https://digithouse.net/blog/ba5077-lesson-21-realtime-roi?locale=zh-TW)
+## 本課檔案與環境
 
-> **本篇狀態**：即時相機的固定 ROI 已在**目前 Trixie** 的 Thonny 實測（2026-11-10）：相機對著實體白紙，顯示 936 張後按 `q` 結束，附兩張操作截圖。合成圖的 ROI 是在**舊環境**（`/home/pi/myenv`）的 Thonny 執行；照片 ROI 是較早用終端機 `python3` 執行的。**尚未實測**：原文「把 ROI 轉成 HSV 再貼回原圖」的做法、用滑鼠選區、全新安裝的系統。
+- 使用環境：~/venvs/aiot-cv
+- 完整路徑範例：/home/student/ba5077/chapters/ch22-roi/color_roi.py
+- [GitHub 檢視 color_roi.py](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch22-roi/color_roi.py)
 
-想像一台相機架在輸送帶上方，你只在乎輸送帶中間那一段有沒有東西經過。旁邊的牆壁、地板、路過的人，一點都不重要。既然如此，何必每一張都把整個畫面處理一遍？只處理中間那一塊，速度快，也比較不會被背景干擾。這一塊「你感興趣的區域」，就叫做 ROI。這篇我們先在合成圖上裁一塊，搞懂座標，再拿一張照片來裁，最後放進即時相機畫面。
+主線不用相機和輸入檔。先看程式如何圈出一塊固定的長方形。
 
-## 這篇會學到什麼
+## 在 Thonny 開啟範例
 
-- ROI（感興趣區域）是什麼，什麼時候用得到。
-- 用 NumPy 切片 `image[y1:y2, x1:x2]` 取出一塊，順序是**先 y 再 x**，而且上界不包含。
-- 為什麼裁切時常常要加 `.copy()`。
-- 在即時相機畫面上框出固定的 ROI，並另開一個視窗顯示裁切結果。
-- 固定 ROI 的缺點：目標移出框外就看不到了。
+在 Pi 桌面的 Thonny 確認右下角已切到 aiot-cv。若沒選好，依第 00 章選自己的執行檔，例如 /home/student/venvs/aiot-cv/bin/python，再按工具列的紅色停止鍵。用「File（檔案）→ Open（開啟）」開啟範例，再按綠色 Run（執行）鍵。找不到程式時請確認教材資料夾位置。
 
-## 需要的東西
-
-- [新 11](./11-%E5%9C%A8%20Thonny%20%E6%BA%96%E5%82%99%20OpenCV%20%E5%B7%A5%E5%85%B7%E7%AE%B1%EF%BC%9A%E8%99%9B%E6%93%AC%E7%92%B0%E5%A2%83%E8%88%87%E5%AE%89%E8%A3%9D.md) 建立的 OpenCV 環境（前兩個練習用）。
-- 一個**同時能用 Picamera2 和 OpenCV** 的環境（即時相機用），建法見[新 15](./15-%E7%9B%B8%E6%A9%9F%E7%95%AB%E9%9D%A2%E8%AE%8A%E6%88%90%E6%95%B8%E5%AD%97%EF%BC%9APicamera2%20%E5%8A%A0%20OpenCV%20%E8%AE%80%E4%B8%80%E5%BC%B5%E5%BD%B1%E6%A0%BC.md)。本次即時測試用的是 `/home/pi/ba5077-picamera2-opencv-trixie-20261109/bin/python3`，你的路徑可以不同。
-- 已接好、沒有被其他程式佔用的相機，鏡頭對著白紙這類不含個資的東西。
-- [相機拍攝的物件圖 objects-board.png](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/%E6%95%99%E6%9D%90/%E5%9C%96%E6%AA%94/objects-board.png)（照片 ROI 用）。
-
-## 先懂幾個名詞
-
-- **ROI（Region of Interest）**：感興趣區域，也就是你只想處理的那一塊。
-- **切片（slicing）**：用 `[起點:終點]` 從陣列裡取一段。`a[2:5]` 取第 2、3、4 個，**不含** 5。
-- **影像陣列的順序**：先列（y，高度）、再欄（x，寬度）、最後才是顏色通道。
-- **`.copy()`**：複製一份新的陣列。沒有複製時，改 ROI 會連原圖一起改到。
-
-## 一步一步操作
-
-### 步驟 1：在合成圖上裁一塊，搞懂座標
-
-**為什麼**：不用相機、不用照片，最容易看清楚切片的規則。
-
-把下面的程式存成 `第24課.py`，或下載[範例程式](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/%E6%95%99%E6%9D%90/%E7%AF%84%E4%BE%8B%E7%A8%8B%E5%BC%8F/%E7%AC%AC24%E8%AA%B2.py)：
+Shell 應印 image (240, 320, 3) 和 ROI (80, 100, 3)。這裡只存圖，不會跳出視窗。用 Pi 的「檔案管理員」按 Ctrl+L，開 /home/student/ba5077/chapters/ch22-roi/ch22-roi.png，應看到黑底綠色長方形。若報 image save failed，先確認 .py 所在資料夾可寫、有空間。再次執行會更新同名圖檔。
 
 ```python
+from pathlib import Path
 import numpy as np
 import cv2
+
+folder = Path(__file__).resolve().parent
 image = np.zeros((240, 320, 3), dtype=np.uint8)
 roi = image[30:110, 50:150]
 roi[:] = (0, 255, 0)
-if not cv2.imwrite('lesson24-roi.png', image):
+if not cv2.imwrite(str(folder / 'ch22-roi.png'), image):
     raise RuntimeError('image save failed')
 print('image', image.shape)
 print('ROI', roi.shape)
 ```
 
-在 Thonny 開啟並按綠色 Run。本次輸出（舊環境 `/home/pi/myenv`）：
+ROI 就是你指定要處理的那一塊。切片先寫上下的 y，再寫左右的 x。上界不包含在內，30 到 110 共有 80 列。直接改這塊會連原畫布一起變，若要獨立修改就先 copy。
 
-```text
-image (240, 320, 3)
-ROI (80, 100, 3)
+<!-- INSTRUCTOR_NOTE -->
+
+## 匯入 OpenCV 失敗時
+
+**前面成功即可跳過。** 如果顯示 No module named cv2，先看 Thonny 右下角。再到 Pi 的「終端機」執行：
+
+```bash
+"$HOME/venvs/aiot-cv/bin/python" -c "import cv2; print('OK')"
 ```
 
-怎麼算出 `(80, 100, 3)`：y 從 30 到 110，高 110 − 30 = 80；x 從 50 到 150，寬 150 − 50 = 100；顏色通道 3 個。
+看到 OK，就回 Thonny 核對選到同一個 Python、按紅色停止鍵後重試。若終端機也找不到 cv2 或 Python 執行檔，回第 11 章補做建置。
 
-注意這裡**沒有** `.copy()`：`roi[:] = (0, 255, 0)` 把 ROI 塗成綠色，原圖 `image` 的同一塊也跟著變綠，所以存下來的 `lesson24-roi.png` 上會看到一塊綠色方塊。這正好說明 ROI 只是「看著原圖的一扇窗」。
+## 想從教材照片切出一塊
 
-### 步驟 2：從照片裁出一塊，看看固定座標的問題
+**前面成功即可跳過。** 在 Pi 的「檔案管理員」將 /home/student/ba5077/教材/圖檔/objects-board.png 複製到 /home/student/ba5077/chapters/ch22-roi/objects-board.png，和本段的 .py 放一起。若手邊只有單檔，從[教材原圖 objects-board.png](https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/%E6%95%99%E6%9D%90/%E5%9C%96%E6%AA%94/objects-board.png) 取得圖，保留檔名。
 
-**為什麼**：真實畫面裡，目標不一定剛好在你設定的框內。
+在 Pi 桌面的 Thonny 確認右下角已切到 aiot-cv。用「File（檔案）→ Open（開啟）」開啟 /home/student/ba5077/chapters/ch22-roi/crop_photo.py，再按工具列的綠色 Run（執行）鍵。[GitHub 檢視 crop_photo.py](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch22-roi/crop_photo.py)
 
-下載[照片 ROI 程式](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/%E6%95%99%E6%9D%90/%E7%AF%84%E4%BE%8B%E7%A8%8B%E5%BC%8F/%E7%AC%AC24%E8%AA%B2-%E7%9B%B8%E6%A9%9FROI.py)，和 `objects-board.png` 放在同一個資料夾。這張圖是 RP5 相機拍攝螢幕上的**生成物件圖**，不是真實水果照片。
+成功時 Shell 印 image shape: (675, 1200, 3)、ROI shape: (305, 240, 3) 和 saved: ch22-photo-roi.png, ch22-photo-marked.png。沒有預覽。按 Ctrl+L 開 /home/student/ba5077/chapters/ch22-roi/ch22-photo-roi.png 與 /home/student/ba5077/chapters/ch22-roi/ch22-photo-marked.png，比對裁圖和綠框位置。若出現找不到 objects-board.png，先核對圖與 .py 在同一資料夾。若 ROI 為空，先用原圖和原座標。重跑會更新兩個輸出檔。
 
 ```python
+from pathlib import Path
 import cv2
 
-image = cv2.imread('objects-board.png')
+folder = Path(__file__).resolve().parent
+
+image = cv2.imread(str(folder / 'objects-board.png'))
 if image is None:
     raise RuntimeError('找不到 objects-board.png')
 # 固定座標只適用本次 1200 x 675 圖片，換圖時需重新選取。
@@ -80,31 +69,20 @@ if roi.size == 0:
     raise RuntimeError('ROI 為空，請檢查座標')
 marked = image.copy()
 cv2.rectangle(marked, (x1, y1), (x2-1, y2-1), (0, 255, 0), 3)
-if not cv2.imwrite('lesson24-camera-roi.png', roi) or not cv2.imwrite('lesson24-camera-marked.png', marked):
+if not cv2.imwrite(str(folder / 'ch22-photo-roi.png'), roi) or not cv2.imwrite(str(folder / 'ch22-photo-marked.png'), marked):
     raise RuntimeError('圖片儲存失敗')
 print('image shape:', image.shape)
 print('ROI shape:', roi.shape)
-print('saved: lesson24-camera-roi.png, lesson24-camera-marked.png')
+print('saved: ch22-photo-roi.png, ch22-photo-marked.png')
 ```
 
-這次的輸出（較早用終端機 `python3` 執行，不是 Thonny）：
+## 想看相機的固定取景框
 
-```text
-image shape: (675, 1200, 3)
-ROI shape: (305, 240, 3)
-saved: lesson24-camera-roi.png, lesson24-camera-marked.png
-```
+**前面成功即可跳過。** 先完成第 13 章相機檢查並關掉其他預覽。把鏡頭對準課堂素材。
 
-高 490 − 185 = 305，寬 390 − 150 = 240。這次加了 `.copy()`，之後改 ROI 就不會動到原圖。畫框時右下角用 `(x2-1, y2-1)`，因為切片不包含 `x2`、`y2` 這兩條界線。
+在 Pi 桌面的 Thonny 確認右下角已切到 aiot-cv。用「File（檔案）→ Open（開啟）」開啟 /home/student/ba5077/chapters/ch22-roi/live_roi.py，再按工具列的綠色 Run（執行）鍵。[GitHub 檢視 live_roi.py](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch22-roi/live_roi.py)
 
-仔細看結果圖：**蘋果左邊緣有一小部分落在綠框外**。這就是固定座標的風險：框訂死了，目標稍微偏一點就會被切掉。換圖或相機移動後，都要重新設定座標。
-
-### 步驟 3：放進即時相機畫面
-
-**為什麼**：前兩步是單張圖，這一步把同樣的切片放進迴圈，每張影格都裁一次。
-
-1. 在 Thonny 選 **Run → Configure interpreter**，選同時能匯入 `cv2` 和 `picamera2` 的直譯器。本次一開始選的環境就缺少 Picamera2，出現 `No module named 'picamera2'`，換成上面那個環境後才成功。
-2. 開啟[即時 ROI 完整程式](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/%E6%95%99%E6%9D%90/%E7%AF%84%E4%BE%8B%E7%A8%8B%E5%BC%8F/%E7%AC%AC24%E8%AA%B2-Thonny%E5%8D%B3%E6%99%82ROI.py)，或貼上下面的程式，按 F5。
+開啟「Live camera with ROI」與「Live ROI」兩視窗。第一張應印 frame: (480, 640, 3) ROI: (240, 320, 3)，按 q 或等最多約 120 秒，結束時印 frames: 和實際總數。這段不會存圖。若報 No module named picamera2，回第 13 章核對安裝與直譯器。若報相機忙碌，關掉其他預覽後重試。按 q 前要先點取景視窗。
 
 ```python
 import time
@@ -135,72 +113,14 @@ finally:
     print('frames:', count, flush=True)
 ```
 
-3. 會出現兩個視窗：一個是畫上綠框的完整畫面，一個只有框內的部分。點一下任一個影像視窗再按 `q` 結束；不按的話 120 秒後自動停止。程式結束時一定會釋放相機。
+## 只下載主程式時
 
-本次輸出（張數會隨時間和設備不同）：
+**前面成功即可跳過。** 若沒有完整教材資料夾，在 Pi「終端機」下載：
 
-```text
-frame: (480, 640, 3) ROI: (240, 320, 3)
-frames: 936
+```bash
+curl -fL -o "$HOME/color_roi.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch22-roi/color_roi.py"
 ```
 
-ROI 是 `frame[120:360, 160:480]`：高 360 − 120 = 240、寬 480 − 160 = 320，剛好是畫面正中央的四分之一。注意這裡要先 `.copy()` 再畫框：如果先在 `frame` 上畫綠框再裁切，框線就會跑進 ROI 裡（這是從程式順序推得的，本次沒有實際對照）。
+用檔案管理員確認 /home/student/color_roi.py。同名檔會更新，先保留自己的練習。若下載顯示 404，核對上面的 GitHub 檢視連結。
 
-Shell 當時另外出現「找不到 Qt `wayland` 平台外掛」的訊息，但兩個視窗都正常顯示，按 `q` 後正常關閉。
-
-### 步驟 4：原文還做了什麼
-
-**為什麼**：知道原文的完整想法，可以當作下一步的挑戰。
-
-原文先把影像縮成 400 × 300、水平翻轉，再把 ROI 轉成 HSV 色彩空間，**貼回原圖**同一個位置，最後用紅框標出範圍，按 Esc 結束。本篇只做到「固定位置裁切與顯示」，**原文的 HSV 轉換和貼回本次尚未實測**。HSV 是另一種表示顏色的方式，後面的顏色追蹤會再詳細介紹。
-
-## 成果圖
-
-![既有 Trixie 的 Thonny 顯示相機即時畫面及 ROI 操作截圖](https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/%E6%95%99%E6%9D%90/%E5%9C%96%E6%AA%94/lesson24-trixie-live-roi-20261110.png)
-
-*操作截圖（目前 Trixie，2026-11-10）：相機對著實體白紙，兩個視窗分別是加了綠框的即時畫面和裁切出來的 ROI。*
-
-![既有 Trixie 的 Thonny 顯示 ROI 尺寸與結束影格數](https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/%E6%95%99%E6%9D%90/%E5%9C%96%E6%AA%94/lesson24-trixie-live-roi-shell-20261110.png)
-
-*操作截圖：按 `q` 結束後，Shell 印出 ROI 尺寸和總張數 936。*
-
-![第 24 課的合成圖 ROI 輸出](https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/%E6%95%99%E6%9D%90/%E5%9C%96%E6%AA%94/lesson24-roi.png)
-
-*程式輸出：步驟 1 的合成圖，綠色區域就是 ROI。*
-
-![綠框標示的裁切範圍](https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/%E6%95%99%E6%9D%90/%E5%9C%96%E6%AA%94/lesson24-camera-marked.png)
-
-*程式輸出：步驟 2 在照片上標出 ROI，可以看到蘋果左邊緣有一點落在框外。*
-
-![裁切後的 ROI](https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/%E6%95%99%E6%9D%90/%E5%9C%96%E6%AA%94/lesson24-camera-roi.png)
-
-*程式輸出：步驟 2 裁出來的 ROI。*
-
-## 常見問題
-
-| 你看到的情況 | 可能原因 | 先試試看 |
-| --- | --- | --- |
-| `No module named 'picamera2'` | 選的環境沒有 Picamera2 | 換成同時能匯入 `cv2` 和 `picamera2` 的直譯器。本次實際遇到。 |
-| ROI 的形狀和你算的不一樣 | 把 x、y 的順序弄反了 | 切片是 `[y1:y2, x1:x2]`，先高度、再寬度。 |
-| `ROI 為空` | 座標超出圖片範圍，或起點大於終點 | 確認座標在圖片大小之內。 |
-| 改了 ROI，原圖也跟著變了 | 沒有 `.copy()` | 需要獨立的 ROI 時，裁切後加 `.copy()`。 |
-| 看不到視窗 | 不是在 RP5 桌面執行，或環境不支援視窗 | 在 RP5 桌面的 Thonny 執行，保留完整錯誤。 |
-| 相機打不開 | 相機正被其他程式使用 | 先關閉其他相機程式再試。 |
-
-除了第一列，其他是常見情況的整理，本次沒有逐一重現。
-
-## 小結
-
-ROI 就是用切片取出畫面的一塊：`image[y1:y2, x1:x2]`，先 y 後 x、上界不包含，形狀是「高 × 寬 × 通道」。不加 `.copy()` 時 ROI 和原圖共用資料。固定的 ROI 簡單又快，但目標一移出框外就看不到，相機移動或改解析度後都要重新設定。本次即時測試在目前 Trixie 顯示了 936 張影格。
-
-**練習**：
-
-1. 把即時 ROI 改成畫面左上角 160 × 120。先寫出切片和預期的形狀，再執行核對。
-2. 讓白紙慢慢移出綠框，觀察 ROI 視窗的變化。
-3. 挑戰：依照原文，把 ROI 轉成 HSV 再貼回原圖。
-
-這些是延伸練習，本次尚未實測，請以你實際看到的結果為準。
-
-## 下一篇預告
-
-ROI 讓我們只看一塊，但怎麼知道物體到底在哪裡、形狀是什麼？下一篇[23｜找出物體的外框：輪廓偵測](./23-%E6%89%BE%E5%87%BA%E7%89%A9%E9%AB%94%E7%9A%84%E5%A4%96%E6%A1%86%EF%BC%9A%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC.md)，我們讓電腦自己沿著物體的邊緣描出外框。
+**換你試試。** 把切片的起點 y 從 30 改為 40，比較 Shell 印出的 ROI 高度和存下的方塊。
