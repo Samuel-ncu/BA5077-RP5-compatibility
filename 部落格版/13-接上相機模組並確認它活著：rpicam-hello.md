@@ -1,117 +1,78 @@
-# 13｜接上相機模組並確認它活著：rpicam-hello
+# 13｜讓 Pi 回報第一張相機影格
 
-## [原課號：第 07 課｜連接 Raspberry Pi 5 相機模組](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/%E6%95%99%E6%9D%90/%E7%AC%AC%2007%20%E8%AA%B2%EF%BD%9C%E9%80%A3%E6%8E%A5%20Raspberry%20Pi%205%20%E7%9B%B8%E6%A9%9F%E6%A8%A1%E7%B5%84.md)
+先確認 Pi 認得相機，再讓 Python 取一張影格。你會看到相機名稱和影格大小。
 
-digithouse.net 原文：[第 7 課｜連接 Raspberry Pi 5 相機模組](https://digithouse.net/blog/ba5077-lesson-05-camera-module?locale=zh-TW)
+## 本課檔案與環境
 
-> **本篇狀態**：依 [56 篇完成度分類](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/%E6%95%99%E6%9D%90/56%E7%AF%87%E5%AE%8C%E6%88%90%E5%BA%A6%E5%88%86%E9%A1%9E%E8%88%87%E4%BA%BA%E5%B7%A5%E4%BD%9C%E6%A5%AD.md)屬於「未完成」。已經有「列出相機」和「用 Picamera2 取得一張影格」的紀錄（2026-10-29，紀錄沒有註明系統版本）。**實際接排線的過程沒有照片，也尚未實測**，因為已經接好、正常運作的相機沒有為這一課重新拆線。
+- 使用環境：~/venvs/aiot-cv
+- 本機位置：~/ba5077/chapters/ch13-camera-check/check_camera.py
+- 完整路徑範例：/home/student/ba5077/chapters/ch13-camera-check/check_camera.py
+- [GitHub 檢視 check_camera.py](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch13-camera-check/check_camera.py)
 
-相機是這門課的眼睛。但我看過不少同學一拿到相機就急著寫程式，結果程式報錯，才發現排線插反了，或系統根本沒看到相機。這篇我們把「接上」和「確認」分成兩件事：先依官方說明接好線，再用一行指令問系統「你看得到相機嗎？」。系統看得到，後面的程式才有意義。
+已接好的相機可以直接查清單。相機尚未接上時，請和老師核對排線方向。先把 Pi 關機並拔電，確認接的是 CAM/DISP 接頭、排線已平整放好且扣緊，再上電。
 
-## 這篇會學到什麼
-
-- RP5 的相機接頭在哪裡，接線要注意什麼。
-- 用 `rpicam-hello --list-cameras` 確認系統偵測到相機。
-- 為什麼「列出相機」和「成功拍照」要分開測試。
-- 原文的 `libcamera-*` 指令和現在的 `rpicam-*` 是什麼關係。
-
-## 需要的東西
-
-- Raspberry Pi 5 和一個相容的相機模組（本教材的相機，系統顯示為 `imx708_wide`）。
-- **和 RP5 接頭相容的排線**：RP5 的相機接頭比舊型號小，舊排線不一定能用。
-- 終端機（[新 08](./08-%E7%B5%82%E7%AB%AF%E6%A9%9F%E5%85%A5%E9%96%80%EF%BC%9A%E6%9C%80%E5%B8%B8%E7%94%A8%E7%9A%84%20UNIX%20%E6%8C%87%E4%BB%A4.md)）。
-
-## 先懂幾個名詞
-
-- **感測器**：相機裡把光變成電子訊號的晶片。
-- **CSI 接頭**：板子上專門接相機的扁平接頭。RP5 上標示為 `CAM/DISP0` 和 `CAM/DISP1`，可以接相機或顯示裝置。
-- **排線**：連接相機和 RP5 的扁平軟線，有方向性。
-- **rpicam-apps**：Raspberry Pi 官方的相機指令工具，例如 `rpicam-hello`、`rpicam-jpeg`、`rpicam-vid`。
-
-## 一步一步操作
-
-### 步驟 1：關機、斷電，再接排線（尚未實測）
-
-**為什麼**：通電時插拔排線，可能弄壞相機或板子。
-
-1. 先關機，**拔掉電源**。
-2. 對照 [Raspberry Pi 官方相機文件](https://www.raspberrypi.com/documentation/accessories/camera-software.html)，確認排線兩端的接頭、方向和鎖扣。
-3. 輕輕掀起接頭的鎖扣，把排線插到底，再壓回鎖扣。**不要硬塞**。
-4. 接好後再接上電源開機。
-
-本教材沒有拍攝接線過程；細節請以官方文件為準。
-
-### 步驟 2：問系統「看得到相機嗎？」
-
-**為什麼**：系統看不到相機，任何相機程式都會失敗。先確認這一層，出錯時才知道要查硬體還是查程式。
-
-開機後，在終端機輸入：
+在 Pi 桌面的「終端機」列出相機：
 
 ```bash
 rpicam-hello --list-cameras
 ```
 
-實際輸出節錄：
+看到 0: 後有型號，例如 imx708，就可以取影格。若顯示 No cameras available!，先關機拔電，和老師核對排線與接頭再開機。若顯示 command not found，回第 00 章確認 rpicam-apps 已安裝。
 
-```text
-Available cameras
------------------
-0 : imx708_wide [4608x2592 10-bit RGGB]
+## 檢查工具是否就緒
+
+**前面成功即可跳過。** 如果第 11 章的 aiot-cv 安裝成功，而且之前已確認本課所需套件可以匯入，直接到「在 Thonny 開啟範例」。若要確認工具，在 Pi 的「終端機」執行：
+
+```bash
+"$HOME/venvs/aiot-cv/bin/python" -c "from picamera2 import Picamera2; print('OK')"
 ```
 
-怎麼讀：
+看到 OK 就可繼續。若顯示找不到 Python 執行檔，回第 11 章補做 aiot-cv 安裝。
+若出現 No module named picamera2，先回第 00 章執行系統工具的安裝步驟，確認其中的 python3-picamera2 安裝完成，再跑第 11 章的建置區塊。不要用 Thonny 的套件管理畫面安裝相機套件。
 
-- `0` 是相機編號。接兩台相機時會有 `0` 和 `1`。
-- `imx708_wide` 是感測器型號，`4608x2592` 是它最大的解析度。
-- 後面還會列出其他可用的影像模式。你的相機型號不同，名稱也會不同，這不代表連接失敗。
+## 在 Thonny 開啟範例
 
-如果**沒有列出任何相機**：關機、斷電，再檢查排線方向、是否插到底、鎖扣是否壓好。
+在 Pi 桌面的 Thonny 確認右下角已切到 aiot-cv。若看不到環境名稱，點右下角並依第 00 章選擇執行檔，例如 /home/student/venvs/aiot-cv/bin/python，再按工具列的紅色停止鍵。從「File（檔案）→ Open（開啟）」選本課檔案。若在選檔視窗找不到，回第 00 章確認教材資料夾，或使用下方的單檔下載。開啟後按工具列的綠色 Run（執行）鍵。
 
-### 步驟 3：讓 Python 取得一張影格
+Shell 應顯示「取得影格 (480, 640, 3)」。這行依序是高、寬和每格的顏色數。程式只取一張影格，看到這行就完成。
 
-**為什麼**：列得出相機，不等於拍得到畫面。這一步確認程式真的能從相機拿到資料。
+```python
+from picamera2 import Picamera2
 
-用 Picamera2 擷取一張 320 × 240 的影格，實際輸出：
-
-```text
-Picamera2 capture: (240, 320, 3) uint8
+with Picamera2() as camera:
+    config = camera.create_preview_configuration(main={"size": (640, 480), "format": "RGB888"})
+    camera.configure(config)
+    camera.start()
+    frame = camera.capture_array()
+    print("取得影格", frame.shape)
 ```
 
-這代表拿到了一張高 240、寬 320、3 個顏色通道的影像。它沒有測試每一種解析度、錄影或桌面預覽。Picamera2 的寫法會在[新 14](./14-%E7%94%A8%20Picamera2%20%E6%8B%8D%E4%B8%80%E5%BC%B5%E7%85%A7%E7%89%87%E4%B8%A6%E5%AD%98%E6%AA%94.md)、[新 15](./15-%E7%9B%B8%E6%A9%9F%E7%95%AB%E9%9D%A2%E8%AE%8A%E6%88%90%E6%95%B8%E5%AD%97%EF%BC%9APicamera2%20%E5%8A%A0%20OpenCV%20%E8%AE%80%E4%B8%80%E5%BC%B5%E5%BD%B1%E6%A0%BC.md) 一步一步教。
+size 設定寬和高，capture_array() 傳回的圖則先列高。程式離開 with 時會把相機交回系統。
 
-### 原文的 libcamera 指令
+如果 Thonny 報 No module named picamera2，先回到右下角核對執行檔，按工具列的紅色停止鍵重新啟動 Shell，再用「檢查工具是否就緒」確認套件。
 
-原文使用 `libcamera-hello`、`libcamera-jpeg -o test.jpg`、`libcamera-vid -t 10000 -o test.h264`，並用 `sudo apt install -y libcamera-apps` 安裝。repo 教材記載，官方相機程式從 Bookworm 起改名為 `rpicam-*`，所以本教材一律用 `rpicam-hello` 這類新名稱。舊名稱在目前 Trixie 上還能不能用，本教材**尚未實測**。
+如果看到 Device or resource busy，關掉仍在運作的相機預覽，並用紅色停止鍵停掉先前的取像程式。若仍無法偵測相機，回第 13 章查清單。
 
-原文也示範了兩台相機用 `--camera 0`、`--camera 1` 指定，這部分本教材**尚未實測**。
+<!-- INSTRUCTOR_NOTE -->
 
-## 成果圖
+## 想先用視窗看相機畫面
 
-> **【圖片預留：相機排線接到 RP5 的照片】** 尚未實測，repo 裡沒有這張圖，待現場接線時補拍。
+**前面成功即可跳過。** 要看取像區域時，先關掉其他相機程式，再到 Pi 桌面「終端機」執行：
 
-![RP5 相機拍攝測試圖後經裁切與校正的畫面](https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/%E6%95%99%E6%9D%90/%E5%9C%96%E6%AA%94/lesson18-camera-board.png)
+```bash
+rpicam-hello -t 3000
+```
 
-*相機實拍：RP5 相機拍攝螢幕上的測試圖，再用程式裁切與透視校正（拍照程式見[新 14](./14-%E7%94%A8%20Picamera2%20%E6%8B%8D%E4%B8%80%E5%BC%B5%E7%85%A7%E7%89%87%E4%B8%A6%E5%AD%98%E6%AA%94.md)，裁切程式見[新 23](./23-%E6%89%BE%E5%87%BA%E7%89%A9%E9%AB%94%E7%9A%84%E5%A4%96%E6%A1%86%EF%BC%9A%E8%BC%AA%E5%BB%93%E5%81%B5%E6%B8%AC.md)）。圖形是螢幕上顯示的測試素材。這張不是接線照片；原始照片包含周圍環境，所以沒有公開。*
+預覽約三秒後關閉。若出現無法開啟預覽視窗，回有畫面的 Pi 桌面操作，再確認沒有其他程式占用相機。
 
-## 常見問題
+## 手邊只有單檔下載時
 
-| 你看到的情況 | 可能原因 | 怎麼做 |
-| --- | --- | --- |
-| `--list-cameras` 沒有列出任何相機 | 排線沒插好、方向相反、鎖扣沒壓，或排線不相容 | 關機斷電後重新檢查；對照官方文件 |
-| 列得出相機，但程式拍照失敗 | 另一個程式正在使用相機 | 關掉其他相機程式（預覽、錄影）再試 |
-| `rpicam-hello: command not found` | 相機工具沒有安裝 | 尚未實測安裝方式；先確認系統是含桌面的 Raspberry Pi OS |
-| 型號和本文不一樣 | 你用的是不同相機 | 正常，不代表連接失敗 |
+**前面成功即可跳過。** 若要在 Pi 的終端機單獨下載範例，可執行：
 
-## 小結
+```bash
+curl -fL -o "$HOME/check_camera.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch13-camera-check/check_camera.py"
+```
 
-相機要分兩步確認：先用 `rpicam-hello --list-cameras` 確認系統看得到，再用程式確認拿得到影格。接排線前一定要關機斷電，並對照官方文件確認方向。原文的 `libcamera-*` 指令，在本教材改用 `rpicam-*`。
+成功時，檔案管理員會在自己的資料夾顯示 check_camera.py。例如 student 帳號可開 /home/student/check_camera.py。同名檔會被更新，請先保留自己改過的練習。若下載顯示 404，先核對完整網址，或按上方「GitHub 檢視」找同一個檔名。
 
-**練習**：
-
-1. 寫下你的 RP5 列出的相機名稱。和本文不同時，代表什麼？
-2. 說明「列得出相機」和「成功拍照」為什麼要分開測試。
-3. 畫出相機、排線、RP5、程式、照片之間的關係。
-
-## 下一篇預告
-
-系統看得到相機了，下一篇[14｜用 Picamera2 拍一張照片並存檔](./14-%E7%94%A8%20Picamera2%20%E6%8B%8D%E4%B8%80%E5%BC%B5%E7%85%A7%E7%89%87%E4%B8%A6%E5%AD%98%E6%AA%94.md)，我們用不到十行的 Python 程式拍下第一張照片，並在資料夾裡找到它。
+**換你試試。** 存一份練習副本，把相機設定的寬高改為 (320, 240)，再讀一次 Shell 裡的前兩個數字。
