@@ -13,3 +13,5 @@ Gemini 網頁版無法直接抓取兩個網址，改提供瀏覽器讀取的 Git
 2026-12-02 10:27:19 台北，第 00 章（slug 同上）依授權更新 zh-TW title、excerpt、content。來源為同一 00 稿，GitHub main 6932140fe52a7bfcb342e7e4032d7b9e0ee9779f；備份 /root/ba5077-00-review-Tyypjh35/db.dump、originals.tar。Local API 比對繁中三欄及英日三欄通過。Chrome 可見新 H1、摘要及獨立安裝與 echo 指令。瀏覽器分頁仍使用原 SEO 標題。新版網址及兩頁文字已送回同一 Gemini 對話；複查確認標題主題與操作順序改善，仍指出摘要與首段重複、環境對照清單及路徑措辭可再調整。此為文字複查，Clean-Room 狀態待驗。
 
 2026-12-02，第 00 章更新繁中正文、摘要、SEO 標題及描述。來源為 GitHub main 3bc77ebd7038b0ba6a2caa90e0bf933333c4bcf9。發布前備份 /root/ba5077-00-final-jWLzinhQ/db.dump 與 originals.tar，pg_restore -l 及 tar 目錄檢查通過。正式頁 HTTP 200，HTML title 為「00｜把課程帶回自己的 Pi」，可見 9 個程式碼區塊，包含三個獨立的環境安裝指令。Local API 回讀核對英日標題、摘要、正文與 SEO 文字一致。原本的 SEO image 空欄表示在英日回讀有結構差異，逐欄比較未發現值變動。
+
+2026-12-02，第 00 章公開繁中正文微調「灰框」用詞，對應 GitHub main e9fef13a87bbde63732f1eee57b66d4d66e9e420。發布前備份 /root/ba5077-00-wording-AACzeg6w/db.dump 與 originals.tar。正式頁與公開 raw 皆回傳 HTTP 200，九個程式碼區塊逐字一致。CMS 差異核對顯示繁中只有正文內容變動。英日回讀的空 SEO 圖片欄仍出現結構差，逐欄值相同。依本次決定，環境對照目前維持清單，CMS 表格待統一處理。
