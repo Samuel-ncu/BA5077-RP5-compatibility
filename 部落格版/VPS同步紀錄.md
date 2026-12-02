@@ -4,5 +4,8 @@
 
 | 章／slug | 來源 | 修改時間 | 備份 | 公開頁 | 狀態 |
 | --- | --- | --- | --- | --- | --- |
-| 00／ba5077-raspberry-pi-os-bookworm-vs-trixie | 部落格版/00-導讀：從 Bookworm 到 Trixie，這套教材改了什麼.md（候驗版本 dba6db8） | — | 待正式變更前執行完整資料庫備份及原文匯出 | 待驗 | STATUS.md 尚無 Clean-Room 通過紀錄，未寫入 |
+| 00／ba5077-raspberry-pi-os-bookworm-vs-trixie | 部落格版/00-導讀：從 Bookworm 到 Trixie，這套教材改了什麼.md（008ea70） | 2026-12-02 10:20:06 台北 | /root/ba5077-00-20261202T021813Z-wMbw/（db.dump、originals/） | HTTP 200、三個環境、兩個程式區塊及 Releases 連結可見 | 單篇授權先公開；實機驗收待辦 |
 | 01～56（各 slug 見 STATUS.md 現稿對照） | 部落格版/NN-*.md | — | 同上 | 待驗 | 等待逐章驗收及第 00 章公開頁確認 |
+
+本次只更新 blog-posts ID 298 的 zh-TW content。完整 PostgreSQL dump 已用 pg_restore -l 讀回目錄，另存 57 篇繁中原文與第 00 章 en、ja 原文。寫入後 Local API 回讀與預期相符，en、ja 標題與正文一致。
+Gemini 網頁版無法直接抓取兩個網址，改提供瀏覽器讀取的 GitHub 原稿及正式頁文字完成審稿。意見：舊標題、摘要與新正文主題不同；環境表轉清單後不易複製指令；Thonny 段需提供第一個 setup 指令及非固定帳號路徑示例。審查對話：https://gemini.google.com/app/8d91452849e90ad2 。
