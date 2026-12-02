@@ -1,19 +1,38 @@
 # 11｜用綠色圓圈檢查 OpenCV
 
-我們讓 Pi 在黑底上畫一個綠圈，存到家目錄。打開圖片，就能檢查畫布大小、顏色和線條。
+這次讓 Pi 畫一個綠圈，存成圖片。打開圖片後，就能確認 OpenCV 能畫圖和存檔。
 
-第一次上課先照第 00 章安裝系統工具，在終端機執行 `bash ~/ba5077/scripts/setup_cv.sh`。看到最後一行直譯器路徑，再到 Thonny 右下角選它。
+## 本課檔案與環境
 
-> **本課檔案與環境**
-> - 使用環境：`~/venvs/aiot-cv`
-> - 環境快速檢查：`~/venvs/aiot-cv/bin/python -c "import cv2; from picamera2 import Picamera2; print('OK')"`
-> - 本機位置：`~/ba5077/chapters/ch11-opencv-env/draw_circle.py`
-> - [GitHub 檢視 draw_circle.py](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch11-opencv-env/draw_circle.py)
-> - 單檔下載：`curl -fLO https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch11-opencv-env/draw_circle.py`
+- 使用環境：~/venvs/aiot-cv
+- 本機位置：~/ba5077/chapters/ch11-opencv-env/draw_circle.py
+- 完整路徑範例：/home/student/ba5077/chapters/ch11-opencv-env/draw_circle.py
+- [GitHub 檢視 draw_circle.py](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch11-opencv-env/draw_circle.py)
 
-在 Pi 上執行 `~/venvs/aiot-cv/bin/python ~/ba5077/chapters/ch11-opencv-env/draw_circle.py`，或用 Thonny 開啟同一份檔案。
+先做第 00 章的系統工具安裝。已設好 aiot-cv 的同學直接到下方「檢查工具是否就緒」。如果還沒有這個環境，在 Pi 桌面「終端機」貼上：
 
-從檔案管理員打開家目錄的 aiot-circle.png。黑色畫布寬 320、高 180，圓心在正中央。再次執行會更新同名圖片。
+```bash
+bash ~/ba5077/scripts/setup_cv.sh
+```
+
+成功時最後一行是自己的 Python 路徑，例如 /home/student/venvs/aiot-cv/bin/python。若顯示找不到腳本，先回第 00 章確認教材下載在 ~/ba5077。
+
+## 檢查工具是否就緒
+
+**前面成功即可跳過。** 如果第 11 章的 aiot-cv 安裝成功，而且之前已確認本課所需套件可以匯入，直接到「在 Thonny 開啟範例」。若要確認工具，在 Pi 的「終端機」執行：
+
+```bash
+"$HOME/venvs/aiot-cv/bin/python" -c "import cv2; print('OK')"
+```
+
+看到 OK 就可繼續。若顯示找不到 Python 執行檔，回第 11 章補做 aiot-cv 安裝。
+若出現 No module named cv2，回第 11 章執行環境建置區塊，等安裝成功後再做這一格。
+
+## 在 Thonny 開啟範例
+
+在 Pi 桌面的 Thonny 確認右下角已切到 aiot-cv。若看不到環境名稱，點右下角並依第 00 章選擇執行檔，例如 /home/student/venvs/aiot-cv/bin/python，再按工具列的紅色停止鍵。從「File（檔案）→ Open（開啟）」選本課檔案。若在選檔視窗找不到，回第 00 章確認教材資料夾，或使用下方的單檔下載。開啟後按工具列的綠色 Run（執行）鍵。
+
+Shell 會先印 OpenCV 版本，再印圖片路徑，例如 /home/student/aiot-circle.png。程式存檔後就結束。打開 Pi 的「檔案管理員」，按 Ctrl+L，貼上 Shell 印出的檔案路徑後按 Enter，看到黑底綠圈就完成。再執行會更新同名圖片。若看到 OSError，先用檔案管理員確認自己的資料夾可寫入，且 aiot-circle.png 不是資料夾。若 Shell 有印路徑卻沒看到圖，先用檔案管理員開圖。遠端 Windows 檔案管理員找不到這個 Pi 路徑。
 
 ```python
 from pathlib import Path
@@ -29,10 +48,20 @@ if not cv2.imwrite(str(output), canvas):
 print(cv2.__version__, output)
 ```
 
-陣列先寫高、再寫寬，畫圓的位置卻用 (x, y)。圓心 (160, 90) 正好是寬與高各一半。色彩依藍、綠、紅排列，只有中間的數值是 255。
+畫布先寫高 180，再寫寬 320。圓心用 (x, y) 定位，(160, 90) 是中間。顏色依藍、綠、紅排列，這裡只把綠色設為 255。
+
+如果 Thonny 報 No module named cv2，先回到右下角核對執行檔，按工具列的紅色停止鍵重新啟動 Shell，再用「檢查工具是否就緒」確認套件。
 
 <!-- INSTRUCTOR_NOTE -->
 
-看見 No module named cv2 時，先看 Thonny 右下角的路徑。選好 aiot-cv 後重啟後端，再做一次上方的快速檢查。
+## 手邊只有單檔下載時
 
-**換你試試**　把半徑從 45 改成 70。猜猜圓會先碰到上緣還是右緣，再打開新圖比對。
+**前面成功即可跳過。** 若要在 Pi 的終端機單獨下載範例，可執行：
+
+```bash
+curl -fL -o "$HOME/draw_circle.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch11-opencv-env/draw_circle.py"
+```
+
+成功時，檔案管理員會在自己的資料夾顯示 draw_circle.py。例如 student 帳號可開 /home/student/draw_circle.py。同名檔會被更新，請先保留自己改過的練習。若下載顯示 404，先核對完整網址，或按上方「GitHub 檢視」找同一個檔名。
+
+**換你試試。** 先在檔案管理員複製第一張圖，另存為 /home/student/aiot-circle-first.png，例如帳號是 student 時可用這個路徑。把半徑 45 改為 70，將程式存為練習副本再執行，比較兩張圖裡圓圈到上緣的距離。

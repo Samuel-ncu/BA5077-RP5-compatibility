@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 args = [a for a in sys.argv[1:] if a != '--seo']; with_seo = '--seo' in sys.argv[1:]
-REVIEWED_METADATA = {f'{chapter:02}' for chapter in range(11)}
+REVIEWED_METADATA = {f'{chapter:02}' for chapter in range(16)}
 repo = Path(args[0]); out = Path(args[1]); wanted = args[2:]
 blog = repo / '部落格版'
 RAW = 'https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/'

@@ -1,19 +1,32 @@
 # 14｜把相機看到的一刻存成 JPEG
 
-我們在家目錄的 Pictures 資料夾留下一張 JPEG。每張照片有自己的時間檔名，再拍一次就能比較兩張。
+把鏡頭對準桌上的課堂素材，存下一張 JPEG。檔名包含拍攝時間，可以連拍兩次再比較。
 
-先完成第 13 章的型號與影格檢查。將鏡頭對準課堂素材，等其他預覽結束，再執行下列程式。
+## 本課檔案與環境
 
-> **本課檔案與環境**
-> - 使用環境：`~/venvs/aiot-cv`
-> - 環境快速檢查：`~/venvs/aiot-cv/bin/python -c "import cv2; from picamera2 import Picamera2; print('OK')"`
-> - 本機位置：`~/ba5077/chapters/ch14-picamera2-photo/capture.py`
-> - [GitHub 檢視 capture.py](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch14-picamera2-photo/capture.py)
-> - 單檔下載：`curl -fLO https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch14-picamera2-photo/capture.py`
+- 使用環境：~/venvs/aiot-cv
+- 本機位置：~/ba5077/chapters/ch14-picamera2-photo/capture.py
+- 完整路徑範例：/home/student/ba5077/chapters/ch14-picamera2-photo/capture.py
+- [GitHub 檢視 capture.py](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch14-picamera2-photo/capture.py)
 
-在 Pi 上執行 `~/venvs/aiot-cv/bin/python ~/ba5077/chapters/ch14-picamera2-photo/capture.py`，或用 Thonny 開啟同一份檔案。
+先完成第 13 章的列相機和取影格。開始前關閉相機預覽和其他取像程式，並避開同學的臉或姓名。
 
-從 Shell 複製輸出的完整路徑到檔案管理員，開圖確認主體在畫面內。檔案大小應大於零。
+## 檢查工具是否就緒
+
+**前面成功即可跳過。** 如果第 11 章的 aiot-cv 安裝成功，而且之前已確認本課所需套件可以匯入，直接到「在 Thonny 開啟範例」。若要確認工具，在 Pi 的「終端機」執行：
+
+```bash
+"$HOME/venvs/aiot-cv/bin/python" -c "from picamera2 import Picamera2; print('OK')"
+```
+
+看到 OK 就可繼續。若顯示找不到 Python 執行檔，回第 11 章補做 aiot-cv 安裝。
+若出現 No module named picamera2，先回第 00 章執行系統工具的安裝步驟，確認其中的 python3-picamera2 安裝完成，再跑第 11 章的建置區塊。不要用 Thonny 的套件管理畫面安裝相機套件。
+
+## 在 Thonny 開啟範例
+
+在 Pi 桌面的 Thonny 確認右下角已切到 aiot-cv。若看不到環境名稱，點右下角並依第 00 章選擇執行檔，例如 /home/student/venvs/aiot-cv/bin/python，再按工具列的紅色停止鍵。從「File（檔案）→ Open（開啟）」選本課檔案。若在選檔視窗找不到，回第 00 章確認教材資料夾，或使用下方的單檔下載。開啟後按工具列的綠色 Run（執行）鍵。
+
+Shell 印出完整路徑與正的檔案大小，例如 /home/student/Pictures/aiot-20261202-101500-123456.jpg。複製自己看到的路徑，在 Pi 的「檔案管理員」按 Ctrl+L，貼上後按 Enter。看到 JPEG 且主體在畫面內就完成。若出現找不到檔案，請貼上這一次輸出的檔名，保留副檔名 .jpg。影像只會存檔，Thonny 執行時沒有預覽是正常的。
 
 ```python
 from datetime import datetime
@@ -33,10 +46,22 @@ with Picamera2() as camera:
 print(output, output.stat().st_size, "bytes")
 ```
 
-create_still_configuration 決定照片的尺寸。start() 後留一秒讓自動曝光調整，capture_file 則按副檔名把照片編成 JPEG。
+create_still_configuration 設定圖片尺寸。相機開啟後等一秒讓曝光調整，capture_file 依副檔名把影像存成 JPEG。檔名包含微秒，短時間重拍也能保留不同檔案。
+
+如果 Thonny 報 No module named picamera2，先回到右下角核對執行檔，按工具列的紅色停止鍵重新啟動 Shell，再用「檢查工具是否就緒」確認套件。
+
+如果看到 Device or resource busy，關掉仍在運作的相機預覽，並用紅色停止鍵停掉先前的取像程式。若仍無法偵測相機，回第 13 章查清單。
 
 <!-- INSTRUCTOR_NOTE -->
 
-Device or resource busy 表示相機可能仍被上一支程式占用，先停止該程式。找不到照片時，依 Shell 列出的 Pictures 路徑開啟。
+## 手邊只有單檔下載時
 
-**換你試試**　把尺寸改成 (640, 480)，保持場景相同再拍一張，比較檔案大小與放大後的細節。
+**前面成功即可跳過。** 若要在 Pi 的終端機單獨下載範例，可執行：
+
+```bash
+curl -fL -o "$HOME/capture.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch14-picamera2-photo/capture.py"
+```
+
+成功時，檔案管理員會在自己的資料夾顯示 capture.py。例如 student 帳號可開 /home/student/capture.py。同名檔會被更新，請先保留自己改過的練習。若下載顯示 404，先核對完整網址，或按上方「GitHub 檢視」找同一個檔名。
+
+**換你試試。** 在練習副本把 (1920, 1080) 改成 (640, 480)，同一場景重拍，打開兩張圖片比較細節。

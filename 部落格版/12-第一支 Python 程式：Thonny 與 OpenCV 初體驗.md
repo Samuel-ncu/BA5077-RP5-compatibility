@@ -1,19 +1,32 @@
 # 12｜一個綠色像素有多亮？
 
-我們做一張只有六個像素的圖片，讓其中一個變綠。把它轉成灰階後，可以直接從數字找回它的位置。
+做一張只有六個像素的圖。把一格染綠，再讓 OpenCV 算出各格的灰階亮度。
 
-在 Thonny 用 File → Open 開啟下列檔案，按綠色 Run。先在 Shell 找到 Hello, Pi! 與直譯器路徑。
+## 本課檔案與環境
 
-> **本課檔案與環境**
-> - 使用環境：`~/venvs/aiot-cv`
-> - 環境快速檢查：`~/venvs/aiot-cv/bin/python -c "import cv2; from picamera2 import Picamera2; print('OK')"`
-> - 本機位置：`~/ba5077/chapters/ch12-first-opencv/first_image.py`
-> - [GitHub 檢視 first_image.py](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch12-first-opencv/first_image.py)
-> - 單檔下載：`curl -fLO https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch12-first-opencv/first_image.py`
+- 使用環境：~/venvs/aiot-cv
+- 本機位置：~/ba5077/chapters/ch12-first-opencv/first_image.py
+- 完整路徑範例：/home/student/ba5077/chapters/ch12-first-opencv/first_image.py
+- [GitHub 檢視 first_image.py](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch12-first-opencv/first_image.py)
 
-在 Pi 上執行 `~/venvs/aiot-cv/bin/python ~/ba5077/chapters/ch12-first-opencv/first_image.py`，或用 Thonny 開啟同一份檔案。
+沿用第 11 章的環境。這一章從 Shell 讀數字，不需要相機或圖片檔。
 
-彩色尺寸是 (2, 3, 3)，灰階是 (2, 3)。第一列中間應有一個非零值，其餘為零。
+## 檢查工具是否就緒
+
+**前面成功即可跳過。** 如果第 11 章的 aiot-cv 安裝成功，而且之前已確認本課所需套件可以匯入，直接到「在 Thonny 開啟範例」。若要確認工具，在 Pi 的「終端機」執行：
+
+```bash
+"$HOME/venvs/aiot-cv/bin/python" -c "import cv2; print('OK')"
+```
+
+看到 OK 就可繼續。若顯示找不到 Python 執行檔，回第 11 章補做 aiot-cv 安裝。
+若出現 No module named cv2，回第 11 章執行環境建置區塊，等安裝成功後再做這一格。
+
+## 在 Thonny 開啟範例
+
+在 Pi 桌面的 Thonny 確認右下角已切到 aiot-cv。若看不到環境名稱，點右下角並依第 00 章選擇執行檔，例如 /home/student/venvs/aiot-cv/bin/python，再按工具列的紅色停止鍵。從「File（檔案）→ Open（開啟）」選本課檔案。若在選檔視窗找不到，回第 00 章確認教材資料夾，或使用下方的單檔下載。開啟後按工具列的綠色 Run（執行）鍵。
+
+先找 Shell 裡的 Hello, Pi! 和 Python 路徑。彩色陣列的尺寸是 (2, 3, 3)，灰階是 (2, 3)。第一列第二格應該是 150，其餘為 0。程式只印出數字，畫面無圖屬正常結果。
 
 ```python
 import sys
@@ -29,10 +42,20 @@ print("彩色", image.shape, "灰階", gray.shape)
 print(gray)
 ```
 
-image[0, 1] 選第一列第二格。最後一維放藍、綠、紅三個值。cvtColor 將三個通道按亮度權重合成一個數，所以綠色轉灰階後也能亮起來。
+image[0, 1] 指第一列第二格。彩色圖的每格有藍、綠、紅三個數。cvtColor 把這三個數換成一個亮度值，圖的位置沒有變。
+
+如果 Thonny 報 No module named cv2，先回到右下角核對執行檔，按工具列的紅色停止鍵重新啟動 Shell，再用「檢查工具是否就緒」確認套件。
 
 <!-- INSTRUCTOR_NOTE -->
 
-如果 Shell 說 No module named cv2，回第 00 章的直譯器步驟，對照 Hello 訊息預期使用的 aiot-cv 路徑。
+## 手邊只有單檔下載時
 
-**換你試試**　把綠色改成 (255, 0, 0)。先猜同一格變亮還是變暗，再比數字。
+**前面成功即可跳過。** 若要在 Pi 的終端機單獨下載範例，可執行：
+
+```bash
+curl -fL -o "$HOME/first_image.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch12-first-opencv/first_image.py"
+```
+
+成功時，檔案管理員會在自己的資料夾顯示 first_image.py。例如 student 帳號可開 /home/student/first_image.py。同名檔會被更新，請先保留自己改過的練習。若下載顯示 404，先核對完整網址，或按上方「GitHub 檢視」找同一個檔名。
+
+**換你試試。** 把 (0, 255, 0) 改成 (255, 0, 0)，在練習副本裡執行一次，比較同一格的灰階亮度。
