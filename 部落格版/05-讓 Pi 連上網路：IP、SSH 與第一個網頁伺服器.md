@@ -25,7 +25,7 @@ systemctl is-active ssh
 在 Windows 筆電開啟「PowerShell」，把 `student` 換成你在 Pi 上建立的帳號，地址換成上一節讀到的值：
 
 ```powershell
-ssh student@192.168.1.42
+ssh -l student 192.168.1.42
 ```
 
 若第一次連線詢問是否接受主機指紋，先和老師核對這台 Pi 的指紋，再接受。用課堂設定的驗證方式登入。登入成功後會看到 Pi 的命令提示，例如 `student@ba5077-pi01:~$`。若 `Permission denied`，先確認使用的是 Pi 帳號，並核對第 04 章選的驗證方式。
