@@ -9,3 +9,5 @@
 
 本次只更新 blog-posts ID 298 的 zh-TW content。完整 PostgreSQL dump 已用 pg_restore -l 讀回目錄，另存 57 篇繁中原文與第 00 章 en、ja 原文。寫入後 Local API 回讀與預期相符，en、ja 標題與正文一致。
 Gemini 網頁版無法直接抓取兩個網址，改提供瀏覽器讀取的 GitHub 原稿及正式頁文字完成審稿。意見：舊標題、摘要與新正文主題不同；環境表轉清單後不易複製指令；Thonny 段需提供第一個 setup 指令及非固定帳號路徑示例。審查對話：https://gemini.google.com/app/8d91452849e90ad2 。
+
+2026-12-02 10:27:19 台北，第 00 章（slug 同上）依授權更新 zh-TW title、excerpt、content。來源為同一 00 稿，GitHub main 6932140fe52a7bfcb342e7e4032d7b9e0ee9779f；備份 /root/ba5077-00-review-Tyypjh35/db.dump、originals.tar。Local API 比對繁中三欄及英日三欄通過。Chrome 可見新 H1、摘要及獨立安裝與 echo 指令。瀏覽器分頁仍使用原 SEO 標題。新版網址及兩頁文字已送回同一 Gemini 對話；複查確認標題主題與操作順序改善，仍指出摘要與首段重複、環境對照清單及路徑措辭可再調整。此為文字複查，Clean-Room 狀態待驗。
