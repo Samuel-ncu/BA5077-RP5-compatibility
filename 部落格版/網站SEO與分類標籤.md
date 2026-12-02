@@ -49,11 +49,11 @@ digithouse.net 上部落格版文章的 SEO、分類（Categories）與標籤（
 | 28 | `ba5077-opencv-frame-difference-motion` | OpenCV、Python | 28｜前後兩張哪裡不一樣：影格差分找移動物體 | DigitHouse | 用像素差找出影像變動，再用既有短片比較第一張與最後一張。 | `lesson26-camera-diff.png` |
 | 29 | `ba5077-opencv-mog-background-subtraction` | OpenCV、Python | 29｜讓背景自己學：MOG 背景減法 | DigitHouse | 逐格更新背景並生成前景遮罩，將最後一張影格和遮罩並排比較。 | `lesson27-camera-mog.png` |
 | 30 | `ba5077-opencv-csrt-object-tracking` | OpenCV、Python | 30｜框住一個目標一路跟：CSRT 追蹤器 | DigitHouse | 用固定起始框在既有短片中追蹤圓形，從四格圖確認框的位置。 | `lesson25-trixie-video-csrt-20261110.png` |
-| 31 | `ba5077-sift-surf-orb-features` | OpenCV、Python | SIFT、SURF、ORB 特徵點比較：OpenCV 特徵偵測入門 | DigitHouse | 認識特徵點與描述子，在 Raspberry Pi 用 OpenCV 比較 SIFT、SURF、ORB 找到的特徵點，並說明 SURF 因專利在目前環境無法使用、程式如何跳過它。 | `lesson31-features.png` |
-| 32 | `ba5077-opencv-feature-matching` | OpenCV、Python | OpenCV 特徵匹配教學：BFMatcher 與雙向檢查 | DigitHouse | 在 Raspberry Pi 用 SIFT 描述子與 BFMatcher 雙向檢查，配對兩張相機校正圖的特徵點，從結果圖找出配錯的連線，說明 L2 距離的用途，以及候選配對數為什麼不等於準確率。 | `lesson31-33-trixie-sift-20261110.png` |
-| 33 | `ba5077-opencv-orb-matching` | OpenCV、Python | OpenCV ORB 特徵匹配教學：免授權的二進位描述子 | DigitHouse | 用免授權的 ORB 在 Raspberry Pi 偵測並配對兩張圖的特徵點，理解二進位描述子與 Hamming 距離，並和 SIFT 比較時注意點數上限與重複圖案造成的錯配。 | `lesson31-33-trixie-orb-20261110.png` |
-| 34 | `ba5077-opencv-panorama-stitching` | OpenCV、Python | OpenCV 全景拼接教學：Stitcher 把相鄰照片接成全景 | DigitHouse | 在 Raspberry Pi 用 OpenCV 的 Stitcher 把三張相鄰照片拼成全景，看懂 status 0 與 1 的意思，並用重疊太少的照片示範失敗時該補照片而不是調程式。 | `lesson36-thonny-run-20261111.png` |
-| 35 | `ba5077-opencv-haar-face-detection` | OpenCV、Python | OpenCV Haar 臉部偵測教學：找出臉在哪裡 | DigitHouse | 在 Raspberry Pi 用 OpenCV 內建的 Haar 級聯分類器找臉，學會用 cv2.data.haarcascades 載入模型、調整 detectMultiScale 參數，並分清楚臉部偵測和臉部辨識的差別。 | `lesson22-trixie-thonny-closed-20261110.jpg` |
+| 31 | `ba5077-sift-surf-orb-features` | OpenCV、Python | 31｜影像的指紋：SIFT、SURF、ORB 比一比 | DigitHouse | 在同一組圖片比較特徵點的位置，認識不同 OpenCV 建置對 SURF 的支援差異。 | `lesson31-features.png` |
+| 32 | `ba5077-opencv-feature-matching` | OpenCV、Python | 32｜兩張圖怎麼對起來：特徵匹配 | DigitHouse | 用 SIFT 描述圖案並做雙向配對，從結果圖辨認可能的錯配。 | `lesson31-33-trixie-sift-20261110.png` |
+| 33 | `ba5077-opencv-orb-matching` | OpenCV、Python | 33｜用 ORB 找特徵點並配對 | DigitHouse | 從 ORB 的數量及連線圖理解二進位描述子的配對方式。 | `lesson31-33-trixie-orb-20261110.png` |
+| 34 | `ba5077-opencv-panorama-stitching` | OpenCV、Python | 34｜把相鄰照片接成全景 | DigitHouse | 用相鄰港口照片練習拼接，從狀態碼和輸出 JPG 判斷成功或缺少重疊。 | `lesson36-thonny-run-20261111.png` |
+| 35 | `ba5077-opencv-haar-face-detection` | OpenCV、Python | 35｜找出臉在哪裡：Haar 臉部偵測 | DigitHouse | 用生成素材與空白對照檢查 Haar 模型，再打開結果圖看臉框位置。 | `lesson22-trixie-thonny-closed-20261110.jpg` |
 | 36 | `ba5077-opencv-lbph-face-recognition` | OpenCV、Python | OpenCV LBPH 臉部辨識教學：偵測、訓練、預測 | DigitHouse | 用 OpenCV 擴充模組的 LBPH 辨識器走一次臉部辨識流程：偵測臉、裁成同樣大小、訓練與預測，並說明距離值的意思，以及為什麼同一張臉自我預測不能代表準確率。 | `lesson23-trixie-lbph-closed-20261110.jpg` |
 | 37 | `ba5077-opencv-dnn-face-detection` | OpenCV、Python、AI | OpenCV DNN 人臉偵測教學：用神經網路找臉 | DigitHouse | 在 Raspberry Pi 用 OpenCV DNN 模組載入訓練好的人臉模型，學會 blobFromImage 與 forward，從輸出張量讀出信心分數和方框，並和傳統的 Haar 方法比較。 | `lesson37-thonny-clean.png` |
 | 38 | `ba5077-yolov4-tiny-object-detection` | Camera、Picamera2、OpenCV、Python、AI | YOLOv4-tiny 物件偵測教學：OpenCV 單張圖與即時相機 | DigitHouse | 用 OpenCV DNN 載入 YOLOv4-tiny，在 Raspberry Pi 偵測杯子、蘋果、香蕉，學會解碼 YOLO 輸出、用非極大值抑制去掉重疊框，再接上 Picamera2 做即時偵測。 | `lesson38-camera-yolov4.png` |
