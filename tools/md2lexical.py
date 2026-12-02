@@ -104,6 +104,9 @@ def convert(md, images):
     while i < len(lines):
         line = lines[i]
         s = line.strip()
+        if re.fullmatch(r'<!-- INSTRUCTOR_NOTE(?::.*?)? -->', s):
+            i += 1
+            continue
         if not s:
             i += 1
             continue
@@ -139,7 +142,15 @@ def convert(md, images):
             rows = []
             while i < len(lines) and lines[i].strip().startswith('|'):
                 rows.append(lines[i]); i += 1
-            nodes.append(table_to_list(rows))
+            if cells(rows[0]) == ['章節', '使用環境', '用來做什麼']:
+                # The site supports headings and lists. Keep each field on its own line.
+                for row in rows[2:]:
+                    chapter, environment, purpose = cells(row)
+                    nodes.append(block('heading', inline('第 ' + chapter + ' 章'), tag='h3'))
+                    nodes.append(make_list([inline('使用環境：' + environment),
+                                            inline('用途：' + purpose)], 'bullet'))
+            else:
+                nodes.append(table_to_list(rows))
             continue
         if s.startswith('>'):
             paras, cur = [], []
@@ -215,9 +226,13 @@ for fname, alt in images.items():
                              'b64': base64.b64encode(data).decode()})
 TAGS = {'AI': 'digithouse-ai', 'Camera': 'digithouse-camera', 'Libcamera': 'digithouse-libcamera', 'Linux': 'digithouse-linux',
         'OpenCV': 'digithouse-opencv', 'Picamera2': 'digithouse-picamera2', 'Python': 'digithouse-python'}
-if with_seo:
+if with_seo or '00' in wanted:
     table = (blog / '網站SEO與分類標籤.md').read_text(encoding='utf-8')
     rows = {m.group(1): m for m in re.finditer(r'^\| (\d\d) \| `([^`]+)` \| ([^|]+) \| ([^|]+?) \| DigitHouse \| ([^|]+?) \| `?([^`|]+?)`? \|$', table, re.M)}
+    for post in bundle['posts']:
+        if post['nn'] == '00':
+            post['excerpt'] = rows['00'].group(5)
+if with_seo:
     names = {image['filename'] for image in bundle['images']} | set(images)
     for post in bundle['posts']:
         row = rows[post['nn']]
@@ -226,7 +241,7 @@ if with_seo:
         image = None if image == '—' else image
         assert image is None or image in names, image
         tags = [] if row.group(3).strip() == '—' else [TAGS[t] for t in row.group(3).split('、')]
-        post['seo'] = {'title': row.group(4) + ' | DigitHouse', 'description': row.group(5), 'image': image}
+        post['seo'] = {'title': row.group(4) if post['nn'] == '00' else row.group(4) + ' | DigitHouse', 'description': row.group(5), 'image': image}
         post['extraTags'] = tags
     bundle['categories'] = ['course-ba5077', 'digithouse-technical-articles']
     bundle['baseTags'] = ['digithouse-aiot', 'digithouse-aiot-product-development', 'digithouse-raspberry-pi']

@@ -18,7 +18,7 @@ digithouse.net 上部落格版文章的 SEO、分類（Categories）與標籤（
 
 | 篇 | slug | 主題標籤 | SEO 標題 | SEO 描述 | SEO 圖片 |
 | --- | --- | --- | --- | --- | --- |
-| 00 | `ba5077-raspberry-pi-os-bookworm-vs-trixie` | Python、OpenCV、Picamera2 | Raspberry Pi OS Bookworm 與 Trixie 差異：教材升級導讀 | DigitHouse | Raspberry Pi OS 從 Bookworm（Debian 12）到 Trixie（Debian 13）改了什麼？整理 Python 3.13、wayvnc、OpenCV、MediaPipe、虛擬環境與相機的差異，並附官方與實測出處。 | — |
+| 00 | `ba5077-raspberry-pi-os-bookworm-vs-trixie` | Python、OpenCV、Picamera2 | 00｜把課程帶回自己的 Pi | DigitHouse | 第一次上課，從下載教材到看見 check_camera.py，再用 Thonny 確認影像課的 Python 路徑。文末附上網路中斷時的還原方式。 | — |
 | 01 | `ba5077-aiot-course-roadmap` | AI | BA5077 AIoT 產品發展實作課程地圖：從問題到原型 | DigitHouse | BA5077 AIoT 產品發展實作課程導覽：認識 AIoT 的資料流程與 56 篇學習路線，再用產品規劃表把生活問題變成可以驗證的 Raspberry Pi 原型題目。 | — |
 | 02 | `ba5077-raspberry-pi-5-hardware-check` | Linux | 認識 Raspberry Pi 5：用指令查型號、記憶體與系統版本 | DigitHouse | 零基礎認識 Raspberry Pi 5：CPU、RAM、儲存與作業系統各自負責什麼，用七行終端機指令查出型號、架構、記憶體與 Raspberry Pi OS Trixie 版本，附實測輸出與截圖。 | `lesson02-trixie-system.png` |
 | 03 | `ba5077-raspberry-pi-network-linux-basics` | Linux | Raspberry Pi 網路與 Linux 入門：介面狀態與名稱解析 | DigitHouse | 網路連不上怎麼查？在 Raspberry Pi 上檢查網路介面狀態與 localhost 名稱解析，並認識 Linux 核心、發行版與目錄結構，附 Trixie 實測輸出與截圖。 | `lesson03-trixie-network.png` |
