@@ -19,11 +19,11 @@ digithouse.net 上部落格版文章的 SEO、分類（Categories）與標籤（
 | 篇 | slug | 主題標籤 | SEO 標題 | SEO 描述 | SEO 圖片 |
 | --- | --- | --- | --- | --- | --- |
 | 00 | `ba5077-raspberry-pi-os-bookworm-vs-trixie` | Python、OpenCV、Picamera2 | 00｜把課程帶回自己的 Pi | DigitHouse | 第一次上課，從下載教材到看見 check_camera.py，再用 Thonny 確認影像課的 Python 路徑。文末附上網路中斷時的還原方式。 | — |
-| 01 | `ba5077-aiot-course-roadmap` | AI | BA5077 AIoT 產品發展實作課程地圖：從問題到原型 | DigitHouse | BA5077 AIoT 產品發展實作課程導覽：認識 AIoT 的資料流程與 56 篇學習路線，再用產品規劃表把生活問題變成可以驗證的 Raspberry Pi 原型題目。 | — |
-| 02 | `ba5077-raspberry-pi-5-hardware-check` | Linux | 認識 Raspberry Pi 5：用指令查型號、記憶體與系統版本 | DigitHouse | 零基礎認識 Raspberry Pi 5：CPU、RAM、儲存與作業系統各自負責什麼，用七行終端機指令查出型號、架構、記憶體與 Raspberry Pi OS Trixie 版本，附實測輸出與截圖。 | `lesson02-trixie-system.png` |
-| 03 | `ba5077-raspberry-pi-network-linux-basics` | Linux | Raspberry Pi 網路與 Linux 入門：介面狀態與名稱解析 | DigitHouse | 網路連不上怎麼查？在 Raspberry Pi 上檢查網路介面狀態與 localhost 名稱解析，並認識 Linux 核心、發行版與目錄結構，附 Trixie 實測輸出與截圖。 | `lesson03-trixie-network.png` |
-| 04 | `ba5077-install-raspberry-pi-os-imager` | Linux | Raspberry Pi OS 安裝教學：Imager 燒錄與第一次開機 | DigitHouse | 用 Raspberry Pi Imager 把 Raspberry Pi OS 燒錄到 microSD：選機型與系統、設定帳號與 SSH、第一次開機後的檢查項目，以及按下寫入前一定要確認的事。 | — |
-| 05 | `ba5077-raspberry-pi-ssh-apache` | Linux、Python | Raspberry Pi SSH 與 Apache 網頁伺服器入門教學 | DigitHouse | 確認 Raspberry Pi 的 SSH 服務，用 Python 理解 HTTP 請求與回應，再用 APT 安裝 Apache 2.4，讓另一台電腦打開 Pi 的網頁，附實測輸出與排錯表。 | `lesson04-trixie-cross-http-20261110.jpg` |
+| 01 | `ba5077-aiot-course-roadmap` | AI | 01｜這門課要帶你做出什麼？BA5077 AIoT 課程地圖 | DigitHouse | 跟著零件清點的例子，寫下專題要觀察的輸入、要交付的結果，以及三種比對情境。 | — |
+| 02 | `ba5077-raspberry-pi-5-hardware-check` | Linux | 02｜認識你的小電腦：Raspberry Pi 5 與 Raspberry Pi OS | DigitHouse | 讓 Pi 回報自己的機型、系統與資源，學會看懂架構、CPU 核心數、記憶體與儲存容量。 | `lesson02-trixie-system.png` |
+| 03 | `ba5077-raspberry-pi-network-linux-basics` | Linux | 03｜網路與作業系統入門：介面狀態、名稱解析與 Linux 目錄 | DigitHouse | 練習辨認 Pi 的有線和無線介面，查 localhost 並找到個人資料與暫存的位置。 | `lesson03-trixie-network.png` |
+| 04 | `ba5077-install-raspberry-pi-os-imager` | Linux | 04｜動手安裝 Raspberry Pi OS：用 Imager 燒錄與第一次開機 | DigitHouse | 從辨認備用卡開始，在 Imager 選好機型與桌面系統，再開機確認版本。 | — |
+| 05 | `ba5077-raspberry-pi-ssh-apache` | Linux、Python | 05｜讓 Pi 連上網路：IP、SSH 與第一個網頁伺服器 | DigitHouse | 在課堂網路上用 Windows 登入 Pi，從本機及筆電兩邊驗證 Apache 的預設首頁。 | `lesson04-trixie-cross-http-20261110.jpg` |
 | 06 | `ba5077-raspberry-pi-wayvnc-remote-desktop` | — | Raspberry Pi 5 遠端桌面：wayvnc 與 VNC Viewer 設定 | DigitHouse | 在 Raspberry Pi 5（Trixie）確認 wayvnc 服務，用 Windows 的 VNC Viewer 遠端操作桌面；另介紹不需要 IP 的 Raspberry Pi Connect 桌面分享，附排錯表。 | `lesson10-connect-screen-20261110.jpg` |
 | 07 | `ba5077-mobaxterm-x11-forwarding` | Linux | MobaXterm X11 轉發：把 Raspberry Pi 視窗顯示在 Windows | DigitHouse | 用 MobaXterm 的 X11 轉發，把 Raspberry Pi 上的程式視窗顯示在 Windows；說明 SSH、X11 與 VNC 的差別，並示範 Raspberry Pi Connect 遠端終端機。 | `lesson06-trixie-connect-status.png` |
 | 08 | `ba5077-linux-terminal-commands` | Linux | Raspberry Pi 終端機入門：常用 UNIX 指令實作 | DigitHouse | 在 Raspberry Pi 的練習資料夾裡實際操作 mkdir、mv、chmod、grep、tar、df 等 UNIX 指令，看懂 sudo、apt、systemctl，並學會哪些指令會覆寫或刪除資料。 | `lesson09-trixie-move-permission-20261110.jpg` |

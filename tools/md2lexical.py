@@ -15,6 +15,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 args = [a for a in sys.argv[1:] if a != '--seo']; with_seo = '--seo' in sys.argv[1:]
+REVIEWED_METADATA = {'00', '01', '02', '03', '04', '05'}
 repo = Path(args[0]); out = Path(args[1]); wanted = args[2:]
 blog = repo / '部落格版'
 RAW = 'https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/'
@@ -226,12 +227,16 @@ for fname, alt in images.items():
                              'b64': base64.b64encode(data).decode()})
 TAGS = {'AI': 'digithouse-ai', 'Camera': 'digithouse-camera', 'Libcamera': 'digithouse-libcamera', 'Linux': 'digithouse-linux',
         'OpenCV': 'digithouse-opencv', 'Picamera2': 'digithouse-picamera2', 'Python': 'digithouse-python'}
-if with_seo or '00' in wanted:
+if with_seo or REVIEWED_METADATA.intersection(wanted):
     table = (blog / '網站SEO與分類標籤.md').read_text(encoding='utf-8')
     rows = {m.group(1): m for m in re.finditer(r'^\| (\d\d) \| `([^`]+)` \| ([^|]+) \| ([^|]+?) \| DigitHouse \| ([^|]+?) \| `?([^`|]+?)`? \|$', table, re.M)}
     for post in bundle['posts']:
-        if post['nn'] == '00':
-            post['excerpt'] = rows['00'].group(5)
+        if post['nn'] in REVIEWED_METADATA:
+            row = rows[post['nn']]
+            assert row.group(2) == post['slug']
+            assert row.group(4) == post['title']
+            post['excerpt'] = row.group(5)
+            post['seo'] = {'title': post['title'], 'description': post['excerpt']}
 if with_seo:
     names = {image['filename'] for image in bundle['images']} | set(images)
     for post in bundle['posts']:
@@ -239,9 +244,12 @@ if with_seo:
         assert row.group(2) == post['slug'], (row.group(2), post['slug'])
         image = row.group(6).strip()
         image = None if image == '—' else image
-        assert image is None or image in names, image
+        assert image is None or image in names or post['nn'] in REVIEWED_METADATA, image
         tags = [] if row.group(3).strip() == '—' else [TAGS[t] for t in row.group(3).split('、')]
-        post['seo'] = {'title': row.group(4) if post['nn'] == '00' else row.group(4) + ' | DigitHouse', 'description': row.group(5), 'image': image}
+        if post['nn'] not in REVIEWED_METADATA:
+            post['seo'] = {'title': row.group(4) + ' | DigitHouse', 'description': row.group(5), 'image': image}
+        elif post['nn'] == '00' or image in names:
+            post['seo']['image'] = image
         post['extraTags'] = tags
     bundle['categories'] = ['course-ba5077', 'digithouse-technical-articles']
     bundle['baseTags'] = ['digithouse-aiot', 'digithouse-aiot-product-development', 'digithouse-raspberry-pi']
