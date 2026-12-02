@@ -44,11 +44,11 @@ digithouse.net 上部落格版文章的 SEO、分類（Categories）與標籤（
 | 23 | `ba5077-opencv-contour-detection` | OpenCV、Python | 23｜找出物體的外框：輪廓偵測 | DigitHouse | 用色彩選出物體、畫出外框，再用面積與由左至右的編號核對。 | `lesson29-trixie-public-contours-20261110.png` |
 | 24 | `ba5077-opencv-polygon-approximation` | OpenCV、Python | 24｜把輪廓簡化成多邊形 | DigitHouse | 用方塊確認多邊形的頂點，再以教材圖比較不同形狀的簡化結果。 | `lesson34-camera-polygons.png` |
 | 25 | `ba5077-opencv-convex-hull-defects` | OpenCV、Python | 25｜凸包與凹缺點 | DigitHouse | 用合成凹形辨認外包線與凹點，再從教材照片觀察深度門檻的效果。 | `lesson35-camera-hull.png` |
-| 26 | `ba5077-opencv-hough-circles` | OpenCV、Python | OpenCV 霍夫圓偵測教學：HoughCircles 參數怎麼調 | DigitHouse | 用 OpenCV 的 HoughCircles 在相機拍攝的校正圖上找出圓心與半徑，逐一說明 dp、minDist、param1、param2 與半徑範圍的作用，以及沒找到圓時要處理的 None。 | `shapes-circles.png` |
-| 27 | `ba5077-opencv-hsv-color-tracking` | Camera、Picamera2、OpenCV、Python | Picamera2 顏色追蹤教學：OpenCV HSV 紅色偵測與框選 | DigitHouse | 用 Picamera2 連續取像，把影格轉成 HSV、以兩段紅色範圍做遮罩，框出最大的紅色區塊並畫出移動軌跡；Raspberry Pi 5 實測 20 秒 1606 張影格全部偵測到，附排錯表。 | `lesson28-thonny-camera-tracking-20261111.png` |
-| 28 | `ba5077-opencv-frame-difference-motion` | OpenCV、Python | OpenCV 影格差分教學：absdiff 找出畫面中的移動 | DigitHouse | 用 OpenCV 的 absdiff 與門檻比較前後兩張影格，找出畫面中改變的像素，說明移動物體為何在舊位置與新位置都留下白色，以及光線與文字變化造成的誤報。 | `lesson26-camera-diff.png` |
-| 29 | `ba5077-opencv-mog-background-subtraction` | OpenCV、Python | OpenCV MOG 背景減法教學：讓程式自己學習背景 | DigitHouse | 用 OpenCV 擴充模組的 MOG 背景減法處理 Raspberry Pi 相機短影片，理解背景模型如何隨影格更新、前景遮罩代表什麼，並說明原文程式其實使用 GMG。 | `lesson27-camera-mog.png` |
-| 30 | `ba5077-opencv-csrt-object-tracking` | OpenCV、Python | OpenCV CSRT 目標追蹤教學：框住目標一路跟隨 | DigitHouse | 用 OpenCV 的 CSRT 追蹤器在 Raspberry Pi 上追蹤短影片中的圓形，說明 init 與 update、追蹤框的 (x, y, 寬, 高)，以及回報成功不等於框得準。 | `lesson25-trixie-video-csrt-20261110.png` |
+| 26 | `ba5077-opencv-hough-circles` | OpenCV、Python | 26｜找圓形：霍夫圓偵測 | DigitHouse | 在教材圖上辨認圓心與半徑，用輸出的綠色標記核對找到的圓。 | `shapes-circles.png` |
+| 27 | `ba5077-opencv-hsv-color-tracking` | Camera、Picamera2、OpenCV、Python | 27｜跟著顏色走：HSV 紅色偵測與框選 | DigitHouse | 用紅色範圍從相機影格找目標，對照白色遮罩、綠框與中心座標。 | `lesson28-thonny-camera-tracking-20261111.png` |
+| 28 | `ba5077-opencv-frame-difference-motion` | OpenCV、Python | 28｜前後兩張哪裡不一樣：影格差分找移動物體 | DigitHouse | 用像素差找出影像變動，再用既有短片比較第一張與最後一張。 | `lesson26-camera-diff.png` |
+| 29 | `ba5077-opencv-mog-background-subtraction` | OpenCV、Python | 29｜讓背景自己學：MOG 背景減法 | DigitHouse | 逐格更新背景並生成前景遮罩，將最後一張影格和遮罩並排比較。 | `lesson27-camera-mog.png` |
+| 30 | `ba5077-opencv-csrt-object-tracking` | OpenCV、Python | 30｜框住一個目標一路跟：CSRT 追蹤器 | DigitHouse | 用固定起始框在既有短片中追蹤圓形，從四格圖確認框的位置。 | `lesson25-trixie-video-csrt-20261110.png` |
 | 31 | `ba5077-sift-surf-orb-features` | OpenCV、Python | SIFT、SURF、ORB 特徵點比較：OpenCV 特徵偵測入門 | DigitHouse | 認識特徵點與描述子，在 Raspberry Pi 用 OpenCV 比較 SIFT、SURF、ORB 找到的特徵點，並說明 SURF 因專利在目前環境無法使用、程式如何跳過它。 | `lesson31-features.png` |
 | 32 | `ba5077-opencv-feature-matching` | OpenCV、Python | OpenCV 特徵匹配教學：BFMatcher 與雙向檢查 | DigitHouse | 在 Raspberry Pi 用 SIFT 描述子與 BFMatcher 雙向檢查，配對兩張相機校正圖的特徵點，從結果圖找出配錯的連線，說明 L2 距離的用途，以及候選配對數為什麼不等於準確率。 | `lesson31-33-trixie-sift-20261110.png` |
 | 33 | `ba5077-opencv-orb-matching` | OpenCV、Python | OpenCV ORB 特徵匹配教學：免授權的二進位描述子 | DigitHouse | 用免授權的 ORB 在 Raspberry Pi 偵測並配對兩張圖的特徵點，理解二進位描述子與 Hamming 距離，並和 SIFT 比較時注意點數上限與重複圖案造成的錯配。 | `lesson31-33-trixie-orb-20261110.png` |
