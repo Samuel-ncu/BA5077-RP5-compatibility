@@ -1,6 +1,8 @@
 # 00｜把課程帶回自己的 Pi
 
-在 Raspberry Pi 5 的桌面開啟終端機。我們先把整套課程放進自己的家目錄，這樣上課時，老師說的檔名就能直接找到。第一次執行：
+這一章會帶你把教材下載到 Raspberry Pi 5、建立影像課用的 Python 環境，並讓 Thonny 選到同一個直譯器。
+
+在 Pi 的桌面開啟終端機，執行下面這組指令。教材會放進你家目錄裡的 ba5077 資料夾。
 
 ```bash
 sudo apt update
@@ -22,11 +24,21 @@ ls chapters/ch13-camera-check
 | 39～45 | `bash ~/ba5077/scripts/setup_yolo.sh` | `~/venvs/aiot-yolo` | CPU 推論、YOLO、Flask |
 | 47～53 | `bash ~/ba5077/scripts/setup_edge.sh` | `~/venvs/aiot-edge` | LiteRT 與 MediaPipe Tasks |
 
-00～10 主要使用系統工具。46 使用 Ollama 服務。從 11 開始時只需要第一列。
+00～10 主要使用系統工具。46 使用 Ollama 服務。準備第 11 章時，先在 Pi 的終端機執行這一行，等安裝結束再打開 Thonny。
+
+```bash
+bash ~/ba5077/scripts/setup_cv.sh
+```
 
 ## 把 Thonny 接到剛建好的環境
 
-複製腳本最後印出的完整路徑。打開 Thonny，點右下角的直譯器名稱，選擇設定直譯器。在本機 Python 的執行檔欄選擇瀏覽，指定剛印出的 `bin/python`，確認後重啟後端。若檔案選擇器看不到家目錄縮寫，貼入腳本印出的完整路徑。
+在同一個終端機印出你的直譯器路徑，把輸出的整行複製起來。若你的帳號是 student，就會看到 /home/student/venvs/aiot-cv/bin/python。
+
+```bash
+echo "$HOME/venvs/aiot-cv/bin/python"
+```
+
+打開 Thonny，點右下角的直譯器名稱，選擇設定直譯器。在本機 Python 的執行檔欄選擇瀏覽，指定剛印出的 `bin/python`，確認後重啟後端。若檔案選擇器看不到家目錄縮寫，貼入腳本印出的完整路徑。
 
 在 Thonny 的 Shell 輸入 `import sys; print(sys.executable)`。它應該指向你自己的 venvs 目錄。若執行相機範例時跳出 No module named picamera2，先確認直譯器路徑，再確認上面的 apt 指令已成功完成。
 
