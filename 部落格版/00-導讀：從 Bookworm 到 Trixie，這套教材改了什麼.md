@@ -1,6 +1,42 @@
 # 00｜把課程帶回自己的 Pi
 
-在 Raspberry Pi 5 的桌面打開「終端機」。今天先把教材放到自己的資料夾，再讓 Thonny 使用影像課的 Python。把下方指令區塊裡的內容複製到終端機，按 Enter 執行。
+先確認 Pi 的系統版本，再把教材放到自己的資料夾，讓 Thonny 使用影像課的 Python。
+
+## 先確認 Pi 已經是 Trixie 64 位元
+
+BA5077 使用 Raspberry Pi 5 與 Raspberry Pi OS Trixie 64 位元桌面版。你手上的 Pi 如果已開機，先在桌面打開「終端機」，複製下面的指令區塊，按 Enter。
+
+```bash
+grep '^VERSION_CODENAME=' /etc/os-release
+```
+
+看到 `VERSION_CODENAME=trixie`，再確認是不是 64 位元。看到 `bookworm` 或其他代號，先備份作業，再看下一段的安裝方式。
+
+```bash
+uname -m
+```
+
+看到 `aarch64` 就是本課使用的 64 位元系統。兩項皆符合時，直接跳到「安裝系統工具」。若看到 `armv7l`，用下方指定的 64 位元映像另開一張卡。
+
+## 只有需要安裝系統時才寫卡
+
+**前面成功即可跳過。** 第一次裝機，或需要換回課程版本時，下載 **2026-12-02 的 Trixie 64 位元桌面版**。日期是映像版本。學期中即使 Imager 的推薦項目換版，仍使用這份指定映像。
+
+- [下載指定的官方 Trixie 映像](https://downloads.raspberrypi.com/raspios_arm64/images/raspios_arm64-2026-12-02/2026-12-02-raspios-trixie-arm64.img.xz)
+- [BA5077 v1.0.0 版本與下載資料](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/releases/tag/v1.0.0)
+- 檔名為 `2026-12-02-raspios-trixie-arm64.img.xz`。SHA-256 應為 `8a224ffdf4c755418d74419a0e5a3a73e3017f546e4d8af1b95a0696fdb240b5`。
+
+如果在 Windows 下載，可開啟 PowerShell 檢查。下列範例假設下載檔放在目前帳號的「下載」資料夾。
+
+```powershell
+Get-FileHash -LiteralPath "$env:USERPROFILE\Downloads\2026-12-02-raspios-trixie-arm64.img.xz" -Algorithm SHA256
+```
+
+看到 `Hash` 欄的值與上面相同即可，大寫或小寫都可以。若找不到檔案，在「檔案總管」確認下載位置與檔名。若雜湊不同，重新從指定連結下載。
+
+用 [Raspberry Pi Imager](https://www.raspberrypi.com/software/) 選 **Raspberry Pi 5**，在 **OS** 清單最下方選 **Use custom**，開啟剛下載的 `.img.xz`。選空的或已備份的 microSD 卡，再按「Write」。寫入會清空所選的卡，請先核對容量和名稱。看到 **Done** 後把卡插入 Pi 開機，再核對上一節的兩個輸出。若需要完整的首次開機畫面，接著看[第 04 章](https://digithouse.net/blog/ba5077-install-raspberry-pi-os-imager?locale=zh-TW)。
+
+學期中可照常安裝 Trixie 的安全更新。遇到下一個系統大版本時，等課程公告確認支援，再另用備用卡安裝。[Raspberry Pi 官方系統更新說明](https://www.raspberrypi.com/documentation/computers/os.html#update-your-current-raspberry-pi-software)
 
 ## 安裝系統工具
 
