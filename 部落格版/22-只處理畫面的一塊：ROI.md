@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 import cv2
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch22-roi'
 image = np.zeros((240, 320, 3), dtype=np.uint8)
 roi = image[30:110, 50:150]
 roi[:] = (0, 255, 0)
@@ -59,7 +59,7 @@ ROI 就是你指定要處理的那一塊。切片先寫上下的 y，再寫左�
 from pathlib import Path
 import cv2
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch22-roi'
 
 image = cv2.imread(str(folder / 'objects-board.png'))
 if image is None:
@@ -120,9 +120,9 @@ finally:
 **前面成功即可跳過。** 若沒有完整教材資料夾，在 Pi「終端機」下載：
 
 ```bash
-curl -fL -o "$HOME/color_roi.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch22-roi/color_roi.py"
+curl -fL --create-dirs -o "$HOME/ba5077/chapters/ch22-roi/color_roi.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch22-roi/color_roi.py"
 ```
 
-用檔案管理員確認 `~/color_roi.py`。同名檔會更新，先保留自己的練習。若下載顯示 404，核對上面的 GitHub 檢視連結。
+用檔案管理員確認 `~/ba5077/chapters/ch22-roi/color_roi.py`。同名檔會更新，先保留自己的練習。若下載顯示 404，核對上面的 GitHub 檢視連結。
 
 **換你試試。** 把切片的起點 y 從 30 改為 40，比較 Shell 印出的 ROI 高度和存下的方塊。

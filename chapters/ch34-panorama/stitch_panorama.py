@@ -3,7 +3,7 @@ import time
 
 import cv2
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch34-panorama'
 WIDTH = 800
 CHECK_GAP = False
 

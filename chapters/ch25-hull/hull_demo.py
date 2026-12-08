@@ -1,7 +1,7 @@
 from pathlib import Path
 import cv2
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch25-hull'
 import numpy as np
 points = np.array([[10, 10], [80, 10], [80, 80], [50, 50], [10, 80]], dtype=np.int32).reshape(-1, 1, 2)
 hull = cv2.convexHull(points, returnPoints=False)

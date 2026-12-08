@@ -9,7 +9,7 @@ MAX_SECONDS = 20      # 最長錄影秒數；想錄久一點就改這個數字
 FPS = 10              # 要求相機每秒給 10 張，也當作影片的播放速度
 SIZE = (640, 480)     # 寬, 高
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch17-video-preview'
 video_path = folder / "ch17-live.avi"
 preview_path = folder / "ch17-live-preview.png"
 

@@ -1,7 +1,7 @@
 from pathlib import Path
 import cv2
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch28-difference'
 
 video = cv2.VideoCapture(str(folder / 'lesson16-camera.avi'))
 frames = []

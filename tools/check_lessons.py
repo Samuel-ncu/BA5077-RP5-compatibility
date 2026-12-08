@@ -126,6 +126,10 @@ def check():
         except SyntaxError as exc:
             issues.append({'script': path.name, 'error': exc.msg, 'line': exc.lineno})
     # 只檢查面向學生的 NN-*.md 文章；比對紀錄、同步紀錄等內部文件不在範圍內。
+    # 學生常把程式貼進未存檔的 Thonny 分頁執行，那時沒有 __file__，所以章節程式一律用 Path.home() 定位。
+    for path in sorted((ROOT / 'chapters').glob('*/*.py')):
+        if '__file__' in path.read_text(encoding='utf-8-sig'):
+            issues.append({'file': path.relative_to(ROOT).as_posix(), 'rule': 'dunder_file_in_chapter_code'})
     blog = sorted((ROOT / '部落格版').glob('[0-9][0-9]-*.md'))
     for path in blog:
         issues.extend(check_home_paths(path))

@@ -1,7 +1,7 @@
 from pathlib import Path
 import cv2
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch28-difference'
 import numpy as np
 background = np.zeros((100, 100), dtype=np.uint8)
 current = background.copy()

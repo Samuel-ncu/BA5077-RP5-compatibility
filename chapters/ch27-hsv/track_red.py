@@ -13,7 +13,7 @@ MIN_AREA = 500            # 小於這個面積（像素）的紅色區塊當作�
 LOWER_RED_1, UPPER_RED_1 = (0, 120, 80), (10, 255, 255)
 LOWER_RED_2, UPPER_RED_2 = (170, 120, 80), (179, 255, 255)
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch27-hsv'
 result_path = folder / "ch27-red-track.png"
 
 camera = Picamera2()

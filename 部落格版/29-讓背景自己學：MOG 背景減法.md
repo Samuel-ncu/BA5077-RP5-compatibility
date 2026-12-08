@@ -24,7 +24,7 @@ Shell 應印 MOG created: True、frames processed: 12，另有 last mask nonzero
 from pathlib import Path
 import cv2
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch29-mog'
 
 if not hasattr(cv2, 'bgsegm'):
     raise RuntimeError('目前 OpenCV 缺少 bgsegm，無法建立 MOG')
@@ -72,9 +72,9 @@ MOG 每讀一張就更新背景。右邊白色代表程式判成前景的位置�
 **前面成功即可跳過。** 若手邊沒有教材資料夾，在 Pi 的「終端機」下載：
 
 ```bash
-curl -fL -o "$HOME/subtract_background.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch29-mog/subtract_background.py"
+curl -fL --create-dirs -o "$HOME/ba5077/chapters/ch29-mog/subtract_background.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch29-mog/subtract_background.py"
 ```
 
-用檔案管理員確認自己的檔案，例如 `~/subtract_background.py`。若回傳 404，核對上面的 GitHub 檢視連結。這會更新同名檔，先保留自己的練習。若單獨下載，請把本章素材也放在同一個資料夾。
+用檔案管理員確認自己的檔案，例如 `~/ba5077/chapters/ch29-mog/subtract_background.py`。若回傳 404，核對上面的 GitHub 檢視連結。這會更新同名檔，先保留自己的練習。若單獨下載，請把本章素材也放在同一個資料夾。
 
 **換你試試。** 比較第 28 章影片差分結果與這一章的遮罩，指出一塊兩種方法判定不同的位置。

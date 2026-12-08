@@ -38,7 +38,7 @@ MIN_AREA = 500            # 小於這個面積（像素）的紅色區塊當作�
 LOWER_RED_1, UPPER_RED_1 = (0, 120, 80), (10, 255, 255)
 LOWER_RED_2, UPPER_RED_2 = (170, 120, 80), (179, 255, 255)
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch27-hsv'
 result_path = folder / "ch27-red-track.png"
 
 camera = Picamera2()
@@ -124,9 +124,9 @@ print("saved:", result_path.name)
 **前面成功即可跳過。** 若手邊沒有教材資料夾，在 Pi 的「終端機」下載：
 
 ```bash
-curl -fL -o "$HOME/track_red.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch27-hsv/track_red.py"
+curl -fL --create-dirs -o "$HOME/ba5077/chapters/ch27-hsv/track_red.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch27-hsv/track_red.py"
 ```
 
-用檔案管理員確認自己的檔案，例如 `~/track_red.py`。若回傳 404，核對上面的 GitHub 檢視連結。這會更新同名檔，先保留自己的練習。
+用檔案管理員確認自己的檔案，例如 `~/ba5077/chapters/ch27-hsv/track_red.py`。若回傳 404，核對上面的 GitHub 檢視連結。這會更新同名檔，先保留自己的練習。
 
 **換你試試。** 讓紅色杯子從左移到右，停下後比較 first centers: 和 last centers: 的 x 數字。

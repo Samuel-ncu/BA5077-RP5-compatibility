@@ -2,7 +2,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch36-lbph'
 image = cv2.imread(str(folder / 'facehand-board.png'))
 if image is None:
     raise RuntimeError('Cannot read image')

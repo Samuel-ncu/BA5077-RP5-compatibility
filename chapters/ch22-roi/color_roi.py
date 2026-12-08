@@ -2,7 +2,7 @@ from pathlib import Path
 import numpy as np
 import cv2
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch22-roi'
 image = np.zeros((240, 320, 3), dtype=np.uint8)
 roi = image[30:110, 50:150]
 roi[:] = (0, 255, 0)

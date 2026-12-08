@@ -1,7 +1,7 @@
 from pathlib import Path
 import cv2
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch26-circles'
 import numpy as np
 
 # 讀取教材已校正的圖檔。

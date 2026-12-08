@@ -27,7 +27,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch35-haar'
 image = cv2.imread(str(folder / 'facehand-board.png'))
 if image is None:
     raise RuntimeError('Cannot read image; check path')
@@ -71,9 +71,9 @@ Haar 模型找可能是臉的矩形區域。空白圖的檢查可以幫你發現
 **前面成功即可跳過。** 若手邊已有輸入圖片、只缺程式，在 Pi「終端機」貼下方指令區塊：
 
 ```bash
-curl -fL -o "$HOME/detect_face.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch35-haar/detect_face.py"
+curl -fL --create-dirs -o "$HOME/ba5077/chapters/ch35-haar/detect_face.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch35-haar/detect_face.py"
 ```
 
-在檔案管理員確認檔案已出現在 `~/detect_face.py`。把本課的輸入圖片放在同一個資料夾。若顯示 404，核對本課 GitHub 檢視連結與檔名。下載到同一位置會更新原有檔案，請先保留改過的練習。
+在檔案管理員確認檔案已出現在 `~/ba5077/chapters/ch35-haar/detect_face.py`。把本課的輸入圖片放在同一個資料夾。若顯示 404，核對本課 GitHub 檢視連結與檔名。下載到同一位置會更新原有檔案，請先保留改過的練習。
 
 **換你試試。** 在副本把 minNeighbors 從 5 改成 4，再比較有沒有多出綠框。觀察數字之外，也看框裡的內容。

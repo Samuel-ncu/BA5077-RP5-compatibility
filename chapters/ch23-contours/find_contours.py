@@ -2,10 +2,10 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch23-contours'
 image = cv2.imread(str(folder / 'shapes-board.png'))
 if image is None:
-    raise RuntimeError('Put shapes-board.png beside this script')
+    raise RuntimeError(f'Put shapes-board.png in {folder}')
 hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
 mask = cv2.inRange(hsv, (0, 110, 80), (179, 255, 255))
 mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))

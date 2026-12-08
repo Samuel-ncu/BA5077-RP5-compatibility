@@ -24,7 +24,7 @@ Shell 先印 frames read: 12，接著用 successful updates: 顯示成功次數�
 from pathlib import Path
 import cv2
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch30-csrt'
 video = cv2.VideoCapture(str(folder / 'lesson16-camera.avi'))
 ok, frame = video.read()
 if not ok:
@@ -96,9 +96,9 @@ print('saved:', output.name)
 **前面成功即可跳過。** 若手邊沒有教材資料夾，在 Pi 的「終端機」下載：
 
 ```bash
-curl -fL -o "$HOME/track_video.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch30-csrt/track_video.py"
+curl -fL --create-dirs -o "$HOME/ba5077/chapters/ch30-csrt/track_video.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch30-csrt/track_video.py"
 ```
 
-用檔案管理員確認自己的檔案，例如 `~/track_video.py`。若回傳 404，核對上面的 GitHub 檢視連結。這會更新同名檔，先保留自己的練習。若單獨下載，請把本章素材也放在同一個資料夾。
+用檔案管理員確認自己的檔案，例如 `~/ba5077/chapters/ch30-csrt/track_video.py`。若回傳 404，核對上面的 GitHub 檢視連結。這會更新同名檔，先保留自己的練習。若單獨下載，請把本章素材也放在同一個資料夾。
 
 **換你試試。** 在練習副本讓初始框的 x 增加 5，再比對四格圖裡的綠框有沒有偏向一側。

@@ -50,7 +50,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch38-yolo-tiny'
 image = cv2.imread(str(folder / 'objects-board.png'))
 if image is None:
     raise RuntimeError('找不到 objects-board.png')
@@ -126,7 +126,7 @@ import cv2
 import numpy as np
 from picamera2 import Picamera2
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch38-yolo-tiny'
 names = (folder / 'coco.names').read_text(encoding='utf-8').splitlines()
 net = cv2.dnn.readNetFromDarknet(str(folder / 'yolov4-tiny.cfg'), str(folder / 'yolov4-tiny.weights'))
 net.setPreferableBackend(cv2.dnn.DNN_BACKEND_OPENCV)

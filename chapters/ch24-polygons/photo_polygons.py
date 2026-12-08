@@ -1,7 +1,7 @@
 from pathlib import Path
 import cv2
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch24-polygons'
 import numpy as np
 
 image = cv2.imread(str(folder / 'shapes-board.png'))

@@ -1,7 +1,7 @@
 from pathlib import Path
 import cv2
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch24-polygons'
 import numpy as np
 image = np.zeros((100, 100), dtype=np.uint8)
 cv2.rectangle(image, (20, 20), (70, 70), 255, -1)

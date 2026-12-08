@@ -1,7 +1,7 @@
 from pathlib import Path
 import cv2
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch25-hull'
 
 board = cv2.imread(str(folder / 'concave-board.png'))
 if board is None:

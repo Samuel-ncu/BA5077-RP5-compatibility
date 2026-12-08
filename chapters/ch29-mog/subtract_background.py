@@ -1,7 +1,7 @@
 from pathlib import Path
 import cv2
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch29-mog'
 
 if not hasattr(cv2, 'bgsegm'):
     raise RuntimeError('目前 OpenCV 缺少 bgsegm，無法建立 MOG')

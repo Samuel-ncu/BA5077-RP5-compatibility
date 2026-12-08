@@ -43,7 +43,7 @@ from pathlib import Path
 
 import cv2
 
-folder = Path(__file__).resolve().parent
+folder = Path.home() / 'ba5077' / 'chapters' / 'ch37-dnn'
 image = cv2.imread(str(folder / 'facehand-board.png'))
 if image is None:
     raise RuntimeError('找不到 facehand-board.png')
