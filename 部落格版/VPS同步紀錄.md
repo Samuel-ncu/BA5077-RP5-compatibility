@@ -142,4 +142,10 @@ GitHub 來源：feaa10266040b3b5918d654ac109d53b9eb987b6。2026-12-02 16:39 台�
 - 試行：先更新第 08 章，公開頁 HTTP 200，顯示 `cd "$HOME/ba5077-ch08-a1B2c3"` 與新說明，舊句「剛才顯示的路徑」「展開後的完整路徑」已消失。
 - 批次：其餘 51 篇 09:13 更新完成。每篇寫入後回讀：繁中正文與新稿一致，標題、摘要、slug、發布狀態、SEO 未變，英日標題、摘要、正文、SEO 與備份一致。
 - 公開頁：52 篇 https://digithouse.net/blog/<slug>?locale=zh-TW 全部 HTTP 200，舊句 0 處，每篇都看得到 `echo $HOME` 說明。
-- 待辦：檔案管理員 Ctrl+L 與 Thonny 選檔視窗是否接受 `~` 尚待 RP5 實測；分支尚未合併 main；NAS 尚未同步。
+- 待辦：檔案管理員 Ctrl+L 與 Thonny 選檔視窗是否接受 `~` 尚待 RP5 實測；分支尚未合併 main。
+
+### NAS 備份（2026-12-08 09:24 台北）
+
+NAS 的網站資料庫都沒有 115 Trixie 文章：fortunetek-nas-staging 只有 2026-09-09 的 135 篇舊文（含 114 Bookworm 系列），fortunetek-nas-production-like 沒有文章。production-like 的程式停在 migration 51（20260816），VPS 資料庫已到 77（20261126），直接還原會與程式結構不符，所以這次沒有改動 NAS 任何網站或資料庫。
+
+改為把修正後的 VPS 完整資料庫備份存到 NAS：`~/digithouse-backups/vps-20261208-homepath/db-after-homepath-20261208.dump`（NAS 帳號 samuel）。VPS 端同檔位於 /root/ba5077-homepath-FOgOlUkQ/。兩端 SHA-256 皆為 56ed0920a656ebd5ca9c0f052f5f2b97aed083ccd107a362c5f4443f5833bd2b，NAS 端 pg_restore -l 讀回 5815 行。若之後要讓 NAS 網站顯示新文章，需先把 production-like 升級到與 VPS 相同版本的程式，再還原這份備份。
