@@ -49,7 +49,7 @@ test -s "$HOME/ba5077/models/yolov8n.pt" && echo "yolov8n.pt OK"
 
 ## 訓練一回合，找到自己的權重
 
-在 Thonny 開啟 `train_coco8.py` 按 Run。第一次需要連網下載 COCO8，讓進度跑完。[COCO8](https://docs.ultralytics.com/datasets/detect/coco8/) 是含 4 張訓練圖和 4 張驗證圖的練習資料集。圖上的物件位置與類別標記是模型練習時的答案。
+在 Thonny 開啟 `train_coco8.py` 按 Run。第一次需要連網下載 COCO8 和一個字型檔 Arial.ttf，讓進度跑完。[COCO8](https://docs.ultralytics.com/datasets/detect/coco8/) 是含 4 張訓練圖和 4 張驗證圖的練習資料集。圖上的物件位置與類別標記是模型練習時的答案。
 
 ```python
 from pathlib import Path
@@ -64,12 +64,17 @@ folder.mkdir(parents=True, exist_ok=True)
 config = folder / 'ultralytics-config'
 config.mkdir(exist_ok=True)
 os.environ['YOLO_CONFIG_DIR'] = str(config)
+os.chdir(folder)
 
 from ultralytics import YOLO, settings
+from ultralytics.utils import DATASETS_DIR
 import torch
 import ultralytics
 
 settings.update({'datasets_dir': str(folder / 'datasets'), 'sync': False})
+print('datasets folder:', DATASETS_DIR, flush=True)
+if DATASETS_DIR.resolve() != (folder / 'datasets').resolve():
+    raise RuntimeError(f'Datasets folder should be {folder / "datasets"}')
 print('Ultralytics:', ultralytics.__version__, flush=True)
 print('PyTorch:', torch.__version__, 'CUDA available:', torch.cuda.is_available(), flush=True)
 model = YOLO(str(weights))
@@ -82,6 +87,8 @@ print('training directory:', save_dir, flush=True)
 print('best weights exist:', (save_dir / 'weights' / 'best.pt').is_file(), flush=True)
 print('last weights exist:', (save_dir / 'weights' / 'last.pt').is_file(), flush=True)
 ```
+
+Shell 第一行是 `datasets folder:`，結尾要是 `ch39-yolo-training/datasets`。Ultralytics 在 `import` 那一刻就決定資料集要下載到哪裡，第一次執行時會用當下的工作資料夾，所以程式先用 `os.chdir(folder)` 切到本課資料夾，再 `import`。少了這一行，COCO8 會跑到 Thonny 上次停留的資料夾，下一步就找不到驗證圖。
 
 看到 `best weights exist: True` 和 `last weights exist: True`，就到「檔案管理員」按 Ctrl+L，貼上 `~/ba5077/chapters/ch39-yolo-training/runs/coco8-one-epoch/weights/`（開頭的 `~` 換成自己的家目錄），核對 `best.pt`、`last.pt`。重跑會更新這個資料夾內的成果。若資料集下載失敗，先確認網路可用，再重新執行 `train_coco8.py`。
 

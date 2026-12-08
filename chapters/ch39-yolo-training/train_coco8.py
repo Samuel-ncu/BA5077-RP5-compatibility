@@ -10,12 +10,17 @@ folder.mkdir(parents=True, exist_ok=True)
 config = folder / 'ultralytics-config'
 config.mkdir(exist_ok=True)
 os.environ['YOLO_CONFIG_DIR'] = str(config)
+os.chdir(folder)
 
 from ultralytics import YOLO, settings
+from ultralytics.utils import DATASETS_DIR
 import torch
 import ultralytics
 
 settings.update({'datasets_dir': str(folder / 'datasets'), 'sync': False})
+print('datasets folder:', DATASETS_DIR, flush=True)
+if DATASETS_DIR.resolve() != (folder / 'datasets').resolve():
+    raise RuntimeError(f'Datasets folder should be {folder / "datasets"}')
 print('Ultralytics:', ultralytics.__version__, flush=True)
 print('PyTorch:', torch.__version__, 'CUDA available:', torch.cuda.is_available(), flush=True)
 model = YOLO(str(weights))

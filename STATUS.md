@@ -740,6 +740,7 @@ done
 
 - **第 39 章 COCO8**：`train_coco8.py` 將 `datasets_dir` 設為本課的 `datasets/`，第一次訓練時由 Ultralytics 依 `coco8.yaml` 下載並展開資料集。`check_training.py` 讀取 `datasets/coco8/images/val/000000000036.jpg`。此 JPG 不在 Git；`git check-ignore -v --no-index` 對該路徑回傳 1，repo 內也找不到已追蹤的 `.gitignore`，因此目前沒有 repo 層級的 `datasets/` 排除規則。本次範圍是教材說明，排除規則留待後續決定。
 - **第 40～45 章 Arial.ttf（待 RP5 離線實測）**：依 [Ultralytics 8.4.208](https://pypi.org/project/ultralytics/8.4.208/) 發行 wheel 靜態檢查。Ch 40、41、42、43、45 呼叫 `result.plot()`；Ch 44 是比較與驗收，沒有獨立呼叫。課堂的 OpenCV/NumPy 影像與英語 COCO 標籤走預設 `pil=False`，通常走 OpenCV 畫字，所以這些呼叫本身預期不會抓 `Arial.ttf`。`engine/results.py:584–590` 把 PIL 條件與類別傳給 `Annotator`。`utils/plotting.py:394–416` 在 PIL、PIL 影像或非 ASCII 標籤時可能進入字型載入。`utils/checks.py:444–470` 先查本機與設定快取，找不到才可能發出下載請求。英語預設為 `Arial.ttf`，非 ASCII 標籤會改查 Unicode 字型。另外 `data/utils.py:839` 在第 39 章訓練的資料集檢查階段會直接呼叫 `check_font()`，即使未走上述畫字路徑，也可能嘗試下載。第 39 章與第 40～45 章的冷快取離線行為均待 RP5 實測。
+- **第 39 章資料集位置修正（2026-12-08，RP5 pr5，Ultralytics 8.4.208）**：舊版 `train_coco8.py` 在 `import ultralytics` 之後才 `settings.update(datasets_dir)`，但 Ultralytics 在匯入時就把 `DATASETS_DIR` 定為「當下工作資料夾/datasets」，所以第一次執行會把 COCO8 下載到 Thonny 的工作資料夾（實例：`~/ba5077-validation-20261116/lesson55/datasets`），`check_training.py` 因此找不到驗證圖。新版在匯入前 `os.chdir(folder)`，並印出、核對 `datasets folder:`。以 `/tmp` 暫時家目錄、從其他資料夾啟動做首跑比對：舊版重現問題，新版下載到本課 `datasets/`，`check_training.py` 偵測 3 個物件。同一次首跑也下載 `Arial.ttf` 到本課 `ultralytics-config/Ultralytics/`，所以第 39 章首跑需要網路已實測確認；第 40～45 章離線情境仍待測。
 
 ### 重複的章節佔位資料夾
 
