@@ -153,3 +153,7 @@ NAS 的網站資料庫都沒有 115 Trixie 文章：fortunetek-nas-staging 只�
 ## 第 39 章 COCO8 下載位置修正
 
 2026-12-08 09:38 台北。來源 GitHub main 3c93b94。只更新 ba5077-yolov8-coco-setup-training（ID 337）的繁中 content：`train_coco8.py` 改為匯入 Ultralytics 前先切到本課資料夾，並說明第一次執行需下載 COCO8 與 Arial.ttf。寫入前線上正文與 fcb03b2 版本轉換結果相同；標題、摘要、SEO 不變。備份 /root/ba5077-ch39-datasets-KRlwWWQc/（db.dump，pg_restore -l 5815 行；originals.tar 含繁中與英日快照）。寫入後回讀正文一致，英日欄位與備份相同；公開頁 HTTP 200，可見 `os.chdir(folder)` 與 `datasets folder:`。RP5 首跑比對見 STATUS.md。
+
+## 第 45 章加回相機版
+
+2026-12-08 10:14 台北。來源 GitHub main 87aa876。只更新 ba5077-flask-yolo-web-stream（ID 343）的繁中 content：在影片版之後加上 `stream_camera.py` 相機即時串流步驟與單檔下載。寫入前線上正文與前一版轉換結果相同；標題、摘要、SEO 不變。備份 /root/ba5077-ch45-camera-2qQbtSWT/（db.dump，pg_restore -l 5815 行；originals.tar 含繁中與英日快照）。寫入後回讀正文一致，英日欄位與備份相同；公開頁 HTTP 200，可見「換成相機即時畫面」段落與程式碼。RP5 實測見 STATUS.md。
