@@ -28,7 +28,9 @@ getent hosts localhost
 ls -d /home /tmp
 ```
 
-會列出 `/home` 和 `/tmp`。例如學生帳號 student 的個人資料夾是 `/home/student`；`/tmp` 是暫存空間。若看到 `No such file or directory`，先確認兩個斜線都保留，且指令是在 Pi 上執行。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。 在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛才顯示的路徑，後面的資料夾和檔名照留。
+
+會列出 `/home` 和 `/tmp`。你自己的個人資料夾是 `~`；`/tmp` 是暫存空間。若看到 `No such file or directory`，先確認兩個斜線都保留，且指令是在 Pi 上執行。
 
 <!-- INSTRUCTOR_NOTE -->
 

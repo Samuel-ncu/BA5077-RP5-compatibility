@@ -4,23 +4,25 @@
 
 ## 先建立自己的練習資料夾
 
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。 在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛才顯示的路徑，後面的資料夾和檔名照留。
+
 ```bash
 mktemp -d "$HOME/ba5077-ch08-XXXXXX"
 ```
 
-成功會印出一個新路徑，例如 /home/student/ba5077-ch08-a1B2c3。複製自己的路徑。若顯示 Permission denied，確認終端機用的是自己的帳號。
+成功會印出一個新路徑，例如 `~/ba5077-ch08-a1B2c3` 展開後的完整路徑。記下最後的資料夾名稱。若顯示 Permission denied，確認終端機用的是自己的帳號。
 
 ```bash
-cd "/home/student/ba5077-ch08-a1B2c3"
+cd "$HOME/ba5077-ch08-a1B2c3"
 ```
 
-把範例路徑換成剛才印出的那一行，保留引號。若出現 No such file or directory，重貼完整路徑。
+把範例中的 `ba5077-ch08-a1B2c3` 換成剛才印出的資料夾名稱，保留 `$HOME/` 和引號。若出現 `No such file or directory`，核對最後六碼。
 
 ```bash
 pwd
 ```
 
-它應印出剛建好的資料夾。若路徑不同，先回上一格切換。下面的相對檔名都從這裡開始找。
+它應印出剛建好的完整路徑，最後的資料夾名稱與 `mktemp` 印的一樣，例如 `ba5077-ch08-a1B2c3`。若路徑不同，先回上一格切換。下面的相對檔名都從這裡開始找。
 
 ## 寫一行文字，再把它搬走
 

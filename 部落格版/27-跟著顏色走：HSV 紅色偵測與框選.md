@@ -4,19 +4,21 @@
 
 ## 本課檔案與環境
 
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。 在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛才顯示的路徑，後面的資料夾和檔名照留。
+
 - 使用環境：~/venvs/aiot-cv
-- 完整路徑範例：/home/student/ba5077/chapters/ch27-hsv/track_red.py
+- 完整路徑範例：`~/ba5077/chapters/ch27-hsv/track_red.py`
 - [GitHub 檢視 track_red.py](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch27-hsv/track_red.py)
 
 先完成第 13 章的相機清單並關閉其他取像程式。在 Pi 桌面或第 06 章已連上的完整遠端桌面操作。先讓鏡頭拍到一個夠大的紅色物件，例如紅色杯子，明亮背景下慢慢移動。
 
 ## 在 Thonny 開啟範例
 
-在 Pi 桌面的 Thonny 確認右下角已切到 aiot-cv。若路徑不對，依第 00 章選自己的執行檔，例如 /home/student/venvs/aiot-cv/bin/python，再按工具列的紅色停止鍵。用「File（檔案）→ Open（開啟）」打開 /home/student/ba5077/chapters/ch27-hsv/track_red.py，再按綠色 Run（執行）鍵。若找不到 .py，先確認教材下載位置。
+在 Pi 桌面的 Thonny 確認右下角已切到 aiot-cv。若路徑不對，依第 00 章選自己的執行檔，再按工具列的紅色停止鍵。例如帳號為 student 時是 `/home/student/venvs/aiot-cv/bin/python`，請換成你自己 `echo $HOME` 顯示的路徑。用「File（檔案）→ Open（開啟）」打開 `~/ba5077/chapters/ch27-hsv/track_red.py`，再按綠色 Run（執行）鍵。若找不到 .py，先確認教材下載位置。
 
 「Ch27 red tracking (press q to stop)」視窗左邊應有相機畫面、紅色目標上的綠框與藍色中心點，右邊黑底上的白色是程式選中的區域。點視窗後按 q 會印 stopped by q，或等約 20 秒看到 stopped by time limit。
 
-Shell 會印 frames:、seconds:、fps: 和 red detections:。有拍到目標時，red detections: 後應是大於 0 的數字，接著還有 first centers:、last centers: 和 x range:。移動路線不同，數字會變。看到 saved: ch27-red-track.png 後，用 Pi 的「檔案管理員」按 Ctrl+L 開 /home/student/ba5077/chapters/ch27-hsv/ch27-red-track.png。這張圖記錄停止前最後一格，重跑會更新同名輸出。
+Shell 會印 frames:、seconds:、fps: 和 red detections:。有拍到目標時，red detections: 後應是大於 0 的數字，接著還有 first centers:、last centers: 和 x range:。移動路線不同，數字會變。看到 saved: ch27-red-track.png 後，用 Pi 的「檔案管理員」按 Ctrl+L，貼上 `~/ba5077/chapters/ch27-hsv/ch27-red-track.png` 展開後的完整路徑。這張圖記錄停止前最後一格，重跑會更新同名輸出。
 
 若 red detections: 0，先讓紅色目標留在相機中央、增加光線，再看右半是否出現白色。若相機被占用，先關掉別的預覽再試。若報「沒有取得影格」，先回第 13 章確認程序能擷取一張影格。若報「無法儲存紅色追蹤結果」，確認程式資料夾可寫。
 
@@ -115,7 +117,7 @@ print("saved:", result_path.name)
 
 ## 想用螢幕播放紅色目標
 
-**前面成功即可跳過。** 若手邊沒有紅色物件，可改用現有測試頁。在鏡頭看得到的另一個實體螢幕開啟 [RP5 相機測試頁](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/%E6%95%99%E6%9D%90/%E7%B7%B4%E7%BF%92%E7%B4%A0%E6%9D%90/RP5%E7%9B%B8%E6%A9%9F%E6%B8%AC%E8%A9%A6.html)。先下載 HTML，再用 Chrome 或其他瀏覽器開啟；student 也可從教材的 /home/student/ba5077/教材/練習素材/RP5相機測試.html 開啟。選「畫面」的「移動追蹤」，再按「全螢幕」，讓相機取景中央拍到紅色圓形。若預覽仍看不到圓形，先調整播放螢幕的位置。
+**前面成功即可跳過。** 若手邊沒有紅色物件，可改用現有測試頁。在鏡頭看得到的另一個實體螢幕開啟 [RP5 相機測試頁](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/%E6%95%99%E6%9D%90/%E7%B7%B4%E7%BF%92%E7%B4%A0%E6%9D%90/RP5%E7%9B%B8%E6%A9%9F%E6%B8%AC%E8%A9%A6.html)。先下載 HTML，再用 Chrome 或其他瀏覽器開啟；student 也可從教材的 `~/ba5077/教材/練習素材/RP5相機測試.html` 開啟。選「畫面」的「移動追蹤」，再按「全螢幕」，讓相機取景中央拍到紅色圓形。若預覽仍看不到圓形，先調整播放螢幕的位置。
 
 ## 只下載主程式時
 
@@ -125,6 +127,6 @@ print("saved:", result_path.name)
 curl -fL -o "$HOME/track_red.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch27-hsv/track_red.py"
 ```
 
-用檔案管理員確認自己的檔案，例如 /home/student/track_red.py。若回傳 404，核對上面的 GitHub 檢視連結。這會更新同名檔，先保留自己的練習。
+用檔案管理員確認自己的檔案，例如 `~/track_red.py`。若回傳 404，核對上面的 GitHub 檢視連結。這會更新同名檔，先保留自己的練習。
 
 **換你試試。** 讓紅色杯子從左移到右，停下後比較 first centers: 和 last centers: 的 x 數字。

@@ -4,13 +4,15 @@
 
 ## 本課檔案與環境
 
-使用環境為 `~/venvs/aiot-yolo`。帳號為 `student` 時，Thonny 的直譯器是 `/home/student/venvs/aiot-yolo/bin/python`。在 Thonny 執行前，確認右下角為 `aiot-yolo`。若顯示其他環境，點右下角選上述直譯器，再按工具列的紅色停止鍵。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。 在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛才顯示的路徑，後面的資料夾和檔名照留。
 
-- `/home/student/ba5077/chapters/ch40-yolo-image/detect_image.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch40-yolo-image/detect_image.py)）
+使用環境為 `~/venvs/aiot-yolo`。Thonny 請選自己的直譯器。例如帳號為 student 時是 `/home/student/venvs/aiot-yolo/bin/python`，請換成你自己 `echo $HOME` 顯示的路徑。在 Thonny 執行前，確認右下角為 `aiot-yolo`。若顯示其他環境，點右下角選上述直譯器，再按工具列的紅色停止鍵。
+
+- `~/ba5077/chapters/ch40-yolo-image/detect_image.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch40-yolo-image/detect_image.py)）
 
 ## 讓 YOLOv8 看這張圖
 
-沿用第 39 章已確認非空的 `/home/student/ba5077/models/yolov8n.pt`。輸入是 `/home/student/ba5077/教材/圖檔/objects-board.png`，是相機拍攝螢幕上的 AI 生成物件圖。先用「檔案管理員」按 Ctrl+L 貼入路徑，雙擊 `objects-board.png` 確認它能開啟。
+沿用第 39 章已確認非空的 `~/ba5077/models/yolov8n.pt`。輸入是 `~/ba5077/教材/圖檔/objects-board.png`，是相機拍攝螢幕上的 AI 生成物件圖。先用「檔案管理員」按 Ctrl+L 貼入路徑，雙擊 `objects-board.png` 確認它能開啟。
 
 在 Thonny 開啟 `detect_image.py` 按 Run。
 
@@ -45,13 +47,13 @@ for box in result.boxes:
 print('saved: lesson40-yolov8.png')
 ```
 
-Shell 會印出 `detections:`，後面是找到的框數。每找到一個物件就多一行 `class:` 和 `confidence:`。看到 `saved: lesson40-yolov8.png`，請雙擊 `/home/student/ba5077/chapters/ch40-yolo-image/lesson40-yolov8.png` 開圖，對照框上的類別。這支程式沒有預覽視窗。
+Shell 會印出 `detections:`，後面是找到的框數。每找到一個物件就多一行 `class:` 和 `confidence:`。看到 `saved: lesson40-yolov8.png`，請雙擊 `~/ba5077/chapters/ch40-yolo-image/lesson40-yolov8.png` 開圖，對照框上的類別。這支程式沒有預覽視窗。
 
 `predict` 回傳結果，`result.boxes` 讓我們逐框讀出類別與分數，`plot()` 把方框畫到圖上。分數反映模型對這個框的判斷，不能直接拿來當整個模型的正確率。
 
 ## 圖片或套件找不到時
 
-若 Shell 出現 `Cannot read image:`，到 `/home/student/ba5077/教材/圖檔/` 確認有 `objects-board.png`。若出現 `Missing weights:`，返回第 39 章的下載與非空驗證。若出現 `No module named 'ultralytics'` 或 `No module named 'cv2'`，先確認 Thonny 右下角的直譯器，再回第 39 章檢查安裝結果。
+若 Shell 出現 `Cannot read image:`，到 `~/ba5077/教材/圖檔/` 確認有 `objects-board.png`。若出現 `Missing weights:`，返回第 39 章的下載與非空驗證。若出現 `No module named 'ultralytics'` 或 `No module named 'cv2'`，先確認 Thonny 右下角的直譯器，再回第 39 章檢查安裝結果。
 
 [查看帶有物件框的教材示意圖](https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/%E6%95%99%E6%9D%90/%E5%9C%96%E6%AA%94/lesson40-trixie-yolov8-20261110.png)
 

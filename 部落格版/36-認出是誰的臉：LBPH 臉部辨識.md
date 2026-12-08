@@ -4,19 +4,21 @@
 
 ## 本課檔案與環境
 
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。 在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛才顯示的路徑，後面的資料夾和檔名照留。
+
 - 使用環境：~/venvs/aiot-cv
-- 完整範例路徑：/home/student/ba5077/chapters/ch36-lbph/lbph_demo.py
+- 完整範例路徑：`~/ba5077/chapters/ch36-lbph/lbph_demo.py`
 - [GitHub 檢視 lbph_demo.py](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch36-lbph/lbph_demo.py)
 
-用相機拍攝螢幕生成畫面的既有教材圖，保留它原來的尺寸。在 Pi 的「檔案管理員」把 /home/student/ba5077/教材/圖檔/facehand-board.png 複製到 /home/student/ba5077/chapters/ch36-lbph/facehand-board.png，和 .py 放在一起。若只有程式單檔，可從[教材原圖 facehand-board.png](https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/%E6%95%99%E6%9D%90/%E5%9C%96%E6%AA%94/facehand-board.png) 下載，保留檔名並放到 .py 旁。其他帳號請改用自己的資料夾。
+用相機拍攝螢幕生成畫面的既有教材圖，保留它原來的尺寸。在 Pi 的「檔案管理員」把 `~/ba5077/教材/圖檔/facehand-board.png` 複製到 `~/ba5077/chapters/ch36-lbph/facehand-board.png`，和 .py 放在一起。若只有程式單檔，可從[教材原圖 facehand-board.png](https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/%E6%95%99%E6%9D%90/%E5%9C%96%E6%AA%94/facehand-board.png) 下載，保留檔名並放到 .py 旁。其他帳號請改用自己的資料夾。
 
 ## 在 Thonny 執行
 
-在 Pi 桌面的 Thonny 確認右下角已切到 aiot-cv。如果沒有，依第 00 章選自己的 Python 執行檔，例如 /home/student/venvs/aiot-cv/bin/python，再按工具列紅色停止鍵。用「File（檔案）→ Open（開啟）」開啟上方範例，再按綠色 Run（執行）鍵。若找不到 .py，先確認教材下載的位置。
+在 Pi 桌面的 Thonny 確認右下角已切到 aiot-cv。如果沒有，依第 00 章選自己的 Python 執行檔，再按工具列紅色停止鍵。例如帳號為 student 時是 `/home/student/venvs/aiot-cv/bin/python`，請換成你自己 `echo $HOME` 顯示的路徑。用「File（檔案）→ Open（開啟）」開啟上方範例，再按綠色 Run（執行）鍵。若找不到 .py，先確認教材下載的位置。
 
 在 Shell 找 face candidates: 1、training images: 1、predicted label: 0、distance: 0.0 和 saved: ch36-training-face.png。出現 Window open 時，點一下「Training face」視窗再按任意鍵，或等約 60 秒，直到印出 Window closed。
 
-用 Pi 的「檔案管理員」按 Ctrl+L 開 /home/student/ba5077/chapters/ch36-lbph/ch36-training-face.png，應看到裁出的 100×100 灰階臉部區域。若已印 saved: ch36-training-face.png 但看不到視窗，可以直接開檔。重跑會更新同名輸出。
+用 Pi 的「檔案管理員」按 Ctrl+L，貼上 `~/ba5077/chapters/ch36-lbph/ch36-training-face.png` 展開後的完整路徑，應看到裁出的 100×100 灰階臉部區域。若已印 saved: ch36-training-face.png 但看不到視窗，可以直接開檔。重跑會更新同名輸出。
 
 若顯示 Cannot read image，核對 facehand-board.png 和 .py 是否放在一起。若顯示 Expected one face in the practice image，恢復教材原圖；若顯示 Cannot load Haar model，先回第 11 章確認課程版 OpenCV 安裝完成。
 
@@ -81,6 +83,6 @@ print('Window closed')
 curl -fL --remove-on-error -o "$HOME/ba5077/chapters/ch36-lbph/lbph_demo.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch36-lbph/lbph_demo.py"
 ```
 
-在「檔案管理員」開 /home/student/ba5077/chapters/ch36-lbph/lbph_demo.py，確認檔案已下載。同名檔可能被更新，先保留自己的練習。若收到 404，核對上方 GitHub 檢視連結和檔名。
+在「檔案管理員」開 `~/ba5077/chapters/ch36-lbph/lbph_demo.py`，確認檔案已下載。同名檔可能被更新，先保留自己的練習。若收到 404，核對上方 GitHub 檢視連結和檔名。
 
 **換你試試。** 改用練習副本，把訓練標籤從 0 改成 7，觀察 predicted label: 的輸出。畫面內容和訓練材料都沿用同一張生成圖片。

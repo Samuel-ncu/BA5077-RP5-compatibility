@@ -4,15 +4,17 @@
 
 ## 本課檔案與環境
 
-使用 `~/venvs/aiot-edge`。帳號為 student 時，直譯器完整路徑是 `/home/student/venvs/aiot-edge/bin/python`。在 Thonny 執行前，確認右下角為 `aiot-edge`。若還在其他環境，點右下角選上面的直譯器，再按工具列的紅色停止鍵。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。 在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛才顯示的路徑，後面的資料夾和檔名照留。
 
-`/home/student/ba5077/chapters/ch48-litert-camera/classify_camera.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch48-litert-camera/classify_camera.py)）。
+使用 `~/venvs/aiot-edge`。Thonny 請選自己的直譯器。例如帳號為 student 時是 `/home/student/venvs/aiot-edge/bin/python`，請換成你自己 `echo $HOME` 顯示的路徑。在 Thonny 執行前，確認右下角為 `aiot-edge`。若還在其他環境，點右下角選上面的直譯器，再按工具列的紅色停止鍵。
+
+`~/ba5077/chapters/ch48-litert-camera/classify_camera.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch48-litert-camera/classify_camera.py)）。
 
 ## 讓 MobileNetV1 看相機
 
-先確認共用的 `/home/student/ba5077/models/mobilenet.tflite`、`/home/student/ba5077/models/mobilenet-labels.txt` 都在「檔案管理員」看得到。若少任何一個，回 [第 47 章](./47-%E8%BC%95%E9%87%8F%E6%A8%A1%E5%9E%8B%E5%85%A5%E9%96%80%EF%BC%9ATensorFlow%20Lite%EF%BC%8FLiteRT.md) 的模型準備段下載並做非空驗證。
+先確認共用的 `~/ba5077/models/mobilenet.tflite`、`~/ba5077/models/mobilenet-labels.txt` 都在「檔案管理員」看得到。若少任何一個，回 [第 47 章](./47-%E8%BC%95%E9%87%8F%E6%A8%A1%E5%9E%8B%E5%85%A5%E9%96%80%EF%BC%9ATensorFlow%20Lite%EF%BC%8FLiteRT.md) 的模型準備段下載並做非空驗證。
 
-使用已接好的 CSI 相機。先關掉其他相機預覽，把一件物品放進畫面。如果用教材圖，請在另一個相機照得到的螢幕上開啟 `/home/student/ba5077/教材/圖檔/objects-board.png`。在 Thonny 開啟 `classify_camera.py` 按 Run。
+使用已接好的 CSI 相機。先關掉其他相機預覽，把一件物品放進畫面。如果用教材圖，請在另一個相機照得到的螢幕上開啟 `~/ba5077/教材/圖檔/objects-board.png`。在 Thonny 開啟 `classify_camera.py` 按 Run。
 
 ```python
 from pathlib import Path

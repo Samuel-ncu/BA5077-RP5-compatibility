@@ -4,16 +4,18 @@
 
 ## 本課檔案與環境
 
-點 Thonny 右下角，從 aiot-edge 切回 `aiot-cv`。選帳號 student 的直譯器範例 `/home/student/venvs/aiot-cv/bin/python`，再按工具列的紅色停止鍵，讓下方 Shell 使用選好的直譯器。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。 在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛才顯示的路徑，後面的資料夾和檔名照留。
 
-- `/home/student/ba5077/chapters/ch55-east-camera/detect_text_camera.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch55-east-camera/detect_text_camera.py)）。
-- 三章共用的 EAST 函式檔在 `/home/student/ba5077/教材/範例程式/east_helpers.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/%E6%95%99%E6%9D%90/%E7%AF%84%E4%BE%8B%E7%A8%8B%E5%BC%8F/east_helpers.py)）。把整份教材保留在 `/home/student/ba5077/`，程式會從這個位置找到函式。
+點 Thonny 右下角，從 aiot-edge 切回 `aiot-cv`。選自己的直譯器，再按工具列的紅色停止鍵，讓下方 Shell 使用選好的直譯器。例如帳號為 student 時是 `/home/student/venvs/aiot-cv/bin/python`，請換成你自己 `echo $HOME` 顯示的路徑。
+
+- `~/ba5077/chapters/ch55-east-camera/detect_text_camera.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch55-east-camera/detect_text_camera.py)）。
+- 三章共用的 EAST 函式檔在 `~/ba5077/教材/範例程式/east_helpers.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/%E6%95%99%E6%9D%90/%E7%AF%84%E4%BE%8B%E7%A8%8B%E5%BC%8F/east_helpers.py)）。把整份教材保留在 `~/ba5077/`，程式會從這個位置找到函式。
 
 ## 讓文字出現在相機裡
 
-先點 Thonny 右下角選 `/home/student/venvs/aiot-cv/bin/python`，按工具列的紅色停止鍵。確認右下角是 `aiot-cv`，再執行相機程式。
+先點 Thonny 右下角選自己的直譯器，按工具列的紅色停止鍵。確認右下角是 `aiot-cv`，再執行相機程式。
 
-使用 [第 54 章](./54-%E6%89%BE%E5%87%BA%E5%9C%96%E4%B8%AD%E7%9A%84%E6%96%87%E5%AD%97%E6%A1%86%EF%BC%9AEAST.md) 已確認非空的 `/home/student/ba5077/models/frozen_east_text_detection.pb`。若少這個檔案，回第 54 章下載及驗證。用「檔案管理員」打開 `/home/student/ba5077/教材/圖檔/text-board.png`，在相機照得到的另一台螢幕顯示它。也可用印好的文字板。
+使用 [第 54 章](./54-%E6%89%BE%E5%87%BA%E5%9C%96%E4%B8%AD%E7%9A%84%E6%96%87%E5%AD%97%E6%A1%86%EF%BC%9AEAST.md) 已確認非空的 `~/ba5077/models/frozen_east_text_detection.pb`。若少這個檔案，回第 54 章下載及驗證。用「檔案管理員」打開 `~/ba5077/教材/圖檔/text-board.png`，在相機照得到的另一台螢幕顯示它。也可用印好的文字板。
 
 先關掉其他相機預覽，然後在 Thonny 開啟 `detect_text_camera.py` 按 Run。
 

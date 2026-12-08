@@ -4,8 +4,10 @@
 
 ## 本課檔案與環境
 
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。 在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛才顯示的路徑，後面的資料夾和檔名照留。
+
 - 使用環境：~/venvs/aiot-cv
-- 本機範例：/home/student/ba5077/chapters/ch16-video-capture/read_video.py
+- 本機範例：`~/ba5077/chapters/ch16-video-capture/read_video.py`
 - [GitHub 檢視 read_video.py](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch16-video-capture/read_video.py)
 
 先完成第 13 章的相機清單，並關掉其他預覽程式。在 Pi 桌面的「終端機」貼入錄影指令：
@@ -16,11 +18,11 @@ rpicam-vid -n -t 5000 --width 1280 --height 720 --framerate 30 --codec libav -o 
 
 大約五秒後回到提示符號。-n 關閉預覽，沒有視窗屬正常。重跑會更新影片。若相機被占用，先關掉其他預覽或取像程式。找不到 rpicam-vid 時，回第 00 章確認 rpicam-apps 已裝好。
 
-用 Pi 的「檔案管理員」按 Ctrl+L，貼上完整路徑，例如 /home/student/ch16-camera.mp4，再按 Enter 開啟。如果找不到這個檔案，先確認錄影真的跑完。
+用 Pi 的「檔案管理員」按 Ctrl+L，貼上完整路徑，例如 `~/ch16-camera.mp4`，再按 Enter 開啟。如果找不到這個檔案，先確認錄影真的跑完。
 
 ## 在 Thonny 執行
 
-確認 Pi 桌面的 Thonny 右下角已切到 aiot-cv。若路徑不對，點右下角，依第 00 章選自己的執行檔，例如 /home/student/venvs/aiot-cv/bin/python，再按紅色停止鍵。用「File（檔案）→ Open（開啟）」選上方範例，再按綠色 Run（執行）鍵。找不到範例時，先檢查 ba5077 的位置，或用本章下方的單檔下載。
+確認 Pi 桌面的 Thonny 右下角已切到 aiot-cv。若路徑不對，點右下角，依第 00 章選自己的執行檔，再按紅色停止鍵。例如帳號為 student 時是 `/home/student/venvs/aiot-cv/bin/python`，請換成你自己 `echo $HOME` 顯示的路徑。用「File（檔案）→ Open（開啟）」選上方範例，再按綠色 Run（執行）鍵。找不到範例時，先檢查 ba5077 的位置，或用本章下方的單檔下載。
 
 Shell 應顯示 opened True 和大於 0 的 frames read，shape 類似 (720, 1280, 3)。實際影格數可能不同。這支程式只讀影格並印數字，不開視窗。若顯示 opened False 或讀到 0 張，先確認影片在自己的個人資料夾且能播放，再回到錄影區塊重錄。
 
@@ -68,7 +70,7 @@ ffprobe -v error -show_entries stream=width,height:format=duration -of default=n
 
 ## 想用 Picamera2 看限時預覽
 
-**前面成功即可跳過。** 先等錄影結束。若想看取景，在 Thonny 右下角確認 aiot-cv，開啟 /home/student/ba5077/chapters/ch16-video-capture/preview_camera.py，再按綠色執行鍵。[GitHub 檢視預覽程式](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch16-video-capture/preview_camera.py)
+**前面成功即可跳過。** 先等錄影結束。若想看取景，在 Thonny 右下角確認 aiot-cv，開啟 `~/ba5077/chapters/ch16-video-capture/preview_camera.py`，再按綠色執行鍵。[GitHub 檢視預覽程式](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch16-video-capture/preview_camera.py)
 
 ```python
 from picamera2 import Picamera2, Preview
@@ -98,6 +100,6 @@ print('Camera closed')
 curl -fL -o "$HOME/read_video.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch16-video-capture/read_video.py"
 ```
 
-用檔案管理員確認 /home/student/read_video.py，換成自己的帳號路徑。若回傳 404，回上面的 GitHub 檢視核對檔名。這個區塊會更新同名檔，先保留自己的練習。
+用檔案管理員確認 `~/read_video.py`。若回傳 404，回上面的 GitHub 檢視核對檔名。這個區塊會更新同名檔，先保留自己的練習。
 
 **換你試試。** 先保留原影片，再把錄影指令的 5000 改為 3000。錄完重跑讀回程式，比較影格總數。

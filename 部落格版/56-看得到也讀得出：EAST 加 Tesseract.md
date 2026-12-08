@@ -4,15 +4,17 @@
 
 ## 本課檔案與環境
 
-點 Thonny 右下角，從 aiot-edge 切回 `aiot-cv`。選帳號 student 的直譯器範例 `/home/student/venvs/aiot-cv/bin/python`，再按工具列的紅色停止鍵，讓下方 Shell 使用選好的直譯器。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。 在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛才顯示的路徑，後面的資料夾和檔名照留。
 
-- `/home/student/ba5077/chapters/ch56-east-ocr/read_text_image.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch56-east-ocr/read_text_image.py)）。
-- `/home/student/ba5077/chapters/ch56-east-ocr/read_text_camera.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch56-east-ocr/read_text_camera.py)）。
-- 三章共用的 EAST 函式檔在 `/home/student/ba5077/教材/範例程式/east_helpers.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/%E6%95%99%E6%9D%90/%E7%AF%84%E4%BE%8B%E7%A8%8B%E5%BC%8F/east_helpers.py)）。把整份教材保留在 `/home/student/ba5077/`，程式會從這個位置找到函式。
+點 Thonny 右下角，從 aiot-edge 切回 `aiot-cv`。選自己的直譯器，再按工具列的紅色停止鍵，讓下方 Shell 使用選好的直譯器。例如帳號為 student 時是 `/home/student/venvs/aiot-cv/bin/python`，請換成你自己 `echo $HOME` 顯示的路徑。
+
+- `~/ba5077/chapters/ch56-east-ocr/read_text_image.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch56-east-ocr/read_text_image.py)）。
+- `~/ba5077/chapters/ch56-east-ocr/read_text_camera.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch56-east-ocr/read_text_camera.py)）。
+- 三章共用的 EAST 函式檔在 `~/ba5077/教材/範例程式/east_helpers.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/%E6%95%99%E6%9D%90/%E7%AF%84%E4%BE%8B%E7%A8%8B%E5%BC%8F/east_helpers.py)）。把整份教材保留在 `~/ba5077/`，程式會從這個位置找到函式。
 
 ## 先確認 OpenCV 和 OCR 都準備好了
 
-點 Thonny 右下角，選 `/home/student/venvs/aiot-cv/bin/python`，按工具列的紅色停止鍵，再確認右下角為 `aiot-cv`。本章主線用英文辨識資料。先在 Pi 終端機列出已安裝的語言。
+點 Thonny 右下角，選自己的直譯器，按工具列的紅色停止鍵，再確認右下角為 `aiot-cv`。本章主線用英文辨識資料。先在 Pi 終端機列出已安裝的語言。
 
 ```bash
 tesseract --list-langs
@@ -38,7 +40,7 @@ sudo apt install -y tesseract-ocr tesseract-ocr-eng
 
 ## 先讓程式讀出教材文字
 
-沿用第 54 章已驗證的 `/home/student/ba5077/models/frozen_east_text_detection.pb`。用「檔案管理員」打開 `/home/student/ba5077/教材/圖檔/text-board.png` 確認英文字能看清楚。到 Thonny 執行 `read_text_image.py`。
+沿用第 54 章已驗證的 `~/ba5077/models/frozen_east_text_detection.pb`。用「檔案管理員」打開 `~/ba5077/教材/圖檔/text-board.png` 確認英文字能看清楚。到 Thonny 執行 `read_text_image.py`。
 
 ```python
 from pathlib import Path
@@ -98,7 +100,7 @@ if not cv2.imwrite(str(output), annotated):
 print('saved:', output.name)
 ```
 
-Shell 會列 `EAST boxes:` 和框數，接著每行依序列出框編號、座標、辨識文字，例如 `5: (326, 307, 573, 367) 'HELLO'`。框的位置或順序可能隨版本與照片變動。看到 `saved: ch56-ocr-boxes.png` 後，用「檔案管理員」雙擊 `/home/student/ba5077/chapters/ch56-east-ocr/ch56-ocr-boxes.png`，利用圖上的編號找到 Shell 的同一行。程式只存圖，沒有預覽。重跑會更新同名 PNG。
+Shell 會列 `EAST boxes:` 和框數，接著每行依序列出框編號、座標、辨識文字，例如 `5: (326, 307, 573, 367) 'HELLO'`。框的位置或順序可能隨版本與照片變動。看到 `saved: ch56-ocr-boxes.png` 後，用「檔案管理員」雙擊 `~/ba5077/chapters/ch56-east-ocr/ch56-ocr-boxes.png`，利用圖上的編號找到 Shell 的同一行。程式只存圖，沒有預覽。重跑會更新同名 PNG。
 
 若 Shell 提示 `Error opening data file`，回前面列語言確認 `eng`。若出現 `Missing EAST model:`，回第 54 章。若記錄有框但部分字缺失，先看輸出圖是否已切掉字的兩端。
 
@@ -182,7 +184,7 @@ finally:
 sudo apt install -y tesseract-ocr-chi-tra
 ```
 
-完成後用前面的語言清單確認 `chi_tra`。標準 Trixie 的語言檔在 `/usr/share/tesseract-ocr/5/tessdata/chi_tra.traineddata`，由 [Debian 語言資料套件](https://packages.debian.org/trixie/all/tesseract-ocr-chi-tra/filelist) 管理。若清單裡還是沒有 `chi_tra`，請核對安裝訊息並確認網路後重試。先用「檔案管理員」雙擊 `/home/student/ba5077/教材/圖檔/supplement11-chinese-input.png`，確認教材上的中文字是完整可讀的。
+完成後用前面的語言清單確認 `chi_tra`。標準 Trixie 的語言檔在 `/usr/share/tesseract-ocr/5/tessdata/chi_tra.traineddata`，由 [Debian 語言資料套件](https://packages.debian.org/trixie/all/tesseract-ocr-chi-tra/filelist) 管理。若清單裡還是沒有 `chi_tra`，請核對安裝訊息並確認網路後重試。先用「檔案管理員」雙擊 `~/ba5077/教材/圖檔/supplement11-chinese-input.png`，確認教材上的中文字是完整可讀的。
 
 用終端機辨識整張中文教材圖。
 

@@ -66,7 +66,9 @@ curl -sS -o /dev/null -w 'HTTP %{http_code}\n' http://localhost/
 
 ## 用 Python 看一次請求和回應
 
-**前面成功即可跳過。** 需要拆開看 HTTP 的同學，在 Pi 桌面的 Thonny 選「檔案 → 開啟」，開啟 [hello_http.py](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch05-http/hello_http.py)。如果已依第 00 章下載教材，student 帳號的檔案在 `/home/student/ba5077/chapters/ch05-http/hello_http.py`。按工具列綠色的執行鍵。範例會執行一個完整的本機測試，完成後自動關閉服務。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。 在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛才顯示的路徑，後面的資料夾和檔名照留。
+
+**前面成功即可跳過。** 需要拆開看 HTTP 的同學，在 Pi 桌面的 Thonny 選「檔案 → 開啟」，開啟 [hello_http.py](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch05-http/hello_http.py)。如果已依第 00 章下載教材，檔案在 `~/ba5077/chapters/ch05-http/hello_http.py`。按工具列綠色的執行鍵。範例會執行一個完整的本機測試，完成後自動關閉服務。
 
 ```python
 from http.server import BaseHTTPRequestHandler, HTTPServer

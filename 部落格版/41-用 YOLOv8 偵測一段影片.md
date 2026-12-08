@@ -4,14 +4,16 @@
 
 ## 本課檔案與環境
 
-使用環境為 `~/venvs/aiot-yolo`。帳號為 `student` 時，Thonny 的直譯器是 `/home/student/venvs/aiot-yolo/bin/python`。在 Thonny 執行前，確認右下角為 `aiot-yolo`。若顯示其他環境，點右下角選上述直譯器，再按工具列的紅色停止鍵。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。 在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛才顯示的路徑，後面的資料夾和檔名照留。
 
-- `/home/student/ba5077/chapters/ch41-yolo-video/detect_video.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch41-yolo-video/detect_video.py)）
-- `/home/student/ba5077/chapters/ch41-yolo-video/play_video.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch41-yolo-video/play_video.py)）
+使用環境為 `~/venvs/aiot-yolo`。Thonny 請選自己的直譯器。例如帳號為 student 時是 `/home/student/venvs/aiot-yolo/bin/python`，請換成你自己 `echo $HOME` 顯示的路徑。在 Thonny 執行前，確認右下角為 `aiot-yolo`。若顯示其他環境，點右下角選上述直譯器，再按工具列的紅色停止鍵。
+
+- `~/ba5077/chapters/ch41-yolo-video/detect_video.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch41-yolo-video/detect_video.py)）
+- `~/ba5077/chapters/ch41-yolo-video/play_video.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch41-yolo-video/play_video.py)）
 
 ## 產生影片，再把框寫回每一張
 
-輸入圖片是 `/home/student/ba5077/教材/圖檔/objects-board.png`，沿用第 39 章的 `/home/student/ba5077/models/yolov8n.pt`。在 Thonny 開啟 `detect_video.py` 按 Run。
+輸入圖片是 `~/ba5077/教材/圖檔/objects-board.png`，沿用第 39 章的 `~/ba5077/models/yolov8n.pt`。在 Thonny 開啟 `detect_video.py` 按 Run。
 
 ```python
 from pathlib import Path
@@ -99,13 +101,13 @@ print('elapsed seconds:', round(elapsed, 2))
 print('saved: lesson41-moving-output.avi, lesson41-moving-first-last.png')
 ```
 
-Shell 應有 `generated frames: 24`、`processed frames: 24`、`decoded output frames: 24` 和 `saved: lesson41-moving-output.avi, lesson41-moving-first-last.png`。這一步只存檔。到 `/home/student/ba5077/chapters/ch41-yolo-video/` 雙擊 `lesson41-moving-first-last.png`，左邊是第一張，右邊是最後一張。`lesson41-moving-input.avi` 是沒加框的版本，`lesson41-moving-output.avi` 是加框的版本，也可用桌面播放器雙擊開啟。
+Shell 應有 `generated frames: 24`、`processed frames: 24`、`decoded output frames: 24` 和 `saved: lesson41-moving-output.avi, lesson41-moving-first-last.png`。這一步只存檔。到 `~/ba5077/chapters/ch41-yolo-video/` 雙擊 `lesson41-moving-first-last.png`，左邊是第一張，右邊是最後一張。`lesson41-moving-input.avi` 是沒加框的版本，`lesson41-moving-output.avi` 是加框的版本，也可用桌面播放器雙擊開啟。
 
 `VideoCapture` 一次讀一張，`VideoWriter` 把畫過框的圖接回影片。`playback FPS: 2.0` 是播放器一秒播幾張。要估算處理速度，拿 `processed frames:` 後的張數除以 `elapsed seconds:` 後的秒數。
 
 ## 影片或素材打不開時
 
-若出現 `output exists:`，先用「檔案管理員」把原有的兩支 AVI 移到別處，再執行。若出現 `Cannot read image:`，核對 `/home/student/ba5077/教材/圖檔/objects-board.png`。若 `No module named 'cv2'` 或 `No module named 'ultralytics'`，檢查 Thonny 右下角並返回第 39 章完成環境安裝。若讀回張數不足 24，移走舊輸出再重跑，確認 Shell 沒有寫檔錯誤。
+若出現 `output exists:`，先用「檔案管理員」把原有的兩支 AVI 移到別處，再執行。若出現 `Cannot read image:`，核對 `~/ba5077/教材/圖檔/objects-board.png`。若 `No module named 'cv2'` 或 `No module named 'ultralytics'`，檢查 Thonny 右下角並返回第 39 章完成環境安裝。若讀回張數不足 24，移走舊輸出再重跑，確認 Shell 沒有寫檔錯誤。
 
 [查看首尾影格對照圖](https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/%E6%95%99%E6%9D%90/%E5%9C%96%E6%AA%94/lesson41-trixie-moving-first-last-20261110.png)
 

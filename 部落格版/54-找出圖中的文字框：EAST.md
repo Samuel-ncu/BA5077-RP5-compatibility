@@ -4,14 +4,16 @@
 
 ## 本課檔案與環境
 
-點 Thonny 右下角，從 aiot-edge 切回 `aiot-cv`。選帳號 student 的直譯器範例 `/home/student/venvs/aiot-cv/bin/python`，再按工具列的紅色停止鍵，讓下方 Shell 使用選好的直譯器。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。 在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛才顯示的路徑，後面的資料夾和檔名照留。
 
-- `/home/student/ba5077/chapters/ch54-east-image/detect_text_image.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch54-east-image/detect_text_image.py)）。
-- 三章共用的 EAST 函式檔在 `/home/student/ba5077/教材/範例程式/east_helpers.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/%E6%95%99%E6%9D%90/%E7%AF%84%E4%BE%8B%E7%A8%8B%E5%BC%8F/east_helpers.py)）。把整份教材保留在 `/home/student/ba5077/`，程式會從這個位置找到函式。
+點 Thonny 右下角，從 aiot-edge 切回 `aiot-cv`。選自己的直譯器，再按工具列的紅色停止鍵，讓下方 Shell 使用選好的直譯器。例如帳號為 student 時是 `/home/student/venvs/aiot-cv/bin/python`，請換成你自己 `echo $HOME` 顯示的路徑。
+
+- `~/ba5077/chapters/ch54-east-image/detect_text_image.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch54-east-image/detect_text_image.py)）。
+- 三章共用的 EAST 函式檔在 `~/ba5077/教材/範例程式/east_helpers.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/%E6%95%99%E6%9D%90/%E7%AF%84%E4%BE%8B%E7%A8%8B%E5%BC%8F/east_helpers.py)）。把整份教材保留在 `~/ba5077/`，程式會從這個位置找到函式。
 
 ## 先切回 OpenCV 的環境
 
-在 Thonny 右下角選 `/home/student/venvs/aiot-cv/bin/python`，按工具列的紅色停止鍵。確認右下角為 `aiot-cv` 後，在 Pi 終端機檢查 OpenCV。
+在 Thonny 右下角選自己的直譯器，按工具列的紅色停止鍵。確認右下角為 `aiot-cv` 後，在 Pi 終端機檢查 OpenCV。
 
 ```bash
 ~/venvs/aiot-cv/bin/python -c "import cv2; print('OpenCV OK')"
@@ -21,7 +23,7 @@
 
 ## 下載 EAST，先檢查檔案
 
-若已下載同一份模型，可直接做非空檢查。第一次請下載到 `/home/student/ba5077/models/frozen_east_text_detection.pb`。
+若已下載同一份模型，可直接做非空檢查。第一次請下載到 `~/ba5077/models/frozen_east_text_detection.pb`。
 
 ```bash
 curl -fL --create-dirs --remove-on-error -o "$HOME/ba5077/models/frozen_east_text_detection.pb" https://raw.githubusercontent.com/oyyd/frozen_east_text_detection.pb/master/frozen_east_text_detection.pb
@@ -37,7 +39,7 @@ test -s "$HOME/ba5077/models/frozen_east_text_detection.pb" && echo "EAST model 
 
 ## 在教材文字板上找框
 
-用「檔案管理員」雙擊 `/home/student/ba5077/教材/圖檔/text-board.png`。圖是相機拍下另一個螢幕上的英文練習文字，再裁切校正。確認文字清楚後，在 Thonny 執行 `detect_text_image.py`。
+用「檔案管理員」雙擊 `~/ba5077/教材/圖檔/text-board.png`。圖是相機拍下另一個螢幕上的英文練習文字，再裁切校正。確認文字清楚後，在 Thonny 執行 `detect_text_image.py`。
 
 ```python
 from pathlib import Path
@@ -74,7 +76,7 @@ print('EAST boxes:', len(boxes))
 print('saved:', output.name)
 ```
 
-原教材圖的 Shell 範例為 `EAST boxes: 10`，換圖時框數會變，看到 `saved: ch54-text-boxes.png` 後用「檔案管理員」雙擊 `/home/student/ba5077/chapters/ch54-east-image/ch54-text-boxes.png`。成功時英文字附近會有綠框。本例只存圖，沒有預覽視窗。若 `No module named 'east_helpers'`，確認上方共用檔路徑存在，並在原位置打開整份教材。若有 `Missing EAST model:`，回模型檢查。
+原教材圖的 Shell 範例為 `EAST boxes: 10`，換圖時框數會變，看到 `saved: ch54-text-boxes.png` 後用「檔案管理員」雙擊 `~/ba5077/chapters/ch54-east-image/ch54-text-boxes.png`。成功時英文字附近會有綠框。本例只存圖，沒有預覽視窗。若 `No module named 'east_helpers'`，確認上方共用檔路徑存在，並在原位置打開整份教材。若有 `Missing EAST model:`，回模型檢查。
 
 `detect_text()` 先找出像文字的區塊，再把很靠近且重疊的候選框去掉。模型內部用 320 × 320 運算，畫框時把位置換回原圖大小。框可能包住一個詞，也可能只包到半行。
 
@@ -94,7 +96,7 @@ print('saved:', output.name)
 curl -fL --create-dirs --remove-on-error -o "$HOME/ba5077/chapters/ch54-east-image/detect_text_image.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch54-east-image/detect_text_image.py"
 ```
 
-若缺少共用的 `east_helpers.py`，只下載這一份。確認「檔案管理員」裡的 `/home/student/ba5077/教材/範例程式/east_helpers.py` 存在，再回 Thonny 執行。
+若缺少共用的 `east_helpers.py`，只下載這一份。確認「檔案管理員」裡的 `~/ba5077/教材/範例程式/east_helpers.py` 存在，再回 Thonny 執行。
 
 ```bash
 curl -fL --create-dirs --remove-on-error -o "$HOME/ba5077/教材/範例程式/east_helpers.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/%E6%95%99%E6%9D%90/%E7%AF%84%E4%BE%8B%E7%A8%8B%E5%BC%8F/east_helpers.py"

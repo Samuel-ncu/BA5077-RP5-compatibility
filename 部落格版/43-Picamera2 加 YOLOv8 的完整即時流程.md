@@ -4,13 +4,15 @@
 
 ## 本課檔案與環境
 
-使用環境為 `~/venvs/aiot-yolo`。帳號為 `student` 時，Thonny 的直譯器是 `/home/student/venvs/aiot-yolo/bin/python`。在 Thonny 執行前，確認右下角為 `aiot-yolo`。若顯示其他環境，點右下角選上述直譯器，再按工具列的紅色停止鍵。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。 在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛才顯示的路徑，後面的資料夾和檔名照留。
 
-- `/home/student/ba5077/chapters/ch43-yolo-camera-workflow/preview_camera_long.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch43-yolo-camera-workflow/preview_camera_long.py)）
+使用環境為 `~/venvs/aiot-yolo`。Thonny 請選自己的直譯器。例如帳號為 student 時是 `/home/student/venvs/aiot-yolo/bin/python`，請換成你自己 `echo $HOME` 顯示的路徑。在 Thonny 執行前，確認右下角為 `aiot-yolo`。若顯示其他環境，點右下角選上述直譯器，再按工具列的紅色停止鍵。
+
+- `~/ba5077/chapters/ch43-yolo-camera-workflow/preview_camera_long.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch43-yolo-camera-workflow/preview_camera_long.py)）
 
 ## 停下來，再開一次
 
-沿用第 42 章的 CSI 相機與 `/home/student/ba5077/models/yolov8n.pt`。在 Thonny 開啟 `preview_camera_long.py` 按 Run。
+沿用第 42 章的 CSI 相機與 `~/ba5077/models/yolov8n.pt`。在 Thonny 開啟 `preview_camera_long.py` 按 Run。
 
 ```python
 from pathlib import Path
