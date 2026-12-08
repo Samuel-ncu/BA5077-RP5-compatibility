@@ -75,7 +75,7 @@
 ### 3.2 環境與程式碼硬性禁令
 
 1. **禁止使用 Thonny GUI 建立虛擬環境或安裝套件**：避免 Python 3.13 出現 `No module named 'pkg_resources'` 錯誤及遺漏 `--system-site-packages`。Thonny 僅負責「選擇已建好的直譯器路徑」。
-2. **禁止硬編碼使用者路徑**：全站程式碼與指令一律使用 `$HOME`、`~` 或 Python 的 `Path.home()` 表示家目錄。
+2. **禁止硬編碼使用者路徑**：全站程式碼與指令一律使用 `$HOME`、`~` 或 Python 的 `Path.home()` 表示家目錄，不得寫死 `/home/pi/`、`/home/student/` 等帳號路徑；正文出現 `/home/<帳號>/` 時，同一句必須是「例如帳號為…時」的示範句型。
 3. **禁止環境名稱夾帶測試日期**：嚴禁出現如 `ba5077-yolov8-cpu-trixie-20261110` 等臨時命名。
 4. **禁止將 `venv/` 資料夾直接推送至 GitHub**：Python venv 含絕對路徑與符號連結，跨帳號會失效且超過 GitHub 單檔 100 MB 上限；一律透過 `requirements/*.txt` + 腳本 + GitHub Releases 離線 Wheel 包發佈。
 5. **禁止隱藏前置文章**：不得要求學生跳轉至不在 `00`～`56` 課表內的站外或未收錄文章才能完成實作。

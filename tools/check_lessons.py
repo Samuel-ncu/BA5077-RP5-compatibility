@@ -26,7 +26,9 @@ def links(markdown):
 
 
 FENCE = re.compile(r'^\s*(?:>\s*)*(?P<marker>\x60{3,}|~{3,})(?P<info>.*)$')
-EXAMPLE = re.compile(r'例如|帳號為|帳號是')
+EXAMPLE = re.compile(r'帳號(?:為|是)')
+HOME_SUBPATH = re.compile(r'/home/[A-Za-z0-9_.-]+/')
+INDENTED_CODE = re.compile(r'^(?: {4}|	)\S')
 LIST_ITEM = re.compile(r'^\s*(?:[-+*]|\d+[.)])\s+')
 SENTENCE_END = re.compile(r'[。！？]|(?<=[.!?])\s+')
 
@@ -40,12 +42,12 @@ def check_prose_paths(paragraph, report):
         scopes = SENTENCE_END.split('\n'.join(line for _, line in paragraph))
     remaining = []
     for scope in scopes:
-        remaining.extend([not EXAMPLE.search(scope)] * scope.count('/home/student/'))
+        remaining.extend([not EXAMPLE.search(scope)] * len(HOME_SUBPATH.findall(scope)))
     pos = 0
     for number, line in paragraph:
-        count = line.count('/home/student/')
+        count = len(HOME_SUBPATH.findall(line))
         if any(remaining[pos:pos + count]):
-            report(number, line, 'student_path_without_example')
+            report(number, line, 'home_path_without_account_example')
         pos += count
 
 
@@ -61,7 +63,9 @@ def check_home_paths(path):
         issues.append({'file': path.relative_to(ROOT).as_posix(), 'line': number,
                        'rule': rule, 'content': line})
 
+    previous_blank = True
     for number, line in enumerate(path.read_text(encoding='utf-8-sig').splitlines(), 1):
+        blank_before, previous_blank = previous_blank, not line.strip()
         match = FENCE.match(line)
         if fence:
             if (match and match['marker'][0] == fence[0]
@@ -78,6 +82,9 @@ def check_home_paths(path):
                 '以 pi 帳號為例' in ' '.join(text for _, text in (paragraph or preceding_paragraph)))
             paragraph = []
             preceding_paragraph = []
+        elif not paragraph and INDENTED_CODE.match(line) and blank_before:
+            if '/home/' in line:
+                report(number, line, 'home_path_in_code')
         elif not line.strip():
             if paragraph:
                 check_prose_paths(paragraph, report)
@@ -118,7 +125,8 @@ def check():
             ast.parse(path.read_text(encoding='utf-8-sig'))
         except SyntaxError as exc:
             issues.append({'script': path.name, 'error': exc.msg, 'line': exc.lineno})
-    blog = sorted((ROOT / '部落格版').glob('*.md'))
+    # 只檢查面向學生的 NN-*.md 文章；比對紀錄、同步紀錄等內部文件不在範圍內。
+    blog = sorted((ROOT / '部落格版').glob('[0-9][0-9]-*.md'))
     for path in blog:
         issues.extend(check_home_paths(path))
     result = {'blog_files': len(blog), 'error_count': len(issues), 'lessons': len(lessons), 'python_blocks': blocks,
