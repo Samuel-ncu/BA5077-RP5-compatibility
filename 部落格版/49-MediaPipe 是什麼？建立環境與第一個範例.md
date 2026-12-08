@@ -4,13 +4,15 @@
 
 ## 本課檔案與環境
 
-使用 `~/venvs/aiot-edge`。帳號為 student 時，直譯器完整路徑是 `/home/student/venvs/aiot-edge/bin/python`。在 Thonny 執行前，確認右下角為 `aiot-edge`。若還在其他環境，點右下角選上面的直譯器，再按工具列的紅色停止鍵。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。在選檔視窗要貼完整路徑時，把開頭的 `~` 換成 `echo $HOME` 顯示的路徑，後面的資料夾和檔名照留。
 
-`/home/student/ba5077/chapters/ch49-mediapipe-image/detect_image_landmarks.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch49-mediapipe-image/detect_image_landmarks.py)）。
+使用 `~/venvs/aiot-edge`。Thonny 請選自己的直譯器。例如帳號為 student 時是 `/home/student/venvs/aiot-edge/bin/python`，請換成你自己 `echo $HOME` 顯示的路徑。在 Thonny 執行前，確認右下角為 `aiot-edge`。若還在其他環境，點右下角選上面的直譯器，再按工具列的紅色停止鍵。
+
+`~/ba5077/chapters/ch49-mediapipe-image/detect_image_landmarks.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch49-mediapipe-image/detect_image_landmarks.py)）。
 
 ## 各下載一個模型檔
 
-沿用 [第 47 章](./47-%E8%BC%95%E9%87%8F%E6%A8%A1%E5%9E%8B%E5%85%A5%E9%96%80%EF%BC%9ATensorFlow%20Lite%EF%BC%8FLiteRT.md) 的 `aiot-edge`。手和臉各用一個模型，存到 `/home/student/ba5077/models/`。若其中一個已下載，只做那個檔案的非空驗證，再處理另一個。
+沿用 [第 47 章](./47-%E8%BC%95%E9%87%8F%E6%A8%A1%E5%9E%8B%E5%85%A5%E9%96%80%EF%BC%9ATensorFlow%20Lite%EF%BC%8FLiteRT.md) 的 `aiot-edge`。手和臉各用一個模型，存到 `~/ba5077/models/`。若其中一個已下載，只做那個檔案的非空驗證，再處理另一個。
 
 先下載手部特徵點模型。
 
@@ -42,7 +44,7 @@ test -s "$HOME/ba5077/models/face_landmarker.task" && echo "face_landmarker.task
 
 ## 讓點出現在原圖上
 
-開啟 `/home/student/ba5077/教材/圖檔/facehand-board.png` 看一下要處理的畫面。這張是相機拍到螢幕上的 AI 生成虛構人物。在 Thonny 開啟 `detect_image_landmarks.py` 按 Run。
+開啟 `~/ba5077/教材/圖檔/facehand-board.png` 看一下要處理的畫面。這張是相機拍到螢幕上的 AI 生成虛構人物。在 Thonny 開啟 `detect_image_landmarks.py` 按 Run。
 
 ```python
 from pathlib import Path
@@ -97,7 +99,7 @@ print('faces:', len(faces), 'face points:', [len(points) for points in faces])
 print('saved:', output.name)
 ```
 
-Shell 有 `hands:`、`hand points:`、`faces:`、`face points:` 和 `saved: ch49-landmarks.png`。這張教材圖的核對字樣為 `hands: 1 hand points: [21]` 和 `faces: 1 face points: [478]`。換其他圖時，手和臉的數量會變。到「檔案管理員」雙擊 `/home/student/ba5077/chapters/ch49-mediapipe-image/ch49-landmarks.png`，看手上黃點和臉上淺藍點的位置。程式不會開預覽視窗，重跑會更新同名 PNG。
+Shell 有 `hands:`、`hand points:`、`faces:`、`face points:` 和 `saved: ch49-landmarks.png`。這張教材圖的核對字樣為 `hands: 1 hand points: [21]` 和 `faces: 1 face points: [478]`。換其他圖時，手和臉的數量會變。到「檔案管理員」雙擊 `~/ba5077/chapters/ch49-mediapipe-image/ch49-landmarks.png`，看手上黃點和臉上淺藍點的位置。程式不會開預覽視窗，重跑會更新同名 PNG。
 
 MediaPipe Tasks 的 `detect()` 處理一張圖，回傳每個點接近 0～1 的座標。乘回圖片的寬、高，就能找到點在畫面裡的位置。相關輸出見 [Google 的 Hand Landmarker 文件](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) 與 [Face Landmarker 文件](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker)。
 

@@ -57,6 +57,14 @@ ls chapters/ch13-camera-check
 
 看到 `check_camera.py` 就表示找到教材了。若第一行說 `destination path ... already exists`，表示這個位置已有資料夾。若它是你先前下載的教材，直接用下面的更新指令。
 
+### 看看自己的家目錄
+
+```bash
+echo "$HOME"
+```
+
+這行會顯示你自己的家目錄。若沒有印出路徑，確認是在 Pi 的「終端機」執行。`~`、`$HOME` 和 `/home/帳號` 在本課指同一個位置。例如帳號為 `pi` 時是 `/home/pi`，帳號為 `student` 時是 `/home/student`。在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛剛顯示的路徑，保留後面的資料夾與檔名。
+
 **前面成功即可跳過。** 下次上課時，用這一格取得新版教材。把自己改過的練習另存一份，更新時比較容易保留自己的作品。
 
 ```bash
@@ -91,7 +99,7 @@ bash ~/ba5077/scripts/setup_cv.sh
 echo "$HOME/venvs/aiot-cv/bin/python"
 ```
 
-若帳號是 student，你會看到 `/home/student/venvs/aiot-cv/bin/python`。複製你自己畫面上的完整路徑。打開 Thonny，點右下角的直譯器名稱，選「設定直譯器」，在本機 Python 的執行檔欄按「瀏覽」。如果看不到 ~ 或找不到資料夾，貼入剛剛印出的完整路徑。確認選擇後，按工具列的紅色停止鍵。
+複製你自己畫面上的完整路徑。例如帳號為 student 時是 `/home/student/venvs/aiot-cv/bin/python`，請換成你自己 `echo $HOME` 顯示的路徑。打開 Thonny，點右下角的直譯器名稱，選「設定直譯器」，在本機 Python 的執行檔欄按「瀏覽」。如果看不到 ~ 或找不到資料夾，貼入剛剛印出的完整路徑。確認選擇後，按工具列的紅色停止鍵。
 
 在 Thonny 下方有 `>>>` 的 Shell 貼上這一行，再按 Enter：
 
@@ -125,7 +133,7 @@ bash ~/ba5077/scripts/setup_edge.sh
 
 前面步驟都成功的話，這一段可以直接跳過，直接做最下面的動手找找看。
 
-如果 Pi 已裝好系統工具、也已下載教材，只差 Python 套件，請用能上網的電腦開啟[課程 Releases](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/releases)，尋找 trixie-2026 的課堂包。若沒有對應附件，請向老師取得 Trixie、ARM64、Python 3.13 用的套件包。以今天的影像課為例，將 `wheels-cv-trixie-arm64.tar.gz` 用隨身碟複製到 Pi 的個人資料夾；student 帳號的完整檔名是 `/home/student/wheels-cv-trixie-arm64.tar.gz`。
+如果 Pi 已裝好系統工具、也已下載教材，只差 Python 套件，請用能上網的電腦開啟[課程 Releases](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/releases)，尋找 trixie-2026 的課堂包。若沒有對應附件，請向老師取得 Trixie、ARM64、Python 3.13 用的套件包。以今天的影像課為例，將 `wheels-cv-trixie-arm64.tar.gz` 用隨身碟複製到 Pi 的個人資料夾，檔名位置是 `~/wheels-cv-trixie-arm64.tar.gz`。
 
 ```bash
 bash ~/ba5077/scripts/install_from_release.sh aiot-cv "$HOME/wheels-cv-trixie-arm64.tar.gz"
@@ -135,4 +143,4 @@ bash ~/ba5077/scripts/install_from_release.sh aiot-cv "$HOME/wheels-cv-trixie-ar
 
 ## 動手找找看
 
-在 Thonny 選「檔案 → 開啟」，開啟第 11 章的 `draw_circle.py`。例如 student 的檔案在 `/home/student/ba5077/chapters/ch11-opencv-env/draw_circle.py`。看看編輯區分頁和右下角：哪一處告訴你要跑哪支程式？哪一處告訴你會用到哪個 Python？
+在 Thonny 選「檔案 → 開啟」，開啟第 11 章的 `draw_circle.py`。檔案位置是 `~/ba5077/chapters/ch11-opencv-env/draw_circle.py`。看看編輯區分頁和右下角：哪一處告訴你要跑哪支程式？哪一處告訴你會用到哪個 Python？

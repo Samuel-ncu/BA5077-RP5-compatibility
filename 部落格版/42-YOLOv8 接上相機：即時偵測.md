@@ -4,14 +4,16 @@
 
 ## 本課檔案與環境
 
-使用環境為 `~/venvs/aiot-yolo`。帳號為 `student` 時，Thonny 的直譯器是 `/home/student/venvs/aiot-yolo/bin/python`。在 Thonny 執行前，確認右下角為 `aiot-yolo`。若顯示其他環境，點右下角選上述直譯器，再按工具列的紅色停止鍵。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。在選檔視窗要貼完整路徑時，把開頭的 `~` 換成 `echo $HOME` 顯示的路徑，後面的資料夾和檔名照留。
 
-- `/home/student/ba5077/chapters/ch42-yolo-camera/detect_four_frames.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch42-yolo-camera/detect_four_frames.py)）
-- `/home/student/ba5077/chapters/ch42-yolo-camera/preview_camera.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch42-yolo-camera/preview_camera.py)）
+使用環境為 `~/venvs/aiot-yolo`。Thonny 請選自己的直譯器。例如帳號為 student 時是 `/home/student/venvs/aiot-yolo/bin/python`，請換成你自己 `echo $HOME` 顯示的路徑。在 Thonny 執行前，確認右下角為 `aiot-yolo`。若顯示其他環境，點右下角選上述直譯器，再按工具列的紅色停止鍵。
+
+- `~/ba5077/chapters/ch42-yolo-camera/detect_four_frames.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch42-yolo-camera/detect_four_frames.py)）
+- `~/ba5077/chapters/ch42-yolo-camera/preview_camera.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch42-yolo-camera/preview_camera.py)）
 
 ## 讓相機先交出四張畫面
 
-使用已接在 Pi 上的 CSI 相機，並先關掉其他預覽相機的程式。如果要用教材圖，可開啟第 40 章的 `/home/student/ba5077/教材/圖檔/objects-board.png`，讓另一個螢幕顯示圖樣，把該螢幕放在鏡頭能照到的位置。也可以把杯子放在鏡頭前。沿用 `/home/student/ba5077/models/yolov8n.pt`，在 Thonny 執行 `detect_four_frames.py`。
+使用已接在 Pi 上的 CSI 相機，並先關掉其他預覽相機的程式。如果要用教材圖，可開啟第 40 章的 `~/ba5077/教材/圖檔/objects-board.png`，讓另一個螢幕顯示圖樣，把該螢幕放在鏡頭能照到的位置。也可以把杯子放在鏡頭前。沿用 `~/ba5077/models/yolov8n.pt`，在 Thonny 執行 `detect_four_frames.py`。
 
 ```python
 from pathlib import Path

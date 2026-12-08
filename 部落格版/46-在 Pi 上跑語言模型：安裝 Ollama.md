@@ -6,7 +6,9 @@
 
 第 46 章在終端機操作。選做的 Python 範例用系統 Python（`/usr/bin/python3`），可在 Thonny 右下角選它後按工具列的紅色停止鍵。
 
-`/home/student/ba5077/chapters/ch46-ollama-local/ask_ollama.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch46-ollama-local/ask_ollama.py)）。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。在選檔視窗要貼完整路徑時，把開頭的 `~` 換成 `echo $HOME` 顯示的路徑，後面的資料夾和檔名照留。
+
+`~/ba5077/chapters/ch46-ollama-local/ask_ollama.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch46-ollama-local/ask_ollama.py)）。
 
 ## 先看這台 Pi 有沒有 Ollama
 
@@ -26,7 +28,7 @@ command -v ollama
 curl -fL --remove-on-error -o "$HOME/ollama-install.sh" https://ollama.com/install.sh
 ```
 
-下載完成時，帳號 student 的檔案在 `/home/student/ollama-install.sh`。看腳本內容。
+下載完成時，檔案在 `~/ollama-install.sh`。看腳本內容。
 
 ```bash
 less "$HOME/ollama-install.sh"

@@ -4,9 +4,11 @@
 
 ## 本課檔案與環境
 
-使用環境為 `~/venvs/aiot-yolo`。帳號為 `student` 時，Thonny 的直譯器是 `/home/student/venvs/aiot-yolo/bin/python`。在 Thonny 執行前，確認右下角為 `aiot-yolo`。若顯示其他環境，點右下角選上述直譯器，再按工具列的紅色停止鍵。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。在選檔視窗要貼完整路徑時，把開頭的 `~` 換成 `echo $HOME` 顯示的路徑，後面的資料夾和檔名照留。
 
-- `/home/student/ba5077/chapters/ch45-flask-yolo/stream_video.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch45-flask-yolo/stream_video.py)）
+使用環境為 `~/venvs/aiot-yolo`。Thonny 請選自己的直譯器。例如帳號為 student 時是 `/home/student/venvs/aiot-yolo/bin/python`，請換成你自己 `echo $HOME` 顯示的路徑。在 Thonny 執行前，確認右下角為 `aiot-yolo`。若顯示其他環境，點右下角選上述直譯器，再按工具列的紅色停止鍵。
+
+- `~/ba5077/chapters/ch45-flask-yolo/stream_video.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch45-flask-yolo/stream_video.py)）
 
 ## 先確認 Flask 和 YOLO 都能匯入
 
@@ -20,7 +22,7 @@
 
 ## 啟動影片偵測的網頁
 
-用「檔案管理員」雙擊 `/home/student/ba5077/教材/練習素材/lesson42-input.avi`，確認原始影片能開啟。短片是相機拍攝螢幕上的 AI 生成圖。今天直接讀短片。權重沿用 `/home/student/ba5077/models/yolov8n.pt`。
+用「檔案管理員」雙擊 `~/ba5077/教材/練習素材/lesson42-input.avi`，確認原始影片能開啟。短片是相機拍攝螢幕上的 AI 生成圖。今天直接讀短片。權重沿用 `~/ba5077/models/yolov8n.pt`。
 
 ```python
 from pathlib import Path

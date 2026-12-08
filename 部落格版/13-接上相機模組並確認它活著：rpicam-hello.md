@@ -4,9 +4,11 @@
 
 ## 本課檔案與環境
 
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。在選檔視窗要貼完整路徑時，把開頭的 `~` 換成 `echo $HOME` 顯示的路徑，後面的資料夾和檔名照留。
+
 - 使用環境：~/venvs/aiot-cv
 - 本機位置：~/ba5077/chapters/ch13-camera-check/check_camera.py
-- 完整路徑範例：/home/student/ba5077/chapters/ch13-camera-check/check_camera.py
+- 完整路徑範例：`~/ba5077/chapters/ch13-camera-check/check_camera.py`
 - [GitHub 檢視 check_camera.py](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch13-camera-check/check_camera.py)
 
 已接好的相機可以直接查清單。相機尚未接上時，請和老師核對排線方向。先把 Pi 關機並拔電，確認接的是 CAM/DISP 接頭、排線已平整放好且扣緊，再上電。
@@ -32,7 +34,7 @@ rpicam-hello --list-cameras
 
 ## 在 Thonny 開啟範例
 
-在 Pi 桌面的 Thonny 確認右下角已切到 aiot-cv。若看不到環境名稱，點右下角並依第 00 章選擇執行檔，例如 /home/student/venvs/aiot-cv/bin/python，再按工具列的紅色停止鍵。從「File（檔案）→ Open（開啟）」選本課檔案。若在選檔視窗找不到，回第 00 章確認教材資料夾，或使用下方的單檔下載。開啟後按工具列的綠色 Run（執行）鍵。
+在 Pi 桌面的 Thonny 確認右下角已切到 aiot-cv。若看不到環境名稱，點右下角並依第 00 章選擇執行檔，再按工具列的紅色停止鍵。例如帳號為 student 時是 `/home/student/venvs/aiot-cv/bin/python`，請換成你自己 `echo $HOME` 顯示的路徑。從「File（檔案）→ Open（開啟）」選本課檔案。若在選檔視窗找不到，回第 00 章確認教材資料夾，或使用下方的單檔下載。開啟後按工具列的綠色 Run（執行）鍵。
 
 Shell 應顯示「取得影格 (480, 640, 3)」。這行依序是高、寬和每格的顏色數。程式只取一張影格，看到這行就完成。
 
@@ -73,6 +75,6 @@ rpicam-hello -t 3000
 curl -fL -o "$HOME/check_camera.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch13-camera-check/check_camera.py"
 ```
 
-成功時，檔案管理員會在自己的資料夾顯示 check_camera.py。例如 student 帳號可開 /home/student/check_camera.py。同名檔會被更新，請先保留自己改過的練習。若下載顯示 404，先核對完整網址，或按上方「GitHub 檢視」找同一個檔名。
+成功時，檔案管理員會在自己的資料夾顯示 check_camera.py。可開啟 `~/check_camera.py`。同名檔會被更新，請先保留自己改過的練習。若下載顯示 404，先核對完整網址，或按上方「GitHub 檢視」找同一個檔名。
 
 **換你試試。** 存一份練習副本，把相機設定的寬高改為 (320, 240)，再讀一次 Shell 裡的前兩個數字。

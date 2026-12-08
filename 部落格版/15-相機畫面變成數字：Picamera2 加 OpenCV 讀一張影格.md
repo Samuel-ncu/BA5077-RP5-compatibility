@@ -4,9 +4,11 @@
 
 ## 本課檔案與環境
 
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。在選檔視窗要貼完整路徑時，把開頭的 `~` 換成 `echo $HOME` 顯示的路徑，後面的資料夾和檔名照留。
+
 - 使用環境：~/venvs/aiot-cv
 - 本機位置：~/ba5077/chapters/ch15-camera-gray/read_frame.py
-- 完整路徑範例：/home/student/ba5077/chapters/ch15-camera-gray/read_frame.py
+- 完整路徑範例：`~/ba5077/chapters/ch15-camera-gray/read_frame.py`
 - [GitHub 檢視 read_frame.py](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch15-camera-gray/read_frame.py)
 
 先確認第 13 章已取到影格，並關掉其他程式的相機預覽。把白紙放在鏡頭中央，保持光線與距離。
@@ -25,7 +27,7 @@
 
 ## 在 Thonny 開啟範例
 
-在 Pi 桌面的 Thonny 確認右下角已切到 aiot-cv。若看不到環境名稱，點右下角並依第 00 章選擇執行檔，例如 /home/student/venvs/aiot-cv/bin/python，再按工具列的紅色停止鍵。從「File（檔案）→ Open（開啟）」選本課檔案。若在選檔視窗找不到，回第 00 章確認教材資料夾，或使用下方的單檔下載。開啟後按工具列的綠色 Run（執行）鍵。
+在 Pi 桌面的 Thonny 確認右下角已切到 aiot-cv。若看不到環境名稱，點右下角並依第 00 章選擇執行檔，再按工具列的紅色停止鍵。例如帳號為 student 時是 `/home/student/venvs/aiot-cv/bin/python`，請換成你自己 `echo $HOME` 顯示的路徑。從「File（檔案）→ Open（開啟）」選本課檔案。若在選檔視窗找不到，回第 00 章確認教材資料夾，或使用下方的單檔下載。開啟後按工具列的綠色 Run（執行）鍵。
 
 Shell 會列出彩色 (240, 320, 3)、灰階 (240, 320)，以及 0～255 的中央亮度。其中 0 最暗，255 最亮。這支程式以數字為成果，畫面不會跳出圖片視窗。
 
@@ -60,6 +62,6 @@ Picamera2 的 RGB888 在這個陣列中以藍、綠、紅排列，因此選 COLO
 curl -fL -o "$HOME/read_frame.py" "https://raw.githubusercontent.com/Samuel-ncu/BA5077-RP5-compatibility/main/chapters/ch15-camera-gray/read_frame.py"
 ```
 
-成功時，檔案管理員會在自己的資料夾顯示 read_frame.py。例如 student 帳號可開 /home/student/read_frame.py。同名檔會被更新，請先保留自己改過的練習。若下載顯示 404，先核對完整網址，或按上方「GitHub 檢視」找同一個檔名。
+成功時，檔案管理員會在自己的資料夾顯示 read_frame.py。可開啟 `~/read_frame.py`。同名檔會被更新，請先保留自己改過的練習。若下載顯示 404，先核對完整網址，或按上方「GitHub 檢視」找同一個檔名。
 
 **換你試試。** 在相同位置把白紙換成深色紙，再按綠色執行鍵，比較兩次中央亮度。也留意相機的自動曝光可能縮小差距。

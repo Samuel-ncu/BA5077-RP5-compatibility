@@ -4,10 +4,12 @@
 
 ## 本課檔案與環境
 
-使用環境為 `~/venvs/aiot-yolo`。帳號為 `student` 時，Thonny 的直譯器是 `/home/student/venvs/aiot-yolo/bin/python`。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。在選檔視窗要貼完整路徑時，把開頭的 `~` 換成 `echo $HOME` 顯示的路徑，後面的資料夾和檔名照留。
 
-- `/home/student/ba5077/chapters/ch39-yolo-training/train_coco8.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch39-yolo-training/train_coco8.py)）
-- `/home/student/ba5077/chapters/ch39-yolo-training/check_training.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch39-yolo-training/check_training.py)）
+使用環境為 `~/venvs/aiot-yolo`。Thonny 請選自己的直譯器。例如帳號為 student 時是 `/home/student/venvs/aiot-yolo/bin/python`，請換成你自己 `echo $HOME` 顯示的路徑。
+
+- `~/ba5077/chapters/ch39-yolo-training/train_coco8.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch39-yolo-training/train_coco8.py)）
+- `~/ba5077/chapters/ch39-yolo-training/check_training.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch39-yolo-training/check_training.py)）
 
 ### 先把 aiot-yolo 裝好
 
@@ -17,7 +19,7 @@
 bash ~/ba5077/scripts/setup_yolo.sh
 ```
 
-安裝完成時，最後一行是直譯器完整路徑，例如 `/home/student/venvs/aiot-yolo/bin/python`。若出現 `No module named 'picamera2'`，先完成第 00 章的 Raspberry Pi 系統工具與相機套件準備，再重跑安裝指令。
+安裝完成時，最後一行是直譯器完整路徑，結尾是 `aiot-yolo/bin/python`。若出現 `No module named 'picamera2'`，先完成第 00 章的 Raspberry Pi 系統工具與相機套件準備，再重跑安裝指令。
 
 在終端機單獨檢查 YOLO 套件。
 
@@ -27,7 +29,7 @@ bash ~/ba5077/scripts/setup_yolo.sh
 
 看到 `Ultralytics OK` 就能往下做。若出現 `No module named 'ultralytics'`，先確認檢查指令開頭是 `~/venvs/aiot-yolo/bin/python`，再回到上一步把安裝跑完。
 
-點 Thonny 右下角的直譯器，選 `/home/student/venvs/aiot-yolo/bin/python`。按工具列的紅色停止鍵，讓下方 Shell 用新直譯器重新啟動。確認右下角為 `aiot-yolo`。
+點 Thonny 右下角的直譯器，選自己的直譯器。按工具列的紅色停止鍵，讓下方 Shell 用新直譯器重新啟動。確認右下角為 `aiot-yolo`。
 
 ### 下載權重，先確認檔案有內容
 
@@ -81,7 +83,7 @@ print('best weights exist:', (save_dir / 'weights' / 'best.pt').is_file(), flush
 print('last weights exist:', (save_dir / 'weights' / 'last.pt').is_file(), flush=True)
 ```
 
-看到 `best weights exist: True` 和 `last weights exist: True`，就到「檔案管理員」按 Ctrl+L，開啟 `/home/student/ba5077/chapters/ch39-yolo-training/runs/coco8-one-epoch/weights/`，核對 `best.pt`、`last.pt`。重跑會更新這個資料夾內的成果。若資料集下載失敗，先確認網路可用，再重新執行 `train_coco8.py`。
+看到 `best weights exist: True` 和 `last weights exist: True`，就到「檔案管理員」按 Ctrl+L，貼上 `~/ba5077/chapters/ch39-yolo-training/runs/coco8-one-epoch/weights/`（開頭的 `~` 換成自己的家目錄），核對 `best.pt`、`last.pt`。重跑會更新這個資料夾內的成果。若資料集下載失敗，先確認網路可用，再重新執行 `train_coco8.py`。
 
 ## 打開 best.pt，讓它自己看一張圖
 
@@ -110,7 +112,7 @@ print('detections:', len(results[0].boxes))
 print('classes:', [results[0].names[int(c)] for c in results[0].boxes.cls])
 ```
 
-Shell 要出現 `weights loaded: True` 和 `images processed: 1`。驗證圖在 `/home/student/ba5077/chapters/ch39-yolo-training/datasets/coco8/images/val/000000000036.jpg`，可用「檔案管理員」開圖。本步驟在 Shell 顯示結果，沒有另外開預覽視窗或輸出圖片。若出現 `FileNotFoundError`，看 Shell 最後一行缺的是權重還是驗證圖，再回上一節完成訓練或資料下載。
+Shell 要出現 `weights loaded: True` 和 `images processed: 1`。驗證圖在 `~/ba5077/chapters/ch39-yolo-training/datasets/coco8/images/val/000000000036.jpg`，可用「檔案管理員」開圖。這張圖來自第一次執行 `train_coco8.py` 時由 Ultralytics 自動下載的 COCO8 資料集，請先連上網路並把訓練跑完。若找不到驗證圖，確認訓練已成功結束，並檢查 `~/ba5077/chapters/ch39-yolo-training/datasets/coco8/` 是否存在。本步驟在 Shell 顯示結果，沒有另外開預覽視窗或輸出圖片。若出現 `FileNotFoundError`，看 Shell 最後一行缺的是權重還是驗證圖，再回上一節完成訓練或資料下載。
 
 `epochs=1` 表示把訓練小圖看過一輪，`device='cpu'` 指定用 Pi 的 CPU。`best.pt` 保存驗證表現最佳的一回合，`last.pt` 保存最後一回合。這裡只有一回合，圖又少，能載入並辨識一張圖，只能說明訓練和讀取流程有接通。
 

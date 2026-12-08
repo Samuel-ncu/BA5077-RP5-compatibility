@@ -4,9 +4,11 @@
 
 ## 本課檔案與環境
 
-使用 `~/venvs/aiot-edge`。帳號為 student 時，直譯器完整路徑是 `/home/student/venvs/aiot-edge/bin/python`。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。在選檔視窗要貼完整路徑時，把開頭的 `~` 換成 `echo $HOME` 顯示的路徑，後面的資料夾和檔名照留。
 
-`/home/student/ba5077/chapters/ch47-litert-image/classify_image.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch47-litert-image/classify_image.py)）。
+使用 `~/venvs/aiot-edge`。Thonny 請選自己的直譯器。例如帳號為 student 時是 `/home/student/venvs/aiot-edge/bin/python`，請換成你自己 `echo $HOME` 顯示的路徑。
+
+`~/ba5077/chapters/ch47-litert-image/classify_image.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch47-litert-image/classify_image.py)）。
 
 ### 先把 aiot-edge 裝好
 
@@ -16,7 +18,7 @@
 bash ~/ba5077/scripts/setup_edge.sh
 ```
 
-完成時會印出直譯器路徑，例如 `/home/student/venvs/aiot-edge/bin/python`。若出現 `No module named 'picamera2'`，先依第 00 章安裝 Pi 的相機套件，再跑一次。
+完成時會印出直譯器路徑，結尾是 `aiot-edge/bin/python`。若出現 `No module named 'picamera2'`，先依第 00 章安裝 Pi 的相機套件，再跑一次。
 
 另外執行套件匯入檢查。
 
@@ -26,11 +28,11 @@ bash ~/ba5077/scripts/setup_edge.sh
 
 看到 `LiteRT and MediaPipe OK` 即可繼續。若出現 `No module named 'ai_edge_litert'` 或 `No module named 'mediapipe'`，確認檢查指令用的是 `~/venvs/aiot-edge/bin/python`，再回到安裝步驟。
 
-點 Thonny 右下角的直譯器，選 `/home/student/venvs/aiot-edge/bin/python`，再按工具列的紅色停止鍵。確認右下角為 `aiot-edge`。
+點 Thonny 右下角的直譯器，選自己的直譯器，再按工具列的紅色停止鍵。確認右下角為 `aiot-edge`。
 
 ## 取出 MobileNetV1，準備類別名稱
 
-若已準備好模型和標籤，可直接做對應的非空驗證。以下把共用檔案放在 `/home/student/ba5077/models/`。
+若已準備好模型和標籤，可直接做對應的非空驗證。以下把共用檔案放在 `~/ba5077/models/`。
 
 下載上游的 MobileNetV1 壓縮檔。
 
@@ -50,7 +52,7 @@ tar -xOzf "$HOME/ba5077/models/mobilenet.tgz" ./mobilenet_v1_1.0_224_quant.tflit
 test -s "$HOME/ba5077/models/mobilenet.tflite" && echo "mobilenet.tflite OK"
 ```
 
-若看不到 `mobilenet.tflite OK`，先重做下載，再取出模型。若 `tar` 顯示找不到壓縮檔，用「檔案管理員」確認 `/home/student/ba5077/models/mobilenet.tgz` 存在。
+若看不到 `mobilenet.tflite OK`，先重做下載，再取出模型。若 `tar` 顯示找不到壓縮檔，用「檔案管理員」確認 `~/ba5077/models/mobilenet.tgz` 存在。
 
 下載標籤檔。
 
@@ -68,7 +70,7 @@ test -s "$HOME/ba5077/models/mobilenet-labels.txt" && echo "mobilenet-labels.txt
 
 ## 讓模型看一張教材圖
 
-用「檔案管理員」開啟 `/home/student/ba5077/教材/圖檔/lesson24-camera-roi.png`。這張圖裁自相機拍攝的螢幕畫面，畫面裡是 AI 生成的物件圖。在 Thonny 開啟 `classify_image.py` 按 Run。
+用「檔案管理員」開啟 `~/ba5077/教材/圖檔/lesson24-camera-roi.png`。這張圖裁自相機拍攝的螢幕畫面，畫面裡是 AI 生成的物件圖。在 Thonny 開啟 `classify_image.py` 按 Run。
 
 ```python
 from pathlib import Path
@@ -126,7 +128,7 @@ Shell 應有 `input shape: (1, 224, 224, 3)`、`input dtype: uint8` 和三行以
 
 ## 猜猜裁切會影響什麼
 
-前面成功即可跳過。想多練習時，把輸入圖改成 `/home/student/ba5077/教材/圖檔/objects-board.png`，比較三行 `top class:` 和裁切圖的結果。先猜某個物件占畫面的比例變大後，排名會怎麼變。
+前面成功即可跳過。想多練習時，把輸入圖改成 `~/ba5077/教材/圖檔/objects-board.png`，比較三行 `top class:` 和裁切圖的結果。先猜某個物件占畫面的比例變大後，排名會怎麼變。
 
 ## 只有程式檔缺少時，才單檔下載
 
