@@ -735,3 +735,8 @@ done
 開發機以真實模型驗收 478 點臉部網格、雙手各 21 點與 228.0 像素、教材圖 paper 和一局勝負，以及 EAST 10 框。石頭、剪刀、未知手勢與勝負邏輯用測試座標核對。第 55、56 章即時路徑以現有文字板影像代替實體相機並模擬 q。第 56 章用 WSL Ubuntu 的 Tesseract 5.5.0 對裁切框執行真實英文 OCR，並讀出繁中教材圖的「樹莓派影像處理」。乾淨 RP5 Trixie 的 Thonny 操作、真實相機取景及新版即時流程保留實機驗收。
 
 五項寫作自檢、七支 Python 語法及 Bash 語法通過。六篇候審稿的標題與摘要已核對，23 個程式碼區塊與 Markdown 逐字一致。Gemini 複查通過後，原稿已推送至 GitHub main，DigitHouse 繁中正式頁已上線。候審 JSON 與複查包作為本機審查紀錄保留。
+
+## 2026-12-08 家目錄校正的相依項目
+
+- **第 39 章 COCO8**：`train_coco8.py` 將 `datasets_dir` 設為本課的 `datasets/`，第一次訓練時由 Ultralytics 依 `coco8.yaml` 下載並展開資料集。`check_training.py` 讀取 `datasets/coco8/images/val/000000000036.jpg`。此 JPG 不在 Git；`git check-ignore -v --no-index` 對該路徑回傳 1，repo 內也找不到已追蹤的 `.gitignore`，因此目前沒有 repo 層級的 `datasets/` 排除規則。本次範圍是教材說明，排除規則留待後續決定。
+- **第 40～45 章 Arial.ttf（待 RP5 離線實測）**：依 [Ultralytics 8.4.208](https://pypi.org/project/ultralytics/8.4.208/) 發行 wheel 靜態檢查。Ch 40、41、42、43、45 呼叫 `result.plot()`；Ch 44 是比較與驗收，沒有獨立呼叫。課堂的 OpenCV/NumPy 影像與英語 COCO 標籤走預設 `pil=False`，通常走 OpenCV 畫字，所以這些呼叫本身預期不會抓 `Arial.ttf`。`engine/results.py:584–590` 把 PIL 條件與類別傳給 `Annotator`。`utils/plotting.py:394–416` 在 PIL、PIL 影像或非 ASCII 標籤時可能進入字型載入。`utils/checks.py:444–470` 先查本機與設定快取，找不到才可能發出下載請求。英語預設為 `Arial.ttf`，非 ASCII 標籤會改查 Unicode 字型。另外 `data/utils.py:839` 在第 39 章訓練的資料集檢查階段會直接呼叫 `check_font()`，即使未走上述畫字路徑，也可能嘗試下載。第 39 章與第 40～45 章的冷快取離線行為均待 RP5 實測。

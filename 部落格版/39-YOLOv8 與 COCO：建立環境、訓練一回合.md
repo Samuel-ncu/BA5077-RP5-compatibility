@@ -112,7 +112,7 @@ print('detections:', len(results[0].boxes))
 print('classes:', [results[0].names[int(c)] for c in results[0].boxes.cls])
 ```
 
-Shell 要出現 `weights loaded: True` 和 `images processed: 1`。驗證圖在 `~/ba5077/chapters/ch39-yolo-training/datasets/coco8/images/val/000000000036.jpg`，可用「檔案管理員」開圖。本步驟在 Shell 顯示結果，沒有另外開預覽視窗或輸出圖片。若出現 `FileNotFoundError`，看 Shell 最後一行缺的是權重還是驗證圖，再回上一節完成訓練或資料下載。
+Shell 要出現 `weights loaded: True` 和 `images processed: 1`。驗證圖在 `~/ba5077/chapters/ch39-yolo-training/datasets/coco8/images/val/000000000036.jpg`，可用「檔案管理員」開圖。這張圖來自第一次執行 `train_coco8.py` 時由 Ultralytics 自動下載的 COCO8 資料集，請先連上網路並把訓練跑完。若找不到驗證圖，確認訓練已成功結束，並檢查 `~/ba5077/chapters/ch39-yolo-training/datasets/coco8/` 是否存在。本步驟在 Shell 顯示結果，沒有另外開預覽視窗或輸出圖片。若出現 `FileNotFoundError`，看 Shell 最後一行缺的是權重還是驗證圖，再回上一節完成訓練或資料下載。
 
 `epochs=1` 表示把訓練小圖看過一輪，`device='cpu'` 指定用 Pi 的 CPU。`best.pt` 保存驗證表現最佳的一回合，`last.pt` 保存最後一回合。這裡只有一回合，圖又少，能載入並辨識一張圖，只能說明訓練和讀取流程有接通。
 
