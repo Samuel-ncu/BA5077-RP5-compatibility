@@ -740,3 +740,29 @@ done
 
 - **第 39 章 COCO8**：`train_coco8.py` 將 `datasets_dir` 設為本課的 `datasets/`，第一次訓練時由 Ultralytics 依 `coco8.yaml` 下載並展開資料集。`check_training.py` 讀取 `datasets/coco8/images/val/000000000036.jpg`。此 JPG 不在 Git；`git check-ignore -v --no-index` 對該路徑回傳 1，repo 內也找不到已追蹤的 `.gitignore`，因此目前沒有 repo 層級的 `datasets/` 排除規則。本次範圍是教材說明，排除規則留待後續決定。
 - **第 40～45 章 Arial.ttf（待 RP5 離線實測）**：依 [Ultralytics 8.4.208](https://pypi.org/project/ultralytics/8.4.208/) 發行 wheel 靜態檢查。Ch 40、41、42、43、45 呼叫 `result.plot()`；Ch 44 是比較與驗收，沒有獨立呼叫。課堂的 OpenCV/NumPy 影像與英語 COCO 標籤走預設 `pil=False`，通常走 OpenCV 畫字，所以這些呼叫本身預期不會抓 `Arial.ttf`。`engine/results.py:584–590` 把 PIL 條件與類別傳給 `Annotator`。`utils/plotting.py:394–416` 在 PIL、PIL 影像或非 ASCII 標籤時可能進入字型載入。`utils/checks.py:444–470` 先查本機與設定快取，找不到才可能發出下載請求。英語預設為 `Arial.ttf`，非 ASCII 標籤會改查 Unicode 字型。另外 `data/utils.py:839` 在第 39 章訓練的資料集檢查階段會直接呼叫 `check_font()`，即使未走上述畫字路徑，也可能嘗試下載。第 39 章與第 40～45 章的冷快取離線行為均待 RP5 實測。
+
+### 重複的章節佔位資料夾
+
+下列資料夾只含其已追蹤的 `.gitkeep`，另有同一章的正式程式目錄。以目錄完整名稱搜尋已追蹤內容，未找到文章、腳本或連結引用。刪除的只有佔位檔。
+
+| 刪除的佔位目錄 | 對應的正式目錄 |
+|---|---|
+| `chapters/ch39-coco/` | `chapters/ch39-yolo-training/` |
+| `chapters/ch40-detection/` | `chapters/ch40-yolo-image/` |
+| `chapters/ch41-video-yolo/` | `chapters/ch41-yolo-video/` |
+| `chapters/ch42-camera-yolo/` | `chapters/ch42-yolo-camera/` |
+| `chapters/ch43-stream/` | `chapters/ch43-yolo-camera-workflow/` |
+| `chapters/ch45-flask/` | `chapters/ch45-flask-yolo/` |
+| `chapters/ch46-ollama/` | `chapters/ch46-ollama-local/` |
+| `chapters/ch47-litert/` | `chapters/ch47-litert-image/` |
+| `chapters/ch48-mobilenet/` | `chapters/ch48-litert-camera/` |
+| `chapters/ch49-tasks/` | `chapters/ch49-mediapipe-image/` |
+| `chapters/ch50-hands/` | `chapters/ch50-mediapipe-hands/` |
+| `chapters/ch51-mesh/` | `chapters/ch51-face-mesh/` |
+| `chapters/ch52-distance/` | `chapters/ch52-hand-distance/` |
+| `chapters/ch53-game/` | `chapters/ch53-gesture-game/` |
+| `chapters/ch54-east/` | `chapters/ch54-east-image/` |
+| `chapters/ch55-live-east/` | `chapters/ch55-east-camera/` |
+| `chapters/ch56-ocr/` | `chapters/ch56-east-ocr/` |
+
+保留 `ch00-start`、`ch01-course`、`ch02-pi`、`ch03-network`、`ch04-imaging`、`ch06-vnc`、`ch07-x11`、`ch08-unix`、`ch09-editors`、`ch10-qiv`、`ch44-compare`。這 11 個目錄沒有另一份含實質內容的同章目錄，無法證明是重複佔位。
