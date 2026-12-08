@@ -149,3 +149,7 @@ GitHub 來源：feaa10266040b3b5918d654ac109d53b9eb987b6。2026-12-02 16:39 台�
 NAS 的網站資料庫都沒有 115 Trixie 文章：fortunetek-nas-staging 只有 2026-09-09 的 135 篇舊文（含 114 Bookworm 系列），fortunetek-nas-production-like 沒有文章。production-like 的程式停在 migration 51（20260816），VPS 資料庫已到 77（20261126），直接還原會與程式結構不符，所以這次沒有改動 NAS 任何網站或資料庫。
 
 改為把修正後的 VPS 完整資料庫備份存到 NAS：`~/digithouse-backups/vps-20261208-homepath/db-after-homepath-20261208.dump`（NAS 帳號 samuel）。VPS 端同檔位於 /root/ba5077-homepath-FOgOlUkQ/。兩端 SHA-256 皆為 56ed0920a656ebd5ca9c0f052f5f2b97aed083ccd107a362c5f4443f5833bd2b，NAS 端 pg_restore -l 讀回 5815 行。若之後要讓 NAS 網站顯示新文章，需先把 production-like 升級到與 VPS 相同版本的程式，再還原這份備份。
+
+## 第 39 章 COCO8 下載位置修正
+
+2026-12-08 09:38 台北。來源 GitHub main 3c93b94。只更新 ba5077-yolov8-coco-setup-training（ID 337）的繁中 content：`train_coco8.py` 改為匯入 Ultralytics 前先切到本課資料夾，並說明第一次執行需下載 COCO8 與 Arial.ttf。寫入前線上正文與 fcb03b2 版本轉換結果相同；標題、摘要、SEO 不變。備份 /root/ba5077-ch39-datasets-KRlwWWQc/（db.dump，pg_restore -l 5815 行；originals.tar 含繁中與英日快照）。寫入後回讀正文一致，英日欄位與備份相同；公開頁 HTTP 200，可見 `os.chdir(folder)` 與 `datasets folder:`。RP5 首跑比對見 STATUS.md。
