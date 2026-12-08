@@ -6,7 +6,7 @@
 
 第 46 章在終端機操作。選做的 Python 範例用系統 Python（`/usr/bin/python3`），可在 Thonny 右下角選它後按工具列的紅色停止鍵。
 
-`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。 在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛才顯示的路徑，後面的資料夾和檔名照留。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。在選檔視窗要貼完整路徑時，把開頭的 `~` 換成 `echo $HOME` 顯示的路徑，後面的資料夾和檔名照留。
 
 `~/ba5077/chapters/ch46-ollama-local/ask_ollama.py`（[GitHub 檢視](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch46-ollama-local/ask_ollama.py)）。
 

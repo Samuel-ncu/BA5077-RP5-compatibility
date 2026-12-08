@@ -4,7 +4,7 @@
 
 ## 本課檔案與環境
 
-`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。 在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛才顯示的路徑，後面的資料夾和檔名照留。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。在選檔視窗要貼完整路徑時，把開頭的 `~` 換成 `echo $HOME` 顯示的路徑，後面的資料夾和檔名照留。
 
 - 使用環境：~/venvs/aiot-cv
 - 完整範例路徑：`~/ba5077/chapters/ch36-lbph/lbph_demo.py`
@@ -18,7 +18,7 @@
 
 在 Shell 找 face candidates: 1、training images: 1、predicted label: 0、distance: 0.0 和 saved: ch36-training-face.png。出現 Window open 時，點一下「Training face」視窗再按任意鍵，或等約 60 秒，直到印出 Window closed。
 
-用 Pi 的「檔案管理員」按 Ctrl+L，貼上 `~/ba5077/chapters/ch36-lbph/ch36-training-face.png` 展開後的完整路徑，應看到裁出的 100×100 灰階臉部區域。若已印 saved: ch36-training-face.png 但看不到視窗，可以直接開檔。重跑會更新同名輸出。
+用 Pi 的「檔案管理員」按 Ctrl+L，貼上 `~/ba5077/chapters/ch36-lbph/ch36-training-face.png`（開頭的 `~` 換成自己的家目錄），應看到裁出的 100×100 灰階臉部區域。若已印 saved: ch36-training-face.png 但看不到視窗，可以直接開檔。重跑會更新同名輸出。
 
 若顯示 Cannot read image，核對 facehand-board.png 和 .py 是否放在一起。若顯示 Expected one face in the practice image，恢復教材原圖；若顯示 Cannot load Haar model，先回第 11 章確認課程版 OpenCV 安裝完成。
 

@@ -4,7 +4,7 @@
 
 ## 本課檔案與環境
 
-`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。 在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛才顯示的路徑，後面的資料夾和檔名照留。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。在選檔視窗要貼完整路徑時，把開頭的 `~` 換成 `echo $HOME` 顯示的路徑，後面的資料夾和檔名照留。
 
 - 使用環境：~/venvs/aiot-cv
 - 完整範例路徑：`~/ba5077/chapters/ch37-dnn/detect_face_dnn.py`
@@ -34,7 +34,7 @@ curl -fL --remove-on-error -o "$HOME/ba5077/chapters/ch37-dnn/opencv_face_detect
 
 教材圖的一次輸出為 output shape: (1, 1, 200, 7)、faces above threshold: 1、confidence scores: [0.967]。最後一行應是 saved: ch37-dnn-result.png。分數可能隨模型或套件版本略有變動。
 
-程式只存圖，沒有預覽視窗是正常結果。用 Pi 的「檔案管理員」按 Ctrl+L，貼上 `~/ba5077/chapters/ch37-dnn/ch37-dnn-result.png` 展開後的完整路徑，確認綠框套在臉上。重跑會更新同名結果。
+程式只存圖，沒有預覽視窗是正常結果。用 Pi 的「檔案管理員」按 Ctrl+L，貼上 `~/ba5077/chapters/ch37-dnn/ch37-dnn-result.png`（開頭的 `~` 換成自己的家目錄），確認綠框套在臉上。重跑會更新同名結果。
 
 若顯示「找不到 facehand-board.png」，確認原圖和 .py 放在同一個資料夾。若出現 FileNotFoundError，依訊息中列出的路徑補下載模型檔。若報無法載入模型，先核對權重和文字設定兩個檔案都已完整下載。
 

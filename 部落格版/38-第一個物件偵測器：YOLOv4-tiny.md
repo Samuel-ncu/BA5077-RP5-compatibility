@@ -4,7 +4,7 @@
 
 ## 本課檔案與環境
 
-`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。 在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛才顯示的路徑，後面的資料夾和檔名照留。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。在選檔視窗要貼完整路徑時，把開頭的 `~` 換成 `echo $HOME` 顯示的路徑，後面的資料夾和檔名照留。
 
 - 使用環境：~/venvs/aiot-cv
 - 完整範例路徑：`~/ba5077/chapters/ch38-yolo-tiny/detect_objects.py`
@@ -40,7 +40,7 @@ curl -fL --remove-on-error -o "$HOME/ba5077/chapters/ch38-yolo-tiny/coco.names" 
 
 Shell 應印 detections: 3。指定素材的一次結果為 classes: ['banana', 'cup', 'apple'] 和 scores: [0.993, 0.991, 0.941]，最後一行是 saved: ch38-yolo-result.png。分數與順序可能隨套件版本改變。
 
-程式只存圖，沒有預覽視窗。用 Pi 的「檔案管理員」按 Ctrl+L，貼上 `~/ba5077/chapters/ch38-yolo-tiny/ch38-yolo-result.png` 展開後的完整路徑，確認三個標籤與圖中的物件位置對得上。每次執行會更新同名 PNG。
+程式只存圖，沒有預覽視窗。用 Pi 的「檔案管理員」按 Ctrl+L，貼上 `~/ba5077/chapters/ch38-yolo-tiny/ch38-yolo-result.png`（開頭的 `~` 換成自己的家目錄），確認三個標籤與圖中的物件位置對得上。每次執行會更新同名 PNG。
 
 若顯示「找不到 objects-board.png」，請核對圖和 .py 的位置。若 FileNotFoundError 指向模型或名稱檔，依上方下載區塊補齊。若看到 Expected 80 class names in coco.names，重新下載指定的名稱檔。若 detections: 0，先恢復指定原圖與原門檻進行對照。
 

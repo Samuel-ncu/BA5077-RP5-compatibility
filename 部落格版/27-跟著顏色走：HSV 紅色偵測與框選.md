@@ -4,7 +4,7 @@
 
 ## 本課檔案與環境
 
-`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。 在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛才顯示的路徑，後面的資料夾和檔名照留。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。在選檔視窗要貼完整路徑時，把開頭的 `~` 換成 `echo $HOME` 顯示的路徑，後面的資料夾和檔名照留。
 
 - 使用環境：~/venvs/aiot-cv
 - 完整路徑範例：`~/ba5077/chapters/ch27-hsv/track_red.py`
@@ -18,7 +18,7 @@
 
 「Ch27 red tracking (press q to stop)」視窗左邊應有相機畫面、紅色目標上的綠框與藍色中心點，右邊黑底上的白色是程式選中的區域。點視窗後按 q 會印 stopped by q，或等約 20 秒看到 stopped by time limit。
 
-Shell 會印 frames:、seconds:、fps: 和 red detections:。有拍到目標時，red detections: 後應是大於 0 的數字，接著還有 first centers:、last centers: 和 x range:。移動路線不同，數字會變。看到 saved: ch27-red-track.png 後，用 Pi 的「檔案管理員」按 Ctrl+L，貼上 `~/ba5077/chapters/ch27-hsv/ch27-red-track.png` 展開後的完整路徑。這張圖記錄停止前最後一格，重跑會更新同名輸出。
+Shell 會印 frames:、seconds:、fps: 和 red detections:。有拍到目標時，red detections: 後應是大於 0 的數字，接著還有 first centers:、last centers: 和 x range:。移動路線不同，數字會變。看到 saved: ch27-red-track.png 後，用 Pi 的「檔案管理員」按 Ctrl+L，貼上 `~/ba5077/chapters/ch27-hsv/ch27-red-track.png`（開頭的 `~` 換成自己的家目錄）。這張圖記錄停止前最後一格，重跑會更新同名輸出。
 
 若 red detections: 0，先讓紅色目標留在相機中央、增加光線，再看右半是否出現白色。若相機被占用，先關掉別的預覽再試。若報「沒有取得影格」，先回第 13 章確認程序能擷取一張影格。若報「無法儲存紅色追蹤結果」，確認程式資料夾可寫。
 

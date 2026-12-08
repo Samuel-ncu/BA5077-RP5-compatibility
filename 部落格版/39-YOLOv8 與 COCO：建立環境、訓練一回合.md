@@ -4,7 +4,7 @@
 
 ## 本課檔案與環境
 
-`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。 在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛才顯示的路徑，後面的資料夾和檔名照留。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。在選檔視窗要貼完整路徑時，把開頭的 `~` 換成 `echo $HOME` 顯示的路徑，後面的資料夾和檔名照留。
 
 使用環境為 `~/venvs/aiot-yolo`。Thonny 請選自己的直譯器。例如帳號為 student 時是 `/home/student/venvs/aiot-yolo/bin/python`，請換成你自己 `echo $HOME` 顯示的路徑。
 
@@ -83,7 +83,7 @@ print('best weights exist:', (save_dir / 'weights' / 'best.pt').is_file(), flush
 print('last weights exist:', (save_dir / 'weights' / 'last.pt').is_file(), flush=True)
 ```
 
-看到 `best weights exist: True` 和 `last weights exist: True`，就到「檔案管理員」按 Ctrl+L，貼上 `~/ba5077/chapters/ch39-yolo-training/runs/coco8-one-epoch/weights/` 展開後的完整路徑，核對 `best.pt`、`last.pt`。重跑會更新這個資料夾內的成果。若資料集下載失敗，先確認網路可用，再重新執行 `train_coco8.py`。
+看到 `best weights exist: True` 和 `last weights exist: True`，就到「檔案管理員」按 Ctrl+L，貼上 `~/ba5077/chapters/ch39-yolo-training/runs/coco8-one-epoch/weights/`（開頭的 `~` 換成自己的家目錄），核對 `best.pt`、`last.pt`。重跑會更新這個資料夾內的成果。若資料集下載失敗，先確認網路可用，再重新執行 `train_coco8.py`。
 
 ## 打開 best.pt，讓它自己看一張圖
 

@@ -4,7 +4,7 @@
 
 ## 本課檔案與環境
 
-`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。 在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛才顯示的路徑，後面的資料夾和檔名照留。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。在選檔視窗要貼完整路徑時，把開頭的 `~` 換成 `echo $HOME` 顯示的路徑，後面的資料夾和檔名照留。
 
 - 使用環境：~/venvs/aiot-cv
 - 完整路徑範例：`~/ba5077/chapters/ch33-orb/match_orb.py`
@@ -19,7 +19,7 @@
 
 在 Pi 桌面的 Thonny 確認右下角已切到 aiot-cv。若沒有，依第 00 章選自己的執行檔，然後按工具列紅色停止鍵。例如帳號為 student 時是 `/home/student/venvs/aiot-cv/bin/python`，請換成你自己 `echo $HOME` 顯示的路徑。用「File（檔案）→ Open（開啟）」開上方範例，再按綠色 Run（執行）鍵。找不到 .py 時，先確認 ba5077 下載位置。
 
-Shell 應印 ORB keypoints:、ORB cross-check matches:，最後是 saved: ch33-orb-matches.png。兩張圖應有特徵點，候選數應大於 0。原圖的一次輸出是 ORB cross-check matches: 434。這段只存圖，用 Pi 的「檔案管理員」按 Ctrl+L，貼上 `~/ba5077/chapters/ch33-orb/ch33-orb-matches.png` 展開後的完整路徑。先找出連到相同圖案的線。
+Shell 應印 ORB keypoints:、ORB cross-check matches:，最後是 saved: ch33-orb-matches.png。兩張圖應有特徵點，候選數應大於 0。原圖的一次輸出是 ORB cross-check matches: 434。這段只存圖，用 Pi 的「檔案管理員」按 Ctrl+L，貼上 `~/ba5077/chapters/ch33-orb/ch33-orb-matches.png`（開頭的 `~` 換成自己的家目錄）。先找出連到相同圖案的線。
 
 若顯示 Put feature-board-a.png and feature-board-b.png beside this script，補上同資料夾的原圖。若顯示 ORB found no descriptors 或 No cross-check matches，先用教材原圖和預設點數再試。
 

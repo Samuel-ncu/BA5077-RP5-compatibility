@@ -4,7 +4,7 @@
 
 ## 本課檔案與環境
 
-`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。 在選檔視窗要貼完整路徑時，把開頭的 `~` 換成剛才顯示的路徑，後面的資料夾和檔名照留。
+`~` 代表你的家目錄。帳號是 `pi` 就是 `/home/pi`，是 `student` 就是 `/home/student`；不確定的話，在終端機輸入 `echo $HOME` 看看。在選檔視窗要貼完整路徑時，把開頭的 `~` 換成 `echo $HOME` 顯示的路徑，後面的資料夾和檔名照留。
 
 - 使用環境：~/venvs/aiot-cv
 - 完整路徑範例：`~/ba5077/chapters/ch22-roi/color_roi.py`
@@ -16,7 +16,7 @@
 
 在 Pi 桌面的 Thonny 確認右下角已切到 aiot-cv。若沒選好，依第 00 章選自己的執行檔，再按工具列的紅色停止鍵。例如帳號為 student 時是 `/home/student/venvs/aiot-cv/bin/python`，請換成你自己 `echo $HOME` 顯示的路徑。用「File（檔案）→ Open（開啟）」開啟範例，再按綠色 Run（執行）鍵。找不到程式時請確認教材資料夾位置。
 
-Shell 應印 image (240, 320, 3) 和 ROI (80, 100, 3)。這裡只存圖，不會跳出視窗。用 Pi 的「檔案管理員」按 Ctrl+L，貼上 `~/ba5077/chapters/ch22-roi/ch22-roi.png` 展開後的完整路徑，應看到黑底綠色長方形。若報 image save failed，先確認 .py 所在資料夾可寫、有空間。再次執行會更新同名圖檔。
+Shell 應印 image (240, 320, 3) 和 ROI (80, 100, 3)。這裡只存圖，不會跳出視窗。用 Pi 的「檔案管理員」按 Ctrl+L，貼上 `~/ba5077/chapters/ch22-roi/ch22-roi.png`（開頭的 `~` 換成自己的家目錄），應看到黑底綠色長方形。若報 image save failed，先確認 .py 所在資料夾可寫、有空間。再次執行會更新同名圖檔。
 
 ```python
 from pathlib import Path
@@ -53,7 +53,7 @@ ROI 就是你指定要處理的那一塊。切片先寫上下的 y，再寫左�
 
 在 Pi 桌面的 Thonny 確認右下角已切到 aiot-cv。用「File（檔案）→ Open（開啟）」開啟 `~/ba5077/chapters/ch22-roi/crop_photo.py`，再按工具列的綠色 Run（執行）鍵。[GitHub 檢視 crop_photo.py](https://github.com/Samuel-ncu/BA5077-RP5-compatibility/blob/main/chapters/ch22-roi/crop_photo.py)
 
-成功時 Shell 印 image shape: (675, 1200, 3)、ROI shape: (305, 240, 3) 和 saved: ch22-photo-roi.png, ch22-photo-marked.png。沒有預覽。按 Ctrl+L，貼上 `~/ba5077/chapters/ch22-roi/ch22-photo-roi.png` 展開後的完整路徑 與 `~/ba5077/chapters/ch22-roi/ch22-photo-marked.png`，比對裁圖和綠框位置。若出現找不到 objects-board.png，先核對圖與 .py 在同一資料夾。若 ROI 為空，先用原圖和原座標。重跑會更新兩個輸出檔。
+成功時 Shell 印 image shape: (675, 1200, 3)、ROI shape: (305, 240, 3) 和 saved: ch22-photo-roi.png, ch22-photo-marked.png。沒有預覽。按 Ctrl+L，依序貼上 `~/ba5077/chapters/ch22-roi/ch22-photo-roi.png` 和 `~/ba5077/chapters/ch22-roi/ch22-photo-marked.png`（開頭的 `~` 都換成自己的家目錄），比對裁圖和綠框位置。若出現找不到 objects-board.png，先核對圖與 .py 在同一資料夾。若 ROI 為空，先用原圖和原座標。重跑會更新兩個輸出檔。
 
 ```python
 from pathlib import Path
