@@ -1,4 +1,4 @@
-"""檢查 56 篇教材的本機連結與 Python 語法；不執行範例或宣稱實機驗收。"""
+"""檢查原教材的連結與語法，以及部落格版的家目錄路徑。"""
 import ast
 import json
 from pathlib import Path
@@ -23,6 +23,73 @@ def links(markdown):
             end += 1
         if depth == 0:
             yield text[start:end - 1].strip('<>')
+
+
+FENCE = re.compile(r'^\s*(?:>\s*)*(?P<marker>\x60{3,}|~{3,})(?P<info>.*)$')
+EXAMPLE = re.compile(r'例如|帳號為|帳號是')
+LIST_ITEM = re.compile(r'^\s*(?:[-+*]|\d+[.)])\s+')
+SENTENCE_END = re.compile(r'[。！？]|(?<=[.!?])\s+')
+
+
+def check_prose_paths(paragraph, report):
+    if not paragraph:
+        return
+    if LIST_ITEM.match(paragraph[0][1]):
+        scopes = ['\n'.join(line for _, line in paragraph)]
+    else:
+        scopes = SENTENCE_END.split('\n'.join(line for _, line in paragraph))
+    remaining = []
+    for scope in scopes:
+        remaining.extend([not EXAMPLE.search(scope)] * scope.count('/home/student/'))
+    pos = 0
+    for number, line in paragraph:
+        count = line.count('/home/student/')
+        if any(remaining[pos:pos + count]):
+            report(number, line, 'student_path_without_example')
+        pos += count
+
+
+def check_home_paths(path):
+    """Return one diagnostic per offending line in a blog article."""
+    issues = []
+    fence = None
+    paragraph = []
+    preceding_paragraph = []
+    pi_output_example = False
+
+    def report(number, line, rule):
+        issues.append({'file': path.relative_to(ROOT).as_posix(), 'line': number,
+                       'rule': rule, 'content': line})
+
+    for number, line in enumerate(path.read_text(encoding='utf-8-sig').splitlines(), 1):
+        match = FENCE.match(line)
+        if fence:
+            if (match and match['marker'][0] == fence[0]
+                    and len(match['marker']) >= len(fence) and not match['info'].strip()):
+                fence = None
+            elif '/home/' in line and (
+                    not pi_output_example or re.search(r'/home/(?!pi(?:/|(?=$|[\s\x22\x27\x60])))', line)):
+                report(number, line, 'home_path_in_code')
+        elif match:
+            check_prose_paths(paragraph, report)
+            fence = match['marker']
+            info = match['info'].strip().split()
+            pi_output_example = (not info or info[0] in {'text', 'plaintext', 'output'}) and (
+                '以 pi 帳號為例' in ' '.join(text for _, text in (paragraph or preceding_paragraph)))
+            paragraph = []
+            preceding_paragraph = []
+        elif not line.strip():
+            if paragraph:
+                check_prose_paths(paragraph, report)
+                preceding_paragraph = paragraph
+                paragraph = []
+        else:
+            if LIST_ITEM.match(line) or (paragraph and line.startswith('#')):
+                check_prose_paths(paragraph, report)
+                paragraph = []
+            paragraph.append((number, line))
+    check_prose_paths(paragraph, report)
+    return issues
 
 
 def check():
@@ -51,9 +118,12 @@ def check():
             ast.parse(path.read_text(encoding='utf-8-sig'))
         except SyntaxError as exc:
             issues.append({'script': path.name, 'error': exc.msg, 'line': exc.lineno})
-    result = {'lessons': len(lessons), 'python_blocks': blocks,
+    blog = sorted((ROOT / '部落格版').glob('*.md'))
+    for path in blog:
+        issues.extend(check_home_paths(path))
+    result = {'blog_files': len(blog), 'error_count': len(issues), 'lessons': len(lessons), 'python_blocks': blocks,
               'python_scripts': len(scripts), 'issues': issues,
-              'scope': 'local file links and syntax only; no installation or hardware validation'}
+              'scope': 'local file links, syntax and blog home paths; no hardware validation'}
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return len(lessons) == 56 and not issues
 
