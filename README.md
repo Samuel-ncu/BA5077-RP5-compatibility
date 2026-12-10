@@ -69,3 +69,10 @@
 先閱讀[教材目錄](./教材/README.md)，再開啟需要的文章與[素材下載及使用說明](./教材/練習素材/素材下載與使用.md)。原文網站清單於 2026-10-29 核對，後續可能變動；程式版本、輸出與截圖所代表的測試條件，請依各篇註記確認。
 
 - **TFLite / LiteRT**：2026-11-10 既有 Trixie 的 Thonny 已建立 LiteRT 獨立環境、下載模型並分類一張相機拍攝的生成素材；Trixie 另以關閉預覽的相機測 50 影格及重開；預覽、Q 鍵及相機重開也已測；全新系統仍待驗證。
+
+## 課程網站與相關服務
+
+- **正式課程（繁中，115 學年 Trixie）**：[BA5077 AIoT 產品發展實作](https://digithouse.net/ba5077-aiot-product-development-115-trixie?locale=zh-TW&utm_source=github&utm_medium=readme&utm_campaign=ba5077)，Ch 00～56 共 57 章的教學文章。
+- **講師與課程合作**：[DigitHouse](https://digithouse.net/?locale=zh-TW&utm_source=github&utm_medium=readme&utm_campaign=ba5077)：企業內訓、學校與平台開課；也可在 LINE 官方帳號 [@star1](https://line.me/R/ti/p/@star1) 詢問。
+- **企業 AI 導入與專案管理**：[In-Stars](https://in-stars.com/?locale=zh-TW&utm_source=github&utm_medium=readme&utm_campaign=ba5077)：專案管理、Edge AI 開發與 AI 落地顧問。
+- **專案管理工具試用**：[WWWOOO](https://wwwooo.net/?utm_source=github&utm_medium=readme&utm_campaign=ba5077)：看板、Scrum、甘特圖與 OPPM，免註冊試用。
